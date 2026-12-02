@@ -9,7 +9,7 @@ import styles from "./Header.module.css";
 
 const copy = content.menu;
 /** Closing choreography length (SiteMenu.module.css): links leave, photos blur out, the panel folds into the corner. */
-const CLOSE_MS = 980;
+const CLOSE_MS = 1080;
 
 export function Header() {
   const [solid, setSolid] = useState(false);

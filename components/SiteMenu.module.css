@@ -2,19 +2,22 @@
  * Site menu (02/12/2026) — reference: a panel that unfolds from the top-left corner, photos that come
  * into focus, links that rise one by one; closing plays it backwards.
  * Opening ≈ 1.2s:  backdrop 0–600ms · panel 0–760ms · photos 360ms+ · links 480ms + 65ms each.
- * Closing ≈ 0.96s: links 0–540ms (bottom-up) · photos 200–560ms · panel 400–960ms · backdrop 450–930ms.
+ * Closing ≈ 1.06s: links 0–540ms (bottom-up) · photos 200–560ms · panel folds into the corner 340–1060ms on a soft
+ * curve that slows at the end (--settle) while fading 680–1060ms · backdrop 480–1040ms.
  * Header.tsx (CLOSE_MS) must stay in step with the closing length.
  * Breakpoints: 900px (panel becomes full screen) and 1200px (panel widens).
  */
-.menu { --fold: cubic-bezier(.77, 0, .175, 1); display: none; position: fixed; inset: 0; z-index: 0; }
+.menu { --fold: cubic-bezier(.77, 0, .175, 1); --settle: cubic-bezier(.5, 0, .15, 1); display: none; position: fixed; inset: 0; z-index: 0; }
 .menu:not([data-state="closed"]) { display: block; }
 
-.backdrop { position: absolute; inset: 0; background: rgb(18 22 19 / .52); opacity: 0; transition: opacity 480ms var(--ease-out) 450ms; }
+.backdrop { position: absolute; inset: 0; background: rgb(18 22 19 / .52); opacity: 0; transition: opacity 560ms var(--ease-out) 480ms; }
 .menu[data-state="open"] .backdrop { opacity: 1; transition: opacity 600ms var(--ease-out) 0ms; }
 
 .panel { position: absolute; inset: 0 auto 0 0; width: min(62vw, 66rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, .74fr); gap: clamp(2rem, 4vw, 4.5rem); padding: 0 clamp(1rem, 1.4vw, 1.25rem) 0 var(--header-edge); background: var(--color-background); color: var(--color-ink); overflow: hidden;
   clip-path: inset(0 calc(100% - 8rem) calc(100% - var(--header-h)) 0); transition: clip-path 560ms var(--fold) 400ms; }
 .menu[data-state="open"] .panel { clip-path: inset(0); transition: clip-path 760ms var(--fold) 0ms; }
+/* Closing folds all the way into the corner while fading, so it never ends as a square that blinks out. */
+.menu[data-state="leaving"] .panel { clip-path: inset(0 100% 100% 0); opacity: 0; transition: clip-path 720ms var(--settle) 340ms, opacity 380ms ease-in 680ms; }
 
 /* ---- left column ---- */
 .body { display: flex; flex-direction: column; min-height: 0; padding: calc(var(--header-h) + clamp(1.5rem, 5vh, 3.75rem)) 0 clamp(1.5rem, 4vh, 2.75rem); overflow-y: auto; }
@@ -65,9 +68,10 @@
 
 /* ---- phones and tablets: full-screen sheet, photos side by side at the bottom ---- */
 @media (max-width: 899px) {
-  .panel { width: 100%; grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: start; gap: 0; padding: 0 var(--gutter); overflow-y: auto; overscroll-behavior: contain;
+  /* Plain vertical flow (not grid): on short phones the content grows past the screen and the sheet scrolls. */
+  .panel { width: 100%; display: block; padding: 0 var(--gutter); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
     clip-path: inset(0 calc(100% - 7rem) calc(100% - var(--header-h)) 0); }
-  .body { overflow: visible; padding: calc(var(--header-h) + 1.75rem) 0 0; }
+  .body { min-height: auto; overflow: visible; padding: calc(var(--header-h) + 1.5rem) 0 0; }
   .primary { margin-top: 1.25rem; }
   .primary a { padding-block: .12em; }
   .secondary { grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: 2.5rem; margin-top: 1.75rem; }
@@ -75,7 +79,15 @@
   .features { min-height: auto; grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .75rem; padding: 2.25rem 0 calc(1.5rem + env(safe-area-inset-bottom)); }
   .feature, .feature a { height: auto; min-height: auto; }
   .feature a { grid-template-rows: auto auto; }
-  .photo { aspect-ratio: 4 / 5; }
+  .photo { aspect-ratio: 1 / 1; }
+}
+/* Short phones: a little less air so the whole menu fits or scrolls only a bit. */
+@media (max-width: 899px) and (max-height: 720px) {
+  .body { padding-top: calc(var(--header-h) + 1rem); }
+  .primary { margin-top: .875rem; }
+  .secondary { margin-top: 1.25rem; }
+  .features { padding-top: 1.5rem; }
+  .photo { aspect-ratio: 4 / 3; }
 }
 /* Tablets: wider photos would grow too tall at 4:5. */
 @media (min-width: 600px) and (max-width: 899px) {
