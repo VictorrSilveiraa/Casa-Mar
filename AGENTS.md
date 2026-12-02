@@ -189,7 +189,7 @@ Não existe motor de reservas. **Nunca simular disponibilidade nem confirmar res
 
 - HTML semântico, um único `h1`, hierarquia de headings correta, landmarks, link "Pular para o conteúdo".
 - Foco visível em tudo (anel de 2 px com offset; versão clara sobre fundos escuros). Alvos de toque ≥ 44 px.
-- Menu mobile: abre e fecha por botão, `Esc` fecha, foco preso enquanto aberto (ou `inert` no resto da página), foco retorna ao botão, fecha ao escolher um link, rolagem do fundo bloqueada.
+- Menu (desktop e mobile, 02/12/2026): botão MENU/FECHAR à esquerda da barra, painel em `components/SiteMenu.tsx` (abre do canto superior esquerdo, fotos ganham nitidez, links sobem em sequência; fechamento no sentido inverso; tempos documentados no CSS e em `CLOSE_MS` do Header). Abre e fecha por botão, `Esc` e clique fora fecham, foco preso enquanto aberto (`inert` no resto da página), foco retorna ao botão, fecha ao escolher um link, rolagem do fundo bloqueada.
 - FAQ: preferir `<details>/<summary>` nativo estilizado (conteúdo disponível sem JavaScript), ícone mais/menos, abertura suave só se não complicar.
 - Galeria/lightbox: `<dialog>` nativo, teclado completo (setas, `Esc`), foco preso e devolvido, legenda e contador acessíveis.
 - `prefers-reduced-motion`: desligar deslocamentos, zoom e scroll suave; manter só mudanças de opacidade curtas ou nada.

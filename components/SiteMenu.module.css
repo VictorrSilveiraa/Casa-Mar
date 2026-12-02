@@ -1,0 +1,83 @@
+/*
+ * Site menu (02/12/2026) — reference: a panel that unfolds from the top-left corner, photos that come
+ * into focus, links that rise one by one; closing plays it backwards.
+ * Opening ≈ 1.2s:  backdrop 0–600ms · panel 0–760ms · photos 360ms+ · links 480ms + 65ms each.
+ * Closing ≈ 0.96s: links 0–540ms (bottom-up) · photos 200–560ms · panel 400–960ms · backdrop 450–930ms.
+ * Header.tsx (CLOSE_MS) must stay in step with the closing length.
+ * Breakpoints: 900px (panel becomes full screen) and 1200px (panel widens).
+ */
+.menu { --fold: cubic-bezier(.77, 0, .175, 1); display: none; position: fixed; inset: 0; z-index: 0; }
+.menu:not([data-state="closed"]) { display: block; }
+
+.backdrop { position: absolute; inset: 0; background: rgb(18 22 19 / .52); opacity: 0; transition: opacity 480ms var(--ease-out) 450ms; }
+.menu[data-state="open"] .backdrop { opacity: 1; transition: opacity 600ms var(--ease-out) 0ms; }
+
+.panel { position: absolute; inset: 0 auto 0 0; width: min(62vw, 66rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, .74fr); gap: clamp(2rem, 4vw, 4.5rem); padding: 0 clamp(1rem, 1.4vw, 1.25rem) 0 var(--header-edge); background: var(--color-background); color: var(--color-ink); overflow: hidden;
+  clip-path: inset(0 calc(100% - 8rem) calc(100% - var(--header-h)) 0); transition: clip-path 560ms var(--fold) 400ms; }
+.menu[data-state="open"] .panel { clip-path: inset(0); transition: clip-path 760ms var(--fold) 0ms; }
+
+/* ---- left column ---- */
+.body { display: flex; flex-direction: column; min-height: 0; padding: calc(var(--header-h) + clamp(1.5rem, 5vh, 3.75rem)) 0 clamp(1.5rem, 4vh, 2.75rem); overflow-y: auto; }
+.eyebrow { margin: 0; color: var(--color-terracotta-deep); font-family: var(--font-sans-ui); font-size: var(--text-eyebrow); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+.primary { display: grid; justify-items: start; margin-top: clamp(1.25rem, 3vh, 2rem); }
+.primary a { display: block; padding-block: .08em; color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: 1.1; letter-spacing: -.02em; text-decoration: none; font-optical-sizing: auto; transition: color 320ms var(--ease-out); }
+.secondary { display: grid; justify-items: start; margin-top: clamp(1.75rem, 4vh, 2.75rem); }
+.secondary a { min-height: 40px; display: inline-flex; align-items: center; color: var(--color-ink); font-family: var(--font-sans-ui); font-size: var(--text-small); font-weight: 400; line-height: 1.3; letter-spacing: .03em; text-decoration: none; transition: color 320ms var(--ease-out); }
+.signature { margin-top: auto; padding-top: clamp(1.25rem, 3vh, 1.75rem); border-top: 1px solid var(--color-line); }
+.brand { margin: 0; color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; letter-spacing: var(--tracking-eyebrow); }
+.statement { margin: .5rem 0 0; font-family: var(--font-display-regular); font-size: var(--text-h3); font-weight: 400; line-height: var(--leading-highlight); letter-spacing: -.005em; }
+
+/* Hovering one link quiets the others. */
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover a:not(:hover), .secondary:hover a:not(:hover) { color: rgb(35 40 36 / .38); }
+}
+.primary a:focus-visible, .secondary a:focus-visible, .feature a:focus-visible { outline: 2px solid var(--color-olive-deep); outline-offset: 4px; }
+
+/* ---- right column: two photos of the house ---- */
+.features { display: grid; grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.25rem; min-height: 0; margin: 0; padding: clamp(.75rem, 1.2vw, 1.25rem) 0; list-style: none; }
+.feature { min-height: 0; }
+.feature a { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .625rem; height: 100%; color: var(--color-ink); text-decoration: none; }
+.photo { display: block; min-height: 0; overflow: hidden; background: var(--color-sand); }
+.caption { font-family: var(--font-sans-ui); font-size: var(--text-small); font-weight: 400; letter-spacing: .03em; }
+
+/* ---- choreography ---- */
+.item, .caption { opacity: 0; transform: translateY(14px); filter: blur(6px);
+  transition: opacity 260ms ease-in calc(var(--r, 0) * 28ms), transform 260ms ease-in calc(var(--r, 0) * 28ms), filter 260ms ease-in calc(var(--r, 0) * 28ms), color 320ms var(--ease-out); }
+.menu[data-state="open"] .item { opacity: 1; transform: none; filter: none;
+  transition: opacity 700ms var(--ease-out-strong) calc(480ms + var(--i) * 65ms), transform 900ms var(--ease-out-strong) calc(480ms + var(--i) * 65ms), filter 700ms var(--ease-out-strong) calc(480ms + var(--i) * 65ms), color 320ms var(--ease-out); }
+/* The frame (with its sand placeholder) fades; the photo inside blurs and settles. */
+.photo { opacity: 0; transition: opacity 320ms ease-in calc(200ms + (1 - var(--p)) * 60ms); }
+.photo :global(picture) { filter: blur(18px); transform: scale(1.06); transition: filter 320ms ease-in calc(200ms + (1 - var(--p)) * 60ms), transform 320ms ease-in 200ms; }
+.menu[data-state="open"] .photo { opacity: 1; transition: opacity 800ms var(--ease-out-strong) calc(360ms + var(--p) * 120ms); }
+.feature { --p: 0; }
+.menu[data-state="open"] .photo :global(picture) { filter: none; transform: none;
+  transition: filter 1000ms var(--ease-out-strong) calc(360ms + var(--p) * 120ms), transform 1400ms var(--ease-out-strong) calc(360ms + var(--p) * 120ms); }
+.menu[data-state="open"] .caption { opacity: 1; transform: none; filter: none; transition: opacity 700ms var(--ease-out-strong) calc(720ms + var(--p) * 120ms), transform 900ms var(--ease-out-strong) calc(720ms + var(--p) * 120ms), filter 700ms var(--ease-out-strong) calc(720ms + var(--p) * 120ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu *, .menu { transition-delay: 0s !important; }
+  .item, .caption, .photo :global(picture) { transform: none; filter: none; }
+  .panel { clip-path: none; }
+}
+
+/* ---- wider panel on small desktops ---- */
+@media (max-width: 1200px) { .panel { width: min(82vw, 60rem); } }
+
+/* ---- phones and tablets: full-screen sheet, photos side by side at the bottom ---- */
+@media (max-width: 899px) {
+  .panel { width: 100%; grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: start; gap: 0; padding: 0 var(--gutter); overflow-y: auto; overscroll-behavior: contain;
+    clip-path: inset(0 calc(100% - 7rem) calc(100% - var(--header-h)) 0); }
+  .body { overflow: visible; padding: calc(var(--header-h) + 1.75rem) 0 0; }
+  .primary { margin-top: 1.25rem; }
+  .primary a { padding-block: .12em; }
+  .secondary { grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: 2.5rem; margin-top: 1.75rem; }
+  .signature { display: none; }
+  .features { min-height: auto; grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: .75rem; padding: 2.25rem 0 calc(1.5rem + env(safe-area-inset-bottom)); }
+  .feature, .feature a { height: auto; min-height: auto; }
+  .feature a { grid-template-rows: auto auto; }
+  .photo { aspect-ratio: 4 / 5; }
+}
+/* Tablets: wider photos would grow too tall at 4:5. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .photo { aspect-ratio: 4 / 3; }
+}

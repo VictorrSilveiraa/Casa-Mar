@@ -4,15 +4,22 @@ import { useEffect, useRef, useState } from "react";
 import { content } from "@/lib/content";
 import { brandAssets } from "@/lib/brand";
 import { ReserveLink } from "./ReserveLink";
+import { SiteMenu, type MenuState } from "./SiteMenu";
 import styles from "./Header.module.css";
+
+const copy = content.menu;
+/** Closing choreography length (SiteMenu.module.css): links leave, photos blur out, the panel folds into the corner. */
+const CLOSE_MS = 980;
 
 export function Header() {
   const [solid, setSolid] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState<MenuState>("closed");
   const [hidden, setHidden] = useState(false);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const timer = useRef(0);
+  const open = menu === "entering" || menu === "open";
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 48);
@@ -44,17 +51,24 @@ export function Header() {
     return () => { window.removeEventListener("scroll", onScroll); element?.removeEventListener("focusin", onFocus); window.cancelAnimationFrame(frame); };
   }, []);
 
+  // "entering" paints the folded panel for one frame, so the unfold is a real transition.
+  useEffect(() => {
+    if (menu !== "entering") return;
+    let second = 0;
+    const first = window.requestAnimationFrame(() => { second = window.requestAnimationFrame(() => setMenu("open")); });
+    return () => { window.cancelAnimationFrame(first); window.cancelAnimationFrame(second); };
+  }, [menu]);
+
+  // While open: page behind is inert and still, Esc closes, Tab stays inside the menu.
   useEffect(() => {
     if (!open) return;
     document.body.classList.add("menu-open");
     const background = [document.querySelector("main"), document.querySelector("footer")].filter(Boolean) as HTMLElement[];
     background.forEach((element) => element.setAttribute("inert", ""));
-    const first = menu.current?.querySelector<HTMLElement>("a");
-    first?.focus();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setOpen(false); toggle.current?.focus(); }
+      if (event.key === "Escape") { event.preventDefault(); closeMenu(true); }
       if (event.key !== "Tab") return;
-      const focusables = [toggle.current, ...Array.from(menu.current?.querySelectorAll<HTMLElement>("a") ?? [])].filter(Boolean) as HTMLElement[];
+      const focusables = [toggle.current, ...Array.from(panel.current?.querySelectorAll<HTMLElement>("a[href], button") ?? [])].filter(Boolean) as HTMLElement[];
       const current = focusables.indexOf(document.activeElement as HTMLElement);
       if (event.shiftKey && current <= 0) { event.preventDefault(); focusables.at(-1)?.focus(); }
       else if (!event.shiftKey && current === focusables.length - 1) { event.preventDefault(); focusables[0]?.focus(); }
@@ -63,30 +77,42 @@ export function Header() {
     return () => { document.body.classList.remove("menu-open"); background.forEach((element) => element.removeAttribute("inert")); document.removeEventListener("keydown", onKey); };
   }, [open]);
 
-  const close = () => { setOpen(false); toggle.current?.focus(); };
-  const logo = solid || open ? brandAssets.header.solid : brandAssets.header.transparent;
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const openMenu = () => {
+    window.clearTimeout(timer.current);
+    setMenu("entering");
+    window.requestAnimationFrame(() => panel.current?.querySelector<HTMLElement>("a[href]")?.focus({ preventScroll: true }));
+  };
+  function closeMenu(returnFocus = false) {
+    window.clearTimeout(timer.current);
+    setMenu((state) => (state === "closed" ? state : "leaving"));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    timer.current = window.setTimeout(() => setMenu("closed"), reduced ? 160 : CLOSE_MS);
+    if (returnFocus) toggle.current?.focus({ preventScroll: true });
+  }
+
+  // Dark logo while any part of the light panel is on screen (including the fold back).
+  const logo = solid || menu !== "closed" ? brandAssets.header.solid : brandAssets.header.transparent;
   return (
-    <header ref={header} className={`${styles.header} ${solid || open ? styles.solid : ""}`} data-hidden={hidden && !open ? "true" : undefined}>
+    <header ref={header} className={`${styles.header} ${solid ? styles.solid : ""}`} data-menu={menu} data-hidden={hidden && menu === "closed" ? "true" : undefined}>
+      <SiteMenu ref={panel} state={menu} onClose={() => closeMenu(true)} onNavigate={() => closeMenu(false)} />
       <div className={styles.inner}>
-        <a href="#topo" className={styles.wordmark} aria-label="Casa Praiamar — voltar ao início" onClick={() => setOpen(false)}>
+        <button ref={toggle} className={styles.menuToggle} type="button" aria-label={open ? copy.closeLabel : copy.openLabel} aria-expanded={open} aria-controls="site-menu" onClick={() => (open ? closeMenu() : openMenu())}>
+          <span className={styles.lines} aria-hidden="true"><span /><span /></span>
+          <span className={styles.toggleText} aria-hidden="true">
+            <span className={styles.toggleOpen}>{copy.open}</span>
+            <span className={styles.toggleClose}>{copy.close}</span>
+          </span>
+        </button>
+        <a href="#topo" className={styles.wordmark} aria-label="Casa Praiamar — voltar ao início" onClick={() => closeMenu(false)}>
           <picture>
             <source srcSet={logo.avif} type="image/avif" />
             <source srcSet={logo.webp} type="image/webp" />
             <img src={logo.webp} alt="" width={logo.crop.width} height={logo.crop.height} />
           </picture>
         </a>
-        <nav className={styles.desktopNav} aria-label="Navegação principal">
-          {content.navigation.map((item) => <a key={item.href} href={item.href} data-underline>{item.label}</a>)}
-        </nav>
         <ReserveLink className={styles.reserve} source="header">Reservar</ReserveLink>
-        <button ref={toggle} className={styles.menuToggle} type="button" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((value) => !value)}><span /><span /></button>
-      </div>
-      <div ref={menu} id="mobile-menu" className={`${styles.mobileMenu} ${open ? styles.mobileOpen : ""}`} aria-hidden={!open}>
-        <nav aria-label="Navegação mobile">
-          {content.navigation.map((item) => <a key={item.href} href={item.href} onClick={close}>{item.label}</a>)}
-          <ReserveLink source="mobile-menu" onClick={close}>Reservar</ReserveLink>
-        </nav>
-        <p>O privilégio de viver sem pressa.</p>
       </div>
     </header>
   );

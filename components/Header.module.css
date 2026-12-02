@@ -1,31 +1,61 @@
-.header { position: fixed; inset: 0 0 auto; z-index: var(--z-header); color: var(--color-white); transition: background var(--dur-fast), color var(--dur-fast), opacity 500ms var(--ease-out-strong) 250ms, transform 400ms var(--ease-out-strong); }
+/*
+ * Header (02/12/2026): MENU at the left, logo in the centre, Reservar at the right, at every width.
+ * The bar sits above the menu panel (SiteMenu), so MENU becomes FECHAR in the same spot.
+ * Breakpoints: 900px (panel goes full screen, logo stays visible on it) and 480px (Reservar loses its box).
+ */
+.header { position: fixed; inset: 0 0 auto; z-index: var(--z-header); color: var(--color-white); transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), opacity 500ms var(--ease-out-strong) 250ms, transform 400ms var(--ease-out-strong); }
 :global(html.js:not([data-intro])) .header { opacity: 0; }
 .header[data-hidden="true"] { transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) { .header[data-hidden="true"] { transform: none; } }
 .header::before { content: ""; position: absolute; inset: 0 0 -2rem; z-index: -1; pointer-events: none; }
 .solid { background: var(--color-background); color: var(--color-ink); border-bottom: 1px solid var(--color-line); }
 .solid::before { display: none; }
-.inner { height: var(--header-h); width: 100%; padding-inline: var(--header-edge); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
-.wordmark { width: clamp(9rem, 12vw, 11.5rem); min-height: var(--target-min); justify-self: start; display: inline-flex; align-items: center; text-decoration: none; }
-.wordmark picture, .wordmark img { display: block; width: 100%; height: auto; }
-.desktopNav { display: flex; align-items: center; justify-self: center; gap: 2.75rem; }
-.desktopNav a, .reserve { min-height: 46px; display: inline-flex; align-items: center; text-decoration: none; font-family: var(--font-sans-ui); font-size: var(--text-small); font-weight: 400; line-height: normal; letter-spacing: .03em; }
-.desktopNav a { font-weight: 300; text-transform: uppercase; }
-.reserve { justify-self: end; justify-content: center; border: 1px solid currentColor; padding: .45rem 1.35rem; white-space: nowrap; font-family: var(--font-sans); font-weight: 300; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
-.menuToggle { display: none; }
-.mobileMenu { display: none; }
-.header :focus-visible { outline-color: currentColor; }
-@media (max-width: 1100px) {
-  .inner { display: flex; }
-  .desktopNav { display: none; }
-  .reserve { margin-left: auto; }
-  .menuToggle { width: 44px; height: 44px; padding: 11px 8px; border: 0; background: transparent; color: inherit; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 7px; }
-  .menuToggle span { height: 1px; background: currentColor; }
-  .mobileMenu { position: fixed; inset: var(--header-h) 0 0; z-index: var(--z-mobile-nav); background: var(--color-background); color: var(--color-ink); padding: clamp(2rem, 8vh, 5rem) var(--gutter); overflow: auto; }
-  .mobileOpen { display: flex; flex-direction: column; justify-content: space-between; }
-  .mobileMenu nav { display: grid; }
-  .mobileMenu a { display: flex; align-items: center; min-height: 58px; border-bottom: 1px solid var(--color-line); font-family: var(--font-sans-ui); font-size: 1.125rem; font-weight: 300; line-height: normal; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
-  .mobileMenu p { max-width: 460px; margin: 2rem 0 0; font-family: var(--font-sans); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); }
+
+.inner { position: relative; z-index: 2; height: var(--header-h); width: 100%; padding-inline: var(--header-edge); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 1rem; }
+
+/* MENU / FECHAR — two hairlines that cross into an X, and a label that swaps in place */
+.menuToggle { justify-self: start; min-height: var(--target-min); display: inline-flex; align-items: center; gap: .875rem; margin-left: -.25rem; padding: 0 .25rem; border: 0; background: transparent; color: inherit; font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; line-height: 1; letter-spacing: .12em; text-transform: uppercase; }
+.lines { position: relative; width: 22px; height: 10px; flex: 0 0 auto; }
+.lines span { position: absolute; left: 0; width: 100%; height: 1px; background: currentColor; transition: transform 500ms var(--ease-out-strong), width 500ms var(--ease-out-strong); }
+.lines span:first-child { top: 0; }
+.lines span:last-child { bottom: 0; width: 68%; }
+.menuToggle[aria-expanded="true"] .lines span:first-child { transform: translateY(4.5px) rotate(45deg); }
+.menuToggle[aria-expanded="true"] .lines span:last-child { width: 100%; transform: translateY(-4.5px) rotate(-45deg); }
+.toggleText { position: relative; display: inline-grid; overflow: hidden; padding-block: .2em; }
+.toggleText > span { grid-area: 1 / 1; transition: transform 520ms var(--ease-out-strong), opacity 520ms var(--ease-out-strong); }
+.toggleClose { transform: translateY(105%); opacity: 0; }
+.menuToggle[aria-expanded="true"] .toggleOpen { transform: translateY(-105%); opacity: 0; }
+.menuToggle[aria-expanded="true"] .toggleClose { transform: none; opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .menuToggle:hover .lines span:last-child { width: 100%; }
 }
-@media (max-width: 900px) { .wordmark { width: clamp(8rem, 35vw, 10rem); } .reserve { min-height: 44px; font-size: .875rem; } }
-@media (max-width: 480px) { .reserve { display: none; } .menuToggle { margin-left: auto; } }
+
+.wordmark { width: clamp(9rem, 12vw, 11.5rem); min-height: var(--target-min); justify-self: center; display: inline-flex; align-items: center; text-decoration: none; transition: opacity 400ms var(--ease-out); }
+.wordmark picture, .wordmark img { display: block; width: 100%; height: auto; }
+
+.reserve { justify-self: end; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid currentColor; padding: .45rem 1.35rem; white-space: nowrap; text-decoration: none; font-family: var(--font-sans); font-size: var(--text-small); font-weight: 300; line-height: normal; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+.header :focus-visible { outline-color: currentColor; }
+
+/* Menu open: the bar turns clear; MENU/FECHAR sits on the light panel, Reservar on the dimmed page. */
+.header:not([data-menu="closed"]) { background: transparent; border-bottom-color: transparent; }
+.header:not([data-menu="closed"])::before { display: none; }
+.header:not([data-menu="closed"]) .menuToggle { color: var(--color-ink); }
+.header:not([data-menu="closed"]) .reserve { color: var(--color-white); }
+.header:not([data-menu="closed"]) .wordmark { opacity: 0; pointer-events: none; }
+
+@media (max-width: 899px) {
+  .wordmark { width: clamp(7.5rem, 34vw, 9.5rem); }
+  .reserve { min-height: 44px; padding-inline: 1rem; }
+  /* Full-screen panel: everything in the bar sits on the light sheet, logo included. */
+  .header:not([data-menu="closed"]) .reserve { color: var(--color-ink); }
+  .header:not([data-menu="closed"]) .wordmark { opacity: 1; pointer-events: auto; }
+}
+/* Phones: smaller label size so MENU/FECHAR, the logo and RESERVAR keep clear space between them. */
+@media (max-width: 480px) {
+  .inner { column-gap: .5rem; }
+  .menuToggle, .reserve { font-size: var(--text-label); }
+  .menuToggle { gap: .625rem; }
+  .lines { width: 18px; }
+  .wordmark { width: 7rem; }
+  .reserve { border-color: transparent; padding-inline: 0; }
+}

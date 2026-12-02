@@ -9,6 +9,36 @@ export const content = {
     { label: "Ambientes", href: "#ambientes" },
     { label: "Localização", href: "#localizacao" },
   ],
+  /** Site menu (02/12/2026): MENU at the left of the header, logo in the centre, panel that opens from the corner. */
+  menu: {
+    open: "Menu",
+    close: "Fechar",
+    openLabel: "Abrir menu",
+    closeLabel: "Fechar menu",
+    panelLabel: "Menu do site",
+    eyebrow: "PRAIA DE ARPOEIRAS · ACARAÚ, CE",
+    primaryLabel: "Seções principais",
+    primary: [
+      { label: "A Casa", href: "#a-casa" },
+      { label: "Suítes", href: "#suites" },
+      { label: "Ambientes", href: "#ambientes" },
+      { label: "Experiências", href: "#experiencias" },
+      { label: "Localização", href: "#localizacao" },
+    ],
+    secondaryLabel: "Mais",
+    secondary: [
+      { label: "Diferenciais", href: "#diferenciais" },
+      { label: "Hospitalidade", href: "#hospitalidade" },
+      { label: "Perguntas frequentes", href: "#informacoes" },
+    ],
+    reserve: "Reservar",
+    features: [
+      { image: "featuresPortrait", label: "A casa", href: "#a-casa" },
+      { image: "environmentPool", label: "Ambientes", href: "#ambientes" },
+    ],
+    brand: "CASA PRAIAMAR",
+    statement: "O privilégio de viver sem pressa.",
+  },
   hero: {
     eyebrow: "CASA PRAIAMAR — ARPOEIRAS, CEARÁ",
     titleLines: ["Onde a casa", "encontra o mar."],

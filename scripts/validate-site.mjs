@@ -42,11 +42,22 @@ for (const width of widths) {
   assert.equal(await page.locator('input[type="date"]').count(), 0);
   assert.equal(await page.getByText("Consultar", { exact: true }).count(), 0, "Mobile sticky CTA must stay removed");
   assert.equal(await page.locator("header [data-reserve]").first().getAttribute("href"), "#informacoes");
-  const headerNavigationStyles = await page.locator('header nav[aria-label="Navegação principal"] a').first().evaluate((link) => {
-    const style = getComputedStyle(link);
-    return { fontWeight: style.fontWeight, textTransform: style.textTransform };
+  // Header (02/12/2026): MENU at the left, logo in the centre, Reservar at the right, at every width.
+  const headerLayout = await page.evaluate(() => {
+    const box = (selector) => document.querySelector(selector)?.getBoundingClientRect();
+    const toggle = box('header button[aria-controls="site-menu"]');
+    const logo = box('header a[aria-label="Casa Praiamar — voltar ao início"]');
+    const reserve = box("header [data-reserve][class]");
+    const bar = box("header");
+    if (!toggle || !logo || !reserve || !bar) throw new Error("Header parts missing");
+    return {
+      order: toggle.right <= logo.left && logo.right <= reserve.left,
+      centred: Math.abs(logo.left + logo.width / 2 - (bar.left + bar.width / 2)) <= 2,
+      inline: document.querySelectorAll('header nav[aria-label="Navegação principal"]').length,
+      menuText: document.querySelector('header button[aria-controls="site-menu"]')?.textContent,
+    };
   });
-  assert.deepEqual(headerNavigationStyles, { fontWeight: "300", textTransform: "uppercase" });
+  assert.deepEqual(headerLayout, { order: true, centred: true, inline: 0, menuText: "MenuFechar" }, String(width) + "px header: MENU left, logo centred, Reservar right");
   const headerLogo = page.locator('header a[aria-label="Casa Praiamar — voltar ao início"] img');
   assert.equal(await headerLogo.getAttribute("alt"), "");
   assert.match(await headerLogo.getAttribute("src") ?? "", /\/brand\/praiamar-transparent\.webp$/);
@@ -56,17 +67,10 @@ for (const width of widths) {
   });
   assert.ok(transparentLogoSize.width > 0 && transparentLogoSize.height > 0, "Transparent header logo must render");
   await page.evaluate(() => window.scrollTo(0, 80));
-  await page.waitForFunction(() => document.querySelector('header img')?.getAttribute("src")?.endsWith("/brand/praiamar-solid.webp") ?? false);
+  await page.waitForFunction(() => document.querySelector('header a[aria-label^="Casa Praiamar"] img')?.getAttribute("src")?.endsWith("/brand/praiamar-solid.webp") ?? false);
   assert.match(await headerLogo.getAttribute("src") ?? "", /\/brand\/praiamar-solid\.webp$/);
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForFunction(() => document.querySelector('header img')?.getAttribute("src")?.endsWith("/brand/praiamar-transparent.webp") ?? false);
-  if (width <= 1100) {
-    const mobileNavigationStyles = await page.locator('header nav[aria-label="Navegação mobile"] a').first().evaluate((link) => {
-      const style = getComputedStyle(link);
-      return { fontWeight: style.fontWeight, textTransform: style.textTransform };
-    });
-    assert.deepEqual(mobileNavigationStyles, { fontWeight: "300", textTransform: "uppercase" });
-  }
+  await page.waitForFunction(() => document.querySelector('header a[aria-label^="Casa Praiamar"] img')?.getAttribute("src")?.endsWith("/brand/praiamar-transparent.webp") ?? false);
   assert.equal(await page.locator("#suites").count(), 1);
   assert.equal(await page.locator("#suites img:not(dialog img)").count(), 5);
   assert.equal(await page.locator("#suites h2").textContent(), "Nossas suítes");
@@ -335,7 +339,7 @@ for (const width of widths) {
     const boxedActions = await page.evaluate(() => {
       const selectors = [
         '#topo a[href="#a-casa"]',
-        'header a[data-reserve]',
+        'header a[data-reserve][class]',
         '#a-casa a[href="#ambientes"]',
         '#suites button[aria-haspopup="dialog"]',
         '#ambientes button',
@@ -393,6 +397,21 @@ await page.keyboard.press("Escape");
 assert.equal(await page.getByRole("button", { name: "Abrir menu" }).getAttribute("aria-expanded"), "false");
 assert.equal(await page.locator("main").getAttribute("inert"), null);
 assert.equal(await page.locator(":focus").getAttribute("aria-label"), "Abrir menu");
+// Menu panel (02/12/2026): big serif links, choosing one closes the menu and lands on the section.
+await page.getByRole("button", { name: "Abrir menu" }).click();
+const siteMenu = page.getByRole("dialog", { name: "Menu do site" });
+await siteMenu.waitFor({ state: "visible" });
+const menuLinks = await siteMenu.getByRole("navigation", { name: "Seções principais" }).getByRole("link").evaluateAll((links) => links.map((link) => [link.textContent, getComputedStyle(link).fontFamily.toLowerCase().includes("newsreader")]));
+assert.deepEqual(menuLinks.map(([label]) => label), ["A Casa", "Suítes", "Ambientes", "Experiências", "Localização"]);
+assert.ok(menuLinks.every(([, serif]) => serif), "Main menu links use Newsreader");
+assert.equal(await siteMenu.locator("img").count(), 2, "The open menu shows two photos of the house");
+await page.waitForTimeout(1300);
+await siteMenu.getByRole("link", { name: "Localização" }).click();
+await page.waitForFunction(() => document.querySelector("header")?.dataset.menu === "closed", null, { timeout: 3000 });
+await page.waitForTimeout(900);
+const locationTop = await page.locator("#localizacao").evaluate((section) => section.getBoundingClientRect().top);
+assert.ok(Math.abs(locationTop) <= 120, `Menu link should land on the section (top=${locationTop})`);
+assert.equal(await page.locator("main").getAttribute("inert"), null);
 const suites = page.getByRole("region", { name: "Suítes da Casa Praiamar" });
 await suites.getByRole("button", { name: "Próxima suíte" }).click();
 await suites.getByText("02 / 05").waitFor({ state: "visible" });
@@ -534,7 +553,7 @@ assert.equal(await motionPage.locator("header").getAttribute("data-hidden"), "tr
 await motionPage.evaluate(() => window.scrollTo(0, 3150)); await motionPage.waitForTimeout(300);
 assert.equal(await motionPage.locator("header").getAttribute("data-hidden"), null, "Header returns on scroll up");
 await motionPage.evaluate(() => window.scrollTo(0, 3600)); await motionPage.waitForTimeout(300);
-await motionPage.locator("header a").first().focus(); await motionPage.waitForTimeout(100);
+await motionPage.locator("header button[aria-controls=\"site-menu\"]").focus(); await motionPage.waitForTimeout(100);
 assert.equal(await motionPage.locator("header").getAttribute("data-hidden"), null, "Header returns when focused from the keyboard");
 // back/forward navigation skips the opening
 await motionPage.goto(`${baseUrl}/pagina-inexistente`);
@@ -553,6 +572,20 @@ await blockedPage.goto(baseUrl);
 await introDone(blockedPage);
 assert.ok(Date.now() - start <= 3800, "Opening must leave at its cap when the hero photo fails");
 await blocked.close();
+// Desktop menu: panel unfolds from the top-left corner, the page behind dims, clicking the dimmed page closes it
+const desk = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const deskPage = await desk.newPage();
+await deskPage.goto(baseUrl);
+await introDone(deskPage);
+await deskPage.getByRole("button", { name: "Abrir menu" }).click();
+await deskPage.waitForTimeout(1400);
+const panelBox = await deskPage.getByRole("dialog", { name: "Menu do site" }).boundingBox();
+assert.ok(panelBox && panelBox.x === 0 && panelBox.width < 1440 * 0.7 && panelBox.width > 1440 * 0.5, `Desktop panel sits on the left (${panelBox?.width}px)`);
+assert.equal(await deskPage.getByRole("button", { name: "Fechar menu" }).getAttribute("aria-expanded"), "true");
+await deskPage.mouse.click(1300, 600);
+await deskPage.waitForFunction(() => document.querySelector("header")?.dataset.menu === "closed", null, { timeout: 3000 });
+assert.equal(await deskPage.locator(":focus").getAttribute("aria-label"), "Abrir menu", "Focus returns to MENU after closing");
+await desk.close();
 // Deep link to a section: opening runs, then the visitor lands on that section
 const deep = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const deepPage = await deep.newPage();

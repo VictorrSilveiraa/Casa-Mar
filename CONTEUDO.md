@@ -16,11 +16,14 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 ## Navegação
 
-- A Casa → `#a-casa`
-- Ambientes → `#ambientes`
-- Acomodações → `#acomodacoes`
-- Localização → `#localizacao`
-- Botão: Reservar → `#reservas` (barra de consulta do hero)
+> Atualizado em 02/12/2026 a pedido do proprietário: a barra mostra **MENU** à esquerda, a logo no centro e **Reservar** à direita, em todas as telas. O menu abre um painel (meia tela no desktop, tela cheia no mobile). Textos em `lib/content.ts` (`menu`).
+
+- **Barra:** MENU (vira FECHAR com o painel aberto) · logo (volta ao início) · Reservar → link único de reserva (`lib/contact.ts`)
+- **Painel — sobretítulo:** PRAIA DE ARPOEIRAS · ACARAÚ, CE
+- **Links principais (Newsreader 300):** A Casa → `#a-casa` · Suítes → `#suites` · Ambientes → `#ambientes` · Experiências → `#experiencias` · Localização → `#localizacao`
+- **Links menores:** Diferenciais → `#diferenciais` · Hospitalidade → `#hospitalidade` · Perguntas frequentes → `#informacoes` · Reservar → link único de reserva
+- **Fotos:** A casa (fachada ao entardecer) → `#a-casa` · Ambientes (piscina à noite) → `#ambientes`
+- **Assinatura (só desktop):** CASA PRAIAMAR · O privilégio de viver sem pressa.
 
 ## 1. Hero — `#topo` / `#reservas`
 
