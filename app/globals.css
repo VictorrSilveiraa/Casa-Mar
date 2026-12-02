@@ -21,7 +21,7 @@
    * Type scale — docs/REGRAS-TIPOGRAFIA.md §2. Fluid between 390px (mobile reference) and 1440px
    * (desktop reference), capped for large screens: clamp(mobile, intercept + slope·vw, cap).
    *   role            390px   1440px   cap
-   *   display (h1)     48      96      112
+   *   display (h1)     40      72       80
    *   h2               36      50       50
    *   h3 / highlight   22      26       28
    *   question         17      20       21
@@ -30,7 +30,7 @@
    *   action/nav       15      16       16
    *   label/eyebrow    12      13       13
    */
-  --text-display: clamp(3rem, 1.886rem + 4.571vw, 7rem);
+  --text-display: clamp(2.5rem, 1.757rem + 3.048vw, 5rem); /* 40 → 72, cap 80: smaller centred hero title (02/12/2026) */
   --text-h2: clamp(2.25rem, 1.925rem + 1.333vw, 3.125rem);
   --text-h3: clamp(1.375rem, 1.282rem + 0.381vw, 1.75rem);
   --text-question: clamp(1.0625rem, 0.993rem + 0.286vw, 1.3125rem);

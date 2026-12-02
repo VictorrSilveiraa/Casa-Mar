@@ -40,11 +40,10 @@ export const content = {
     statement: "O privilégio de viver sem pressa.",
   },
   hero: {
-    eyebrow: "CASA PRAIAMAR — ARPOEIRAS, CEARÁ",
+    // Hero minimalista (02/12/2026): só o local, o título e o convite para rolar.
+    eyebrow: "PRAIA DE ARPOEIRAS · CEARÁ",
     titleLines: ["Onde a casa", "encontra o mar."],
-    description: "Um refúgio à beira-mar para viver dias de tranquilidade, conforto e momentos que merecem ser lembrados.",
-    action: "Descubra a Praiamar",
-    scroll: "Explore a experiência",
+    scroll: "Explore",
   },
   essence: {
     title: "Há lugares que nos fazem esquecer das horas.",

@@ -24,7 +24,8 @@ As dimensões e descrições foram verificadas abrindo os 15 arquivos. A extens�
 
 ## Proposta de composição
 
-- **Hero:** usar explicitamente o par nomeado para desktop e mobile. A referência `Desktop · 1440.pdf` usa esta foto com navegação transparente e título grande alinhado à esquerda. Preservar a escala, o respiro e a fotografia; aplicar os textos oficiais e a paleta do projeto. **A consulta fica em seção própria abaixo da hero**, sem barra sobre a imagem.
+- **Hero (02/12/2026):** foto real `Nova Hero PC.jpg` (casa ao entardecer, espreguiçadeiras e coqueiros); derivados em `assets/hero/` (2880 px e recorte vertical 3:5 para o mobile). O original fica intocado na raiz.
+- **Hero (histórico):** usar explicitamente o par nomeado para desktop e mobile. A referência `Desktop · 1440.pdf` usa esta foto com navegação transparente e título grande alinhado à esquerda. Preservar a escala, o respiro e a fotografia; aplicar os textos oficiais e a paleta do projeto. **A consulta fica em seção própria abaixo da hero**, sem barra sobre a imagem.
 - **Ambientes:** composição assimétrica com a piscina noturna central (`13_47_46-2`) em imagem grande, cozinha (`13_47_25-1`) em bloco secundário e ambiente social coberto (`13_47_31-2`) em retrato/corte menor. A foto de fim de tarde (`13_48_02-3`) pode pontuar a transição.
 - **Galeria de ambientes:** piscina diurna e noturna, cozinha e ambiente social. Evitar fotos quase repetidas em sequência.
 - **Acomodações:** não há foto identificável do interior de suíte. Manter a seção com os fatos e texto oficiais, apoiada por arquitetura exterior quando fizer sentido; não apresentar fachada como quarto. O CTA “Conheça as acomodações” deve virar âncora para `#informacoes` enquanto não houver ao menos duas fotos de suíte, conforme `PROMPT-TAREFA.md`.

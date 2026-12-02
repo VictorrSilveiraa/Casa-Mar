@@ -27,11 +27,12 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 ## 1. Hero — `#topo` / `#reservas`
 
-- **Eyebrow:** CASA PRAIAMAR — ARPOEIRAS, CEARÁ
-- **H1 (Newsreader 300):** Onde a casa encontra o mar.
-- **Apoio:** Um refúgio à beira-mar para viver dias de tranquilidade, conforto e momentos que merecem ser lembrados.
-- **Botão secundário:** Descubra a Praiamar → rola para `#a-casa`
-- **Indicação de scroll (opcional):** Explore a experiência
+> Atualizado em 02/12/2026 a pedido do proprietário: hero minimalista e centralizado, com a nova foto real da casa ao entardecer. Parágrafo de apoio e botão saíram (o texto da essência, logo abaixo, cumpre esse papel).
+
+- **Foto:** Casa Praiamar ao entardecer (`Nova Hero PC.jpg`; recorte vertical da mesma foto no mobile)
+- **Local (overline):** PRAIA DE ARPOEIRAS · CEARÁ
+- **H1 (Newsreader 300, centralizado):** Onde a casa encontra o mar.
+- **Indicação de scroll:** Explore → `#a-casa`
 
 **Barra de consulta** — *removida do site em 25/11/2026; reservas pelo botão "Reservar" → WhatsApp (ver AGENTS.md §10).*
 

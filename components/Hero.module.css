@@ -1,46 +1,67 @@
-.hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; color: var(--color-white); background: var(--color-ink); }
+/*
+ * Hero (02/12/2026) — minimal, centred composition after Awwwards / hospitality references:
+ * full-bleed photo, one serif title, the place above it, a scroll cue at the bottom centre.
+ * The title sits in the lower third, over the darker lawn and loungers, so the house stays clear.
+ *
+ * Entrance (keys on html[data-intro], set when the opening curtain leaves):
+ *   photo settles 1.14 → 1 over 2.6s · veil lifts .55 → 0 over 1.8s
+ *   place: fades in while its letters close from .42em to the overline tracking (300ms delay)
+ *   title: each word rises out of its own mask, 1.3s, 85ms apart (from 480ms)
+ *   scroll cue: appears at 1.5s; a light then travels down its line every 2.8s
+ */
+.hero { position: relative; isolation: isolate; height: 100svh; min-height: 560px; overflow: hidden; color: var(--color-white); background: var(--color-ink); }
 .photo { position: absolute; inset: 0; }
-.photo img { object-position: 50% 58%; }
-.scrim { position: absolute; right: 0; left: 0; pointer-events: none; }
-.topScrim { top: 0; height: 280px; background: linear-gradient(to bottom, rgb(12 42 46 / .5), transparent); }
-.bottomScrim { bottom: 0; height: min(640px, 71.111%); background: linear-gradient(to top, rgb(12 42 46 / .7), rgb(12 42 46 / .43) 40%, transparent); }
-.content { position: absolute; z-index: 1; top: 61%; left: var(--header-edge); width: min(740px, calc(100% - 2 * var(--header-edge))); transform: translateY(-50%); }
-.eyebrow { font-size: var(--text-eyebrow); font-family: var(--font-sans-ui); font-weight: 400; letter-spacing: var(--tracking-eyebrow); margin-bottom: 1.4rem; }
-.content h1 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: -.02em; margin-bottom: 1.625rem; max-width: 720px; text-shadow: 0 2px 28px rgb(12 42 46 / .35); font-optical-sizing: auto; }
-.content h1 .line { display: block; }
-.description { max-width: 30rem; font-family: var(--font-sans); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); margin-bottom: 1.125rem; }
-.link { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .75rem 1.25rem; border: 1px solid currentColor; background: transparent; font-family: var(--font-sans); font-weight: 300; font-size: var(--text-action); letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
-.link { --fill: var(--color-background); }
-@media (hover: hover) and (pointer: fine) { .link:hover { color: var(--color-ink); } }
-.scroll { position: absolute; right: var(--header-edge); bottom: 3.25rem; z-index: 1; display: flex; gap: .875rem; align-items: center; text-decoration: none; font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; letter-spacing: .14em; writing-mode: vertical-rl; }
-.scroll span { width: 1px; height: 50px; background: currentColor; }
+.shade, .veil { position: absolute; inset: 0; pointer-events: none; }
+/* Legibility: a soft lift at the top for the header, a deeper fall at the bottom for the title. */
+.shade { background:
+  radial-gradient(ellipse 42% 30% at 50% 70%, rgb(14 18 15 / .3), rgb(14 18 15 / 0) 100%),
+  linear-gradient(to bottom, rgb(14 18 15 / .42) 0%, rgb(14 18 15 / 0) 24%),
+  linear-gradient(to top, rgb(14 18 15 / .7) 0%, rgb(14 18 15 / .44) 30%, rgb(14 18 15 / 0) 64%); }
+.veil { background: var(--color-ink); opacity: 0; }
+
+.content { position: absolute; z-index: 1; inset-inline: var(--header-edge); bottom: clamp(7.5rem, 18vh, 11.5rem); display: grid; justify-items: center; text-align: center; }
+.eyebrow { margin: 0 0 clamp(1.25rem, 2.4vh, 1.75rem); font-family: var(--font-sans-ui); font-size: var(--text-eyebrow); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; text-shadow: 0 1px 16px rgb(14 18 15 / .45); }
+.title { max-width: 16ch; margin: 0; font-family: var(--font-display); font-size: var(--text-display); font-weight: 300; line-height: var(--leading-display); letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 2px 30px rgb(14 18 15 / .35); font-optical-sizing: auto; }
+.line { display: block; }
+/* Each word rises inside its own mask; the clip margin keeps accents and descenders whole. */
+.word { display: inline-block; overflow: clip; overflow-clip-margin: .25em; padding-bottom: .08em; margin-bottom: -.08em; vertical-align: top; }
+.word > span { display: inline-block; }
+
+.scroll { position: absolute; z-index: 1; left: 50%; bottom: clamp(1.25rem, 3.5vh, 2.25rem); display: grid; justify-items: center; gap: .875rem; min-width: var(--target-min); padding: .25rem; color: var(--color-white); font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; transform: translateX(-50%); }
+.scrollLine { position: relative; display: block; width: 1px; height: clamp(2.5rem, 6vh, 3.5rem); overflow: hidden; background: rgb(255 255 255 / .32); }
+.scrollLine::after { content: ""; position: absolute; inset: 0 0 auto; height: 45%; background: var(--color-white); transform: translateY(-100%); }
 .hero :focus-visible { outline-color: var(--color-white); }
 
-/* Entrance after the opening curtain (spec §6). States key on html[data-intro]: absent → hidden, exiting/done → shown. */
-:global(html.js) .photo img { transition: transform var(--dur-settle) var(--ease-out-strong); }
-:global(html.js:not([data-intro])) .photo img { transform: scale(1.08); }
-:global(html.js) .line { overflow: clip; overflow-clip-margin: 2rem; padding-bottom: .1em; margin-bottom: -.1em; }
-:global(html.js) .line > span { display: block; transition: transform 1000ms var(--ease-out-strong); transition-delay: calc(300ms + var(--i, 0) * 110ms); }
-:global(html.js:not([data-intro])) .line > span { transform: translateY(105%); }
-:global(html.js) :is(.eyebrow, .description, .link) { transition: opacity 700ms var(--ease-out-strong), transform 700ms var(--ease-out-strong), background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
-:global(html.js) .eyebrow { transition-delay: 520ms, 520ms, 0ms, 0ms; }
-:global(html.js) .description { transition-delay: 580ms, 580ms, 0ms, 0ms; }
-:global(html.js) .link { transition-delay: 630ms, 630ms, 0ms, 0ms; }
-:global(html.js:not([data-intro])) :is(.eyebrow, .description, .link) { opacity: 0; transform: translateY(12px); }
-:global(html.js) .scroll span { transform-origin: top center; transition: transform 900ms var(--ease-out-strong) 900ms; }
-:global(html.js:not([data-intro])) .scroll span { transform: scaleY(0); }
-@media (prefers-reduced-motion: reduce) {
-  :global(html.js) :is(.photo img, .line > span, .scroll span) { transform: none !important; }
-  :global(html.js) :is(.eyebrow, .description, .link) { transform: none !important; transition: opacity 300ms ease-out !important; }
+/* ---- entrance ---- */
+:global(html.js) .photo img { transition: transform 2600ms cubic-bezier(.16, 1, .3, 1); }
+:global(html.js:not([data-intro])) .photo img { transform: scale(1.14); }
+:global(html.js) .veil { transition: opacity 1800ms var(--ease-out-strong); }
+:global(html.js:not([data-intro])) .veil { opacity: .55; }
+:global(html.js) .eyebrow { transition: opacity 1200ms var(--ease-out-strong) 300ms, letter-spacing 1600ms var(--ease-out-strong) 300ms; }
+:global(html.js:not([data-intro])) .eyebrow { opacity: 0; letter-spacing: .42em; }
+:global(html.js) .word > span { transition: transform 1300ms var(--ease-out-strong); transition-delay: calc(480ms + var(--w, 0) * 85ms); }
+:global(html.js:not([data-intro])) .word > span { transform: translateY(110%); }
+:global(html.js) .scroll { transition: opacity 900ms var(--ease-out-strong) 1500ms; }
+:global(html.js:not([data-intro])) .scroll { opacity: 0; }
+:global(html[data-intro="done"]) .scrollLine::after { animation: cue 2800ms cubic-bezier(.65, 0, .35, 1) 400ms infinite; }
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  55%, 100% { transform: translateY(230%); }
 }
+@media (hover: hover) and (pointer: fine) {
+  .scroll:hover .scrollLine { background: rgb(255 255 255 / .55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(html.js) :is(.photo img, .word > span) { transform: none !important; }
+  :global(html.js) .eyebrow { letter-spacing: var(--tracking-eyebrow) !important; }
+  .scrollLine::after { animation: none !important; transform: none; height: 100%; opacity: .6; }
+}
+
+/* ---- phones and tablets (900px: typographic breakpoint) ---- */
 @media (max-width: 900px) {
-  .hero { min-height: 600px; }
-  .photo img { object-position: 50% 57%; }
-  .topScrim { height: 180px; background: linear-gradient(to bottom, rgb(12 42 46 / .42), transparent); }
-  .bottomScrim { height: 68%; background: linear-gradient(to top, rgb(12 42 46 / .76), rgb(12 42 46 / .44) 45%, transparent); }
-  .content { top: auto; left: var(--gutter); bottom: clamp(2.5rem, 6vh, 4rem); width: min(600px, calc(100% - 2 * var(--gutter))); transform: none; }
-  .content h1 { font-size: var(--text-display); line-height: 1; max-width: 600px; margin-bottom: 1rem; text-shadow: 0 2px 24px rgb(12 42 46 / .35); }
-  .description { font-size: var(--text-lead); line-height: 1.5; max-width: 320px; margin-bottom: 0; }
-  .eyebrow { font-size: var(--text-eyebrow); margin-bottom: 1rem; }
-  .link, .scroll { display: none; }
+  .shade { background:
+    linear-gradient(to bottom, rgb(14 18 15 / .38) 0%, rgb(14 18 15 / 0) 20%),
+    linear-gradient(to top, rgb(14 18 15 / .74) 0%, rgb(14 18 15 / .46) 34%, rgb(14 18 15 / 0) 66%); }
+  .content { inset-inline: var(--gutter); bottom: clamp(6.5rem, 16vh, 9rem); }
+  .title { max-width: 12ch; }
 }
