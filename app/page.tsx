@@ -32,13 +32,19 @@ export default function Home() {
       <Hero />
 
       <section id="a-casa" className={`${styles.section} ${styles.essence}`} aria-labelledby="essence-title">
+        {/* Editorial spread (02/12/2026): title and text side by side, then two photos, large and small, offset. */}
         <div className={`${styles.container} ${styles.essenceGrid}`}>
+          <div className={styles.essenceTitle} data-essence-title><SectionHeading id="essence-title" title={content.essence.title} /></div>
           <div className={styles.essenceCopy} data-essence-copy>
-            <SectionHeading id="essence-title" title={content.essence.title} />
             <div className={styles.paragraphs} data-reveal="fade" style={{ "--reveal-delay": "200ms" } as React.CSSProperties}>{content.essence.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
             <div data-reveal="fade" style={{ "--reveal-delay": "320ms" } as React.CSSProperties}><TextLink href="#ambientes">{content.essence.action}</TextLink></div>
           </div>
-          <div className={styles.essenceImage} data-essence-image data-reveal="image"><ResponsiveImage image="garden" sizes="(max-width: 767px) 100vw, 48vw" /></div>
+          {content.essence.photos.map((photo, index) => (
+            <figure key={photo.image} className={index === 0 ? styles.essenceMain : styles.essenceDetail} data-essence-image>
+              <div className={styles.essencePhoto} data-reveal="image" style={{ "--reveal-delay": `${index * 180}ms` } as React.CSSProperties}><ResponsiveImage image={photo.image} sizes={index === 0 ? "(max-width: 767px) 100vw, 62vw" : "(max-width: 767px) 56vw, 24vw"} /></div>
+              <figcaption data-reveal="fade" style={{ "--reveal-delay": `${380 + index * 180}ms` } as React.CSSProperties}>{photo.caption}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
