@@ -12,7 +12,7 @@ export function Hero() {
   let word = 0;
   return (
     <section id="topo" className={styles.hero} aria-labelledby="hero-title">
-      <ResponsiveImage image="heroDesktop" mobileImage="heroMobile" sizes="100vw" className={styles.photo} priority />
+      <ResponsiveImage image="heroDesktop" mobileImage="heroMobile" sizes="100vw" className={styles.photo} priority still />
       <div className={styles.shade} aria-hidden="true" />
       <div className={styles.veil} aria-hidden="true" />
       <div className={styles.content}>

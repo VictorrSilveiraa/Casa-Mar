@@ -5,7 +5,7 @@
  *
  * Entrance (keys on html[data-intro], set when the opening curtain leaves):
  *   photo settles 1.14 → 1 over 2.6s · veil lifts .55 → 0 over 1.8s
- *   place: fades in while its letters close from .42em to the overline tracking (300ms delay)
+ *   place: fades in while its letters close from .32em to the overline tracking (300ms delay), on one line
  *   title: each word rises out of its own mask, 1.3s, 85ms apart (from 480ms)
  *   scroll cue: appears at 1.5s; a light then travels down its line every 2.8s
  */
@@ -20,9 +20,10 @@
 .veil { background: var(--color-ink); opacity: 0; }
 
 .content { position: absolute; z-index: 1; inset-inline: var(--header-edge); bottom: clamp(7.5rem, 18vh, 11.5rem); display: grid; justify-items: center; text-align: center; }
-.eyebrow { margin: 0 0 clamp(1.25rem, 2.4vh, 1.75rem); font-family: var(--font-sans-ui); font-size: var(--text-eyebrow); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; text-shadow: 0 1px 16px rgb(14 18 15 / .45); }
-.title { max-width: 16ch; margin: 0; font-family: var(--font-display); font-size: var(--text-display); font-weight: 300; line-height: var(--leading-display); letter-spacing: -.02em; text-wrap: balance; text-shadow: 0 2px 30px rgb(14 18 15 / .35); font-optical-sizing: auto; }
-.line { display: block; }
+.eyebrow { margin: 0 0 clamp(1.25rem, 2.4vh, 1.75rem); white-space: nowrap; font-family: var(--font-sans-ui); font-size: var(--text-eyebrow); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; text-shadow: 0 1px 16px rgb(14 18 15 / .45); }
+/* Capitals (owner, 02/12/2026): smaller size, heading leading for air between the lines, no tracking on Newsreader. */
+.title { margin: 0; font-family: var(--font-display); font-size: var(--text-display); font-weight: 300; line-height: var(--leading-heading); letter-spacing: 0; text-transform: uppercase; text-shadow: 0 2px 30px rgb(14 18 15 / .35); font-optical-sizing: auto; }
+.line { display: block; white-space: nowrap; }
 /* Each word rises inside its own mask; the clip margin keeps accents and descenders whole. */
 .word { display: inline-block; overflow: clip; overflow-clip-margin: .25em; padding-bottom: .08em; margin-bottom: -.08em; vertical-align: top; }
 .word > span { display: inline-block; }
@@ -38,7 +39,8 @@
 :global(html.js) .veil { transition: opacity 1800ms var(--ease-out-strong); }
 :global(html.js:not([data-intro])) .veil { opacity: .55; }
 :global(html.js) .eyebrow { transition: opacity 1200ms var(--ease-out-strong) 300ms, letter-spacing 1600ms var(--ease-out-strong) 300ms; }
-:global(html.js:not([data-intro])) .eyebrow { opacity: 0; letter-spacing: .42em; }
+/* Starts slightly spread and closes in; nowrap keeps it on one line on narrow phones (no jump). */
+:global(html.js:not([data-intro])) .eyebrow { opacity: 0; letter-spacing: .32em; }
 :global(html.js) .word > span { transition: transform 1300ms var(--ease-out-strong); transition-delay: calc(480ms + var(--w, 0) * 85ms); }
 :global(html.js:not([data-intro])) .word > span { transform: translateY(110%); }
 :global(html.js) .scroll { transition: opacity 900ms var(--ease-out-strong) 1500ms; }
@@ -63,5 +65,4 @@
     linear-gradient(to bottom, rgb(14 18 15 / .38) 0%, rgb(14 18 15 / 0) 20%),
     linear-gradient(to top, rgb(14 18 15 / .74) 0%, rgb(14 18 15 / .46) 34%, rgb(14 18 15 / 0) 66%); }
   .content { inset-inline: var(--gutter); bottom: clamp(6.5rem, 16vh, 9rem); }
-  .title { max-width: 12ch; }
 }

@@ -324,7 +324,7 @@ for (const width of widths) {
     assert.match(typography.h1.family, /^newsreader300/i);
     // Fluid scale (docs/REGRAS-TIPOGRAFIA.md §2): reference values at 390px and 1440px.
     const near = (value, expected, label) => assert.ok(Math.abs(parseFloat(value) - expected) <= 0.5, `${label} is ${value}, expected ~${expected}px`);
-    near(typography.h1.size, mobile ? 40 : 72, "h1");
+    near(typography.h1.size, mobile ? 30 : 56, "h1");
     assert.equal(typography.h1.weight, "300");
     assert.match(typography.h2.family, /^newsreader300/i);
     near(typography.h2.size, mobile ? 36 : 50, "h2");
