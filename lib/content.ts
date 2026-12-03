@@ -153,9 +153,8 @@ export const content = {
       title: "Suítes | Casa Praiamar, Praia de Arpoeiras (CE)",
       description: "Seis suítes climatizadas e padronizadas na Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): cama de casal, frigobar, Wi-Fi, Smart TV e vista para o mar.",
     },
-    hero: { eyebrow: "CASA PRAIAMAR · SEIS SUÍTES", titleLines: ["Acomodações"], scroll: "Explore" },
+    hero: { titleLines: ["Acomodações"], scroll: "Explore" },
     intro: {
-      eyebrow: "AS SUÍTES",
       title: "Seis suítes, um mesmo cuidado.",
       paragraphs: [
         "Depois de um dia de sol e mar, nada melhor do que encontrar um ambiente acolhedor para renovar as energias.",
@@ -175,7 +174,6 @@ export const content = {
       images: ["suiteBed", "suiteHammock", "suiteGlassDoor", "suiteArtwork", "suiteDesk"],
     },
     amenities: {
-      eyebrow: "PADRÃO DAS SUÍTES",
       title: "Comodidades",
       description: "O que você encontra em cada uma das seis suítes da casa.",
       items: [

@@ -45,13 +45,13 @@ export default function SuitesPage() {
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <Header />
     <main id="conteudo">
-      <Hero image="suitesBanner" mobileImage="suitesBannerMobile" eyebrow={copy.hero.eyebrow} titleLines={copy.hero.titleLines} scroll={{ label: copy.hero.scroll, href: "#apresentacao" }} variant="banner" />
+      <Hero image="suitesBanner" mobileImage="suitesBannerMobile" eyebrow={null} titleLines={copy.hero.titleLines} scroll={{ label: copy.hero.scroll, href: "#apresentacao" }} variant="banner" />
 
       {/* 1 · The idea: text on the left, a tall detail photo on the right */}
       <section id="apresentacao" className={`${styles.section} ${styles.intro}`} aria-labelledby="intro-title">
         <div className={`${styles.container} ${styles.introGrid}`}>
           <div className={styles.introCopy}>
-            <SectionHeading id="intro-title" eyebrow={copy.intro.eyebrow} title={copy.intro.title} />
+            <SectionHeading id="intro-title" title={copy.intro.title} />
             <div className={styles.paragraphs} data-reveal="fade" style={delay(200)}>{copy.intro.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
             <dl className={styles.facts}>
               {copy.intro.facts.map((fact, index) => (
@@ -75,7 +75,7 @@ export default function SuitesPage() {
       <section id="comodidades" className={`${styles.section} ${styles.amenities}`} aria-labelledby="amenities-title">
         <div className={`${styles.container} ${styles.amenitiesGrid}`}>
           <div className={styles.amenitiesHeading}>
-            <SectionHeading id="amenities-title" eyebrow={copy.amenities.eyebrow} title={copy.amenities.title} />
+            <SectionHeading id="amenities-title" title={copy.amenities.title} />
             <p className={styles.amenitiesDescription} data-reveal="fade" style={delay(200)}>{copy.amenities.description}</p>
           </div>
           <ul className={styles.amenityList}>

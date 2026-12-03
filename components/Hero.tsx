@@ -8,7 +8,8 @@ import styles from "./Hero.module.css";
 type Props = {
   image?: ImageKey;
   mobileImage?: ImageKey;
-  eyebrow?: string;
+  /** null leaves the line out (suítes banner). */
+  eyebrow?: string | null;
   titleLines?: readonly string[];
   scroll?: { label: string; href: string };
   /** "full" fills the first screen (home); "banner" is shorter, for inner pages (suítes). */
@@ -36,7 +37,7 @@ export function Hero({
       <div className={styles.shade} aria-hidden="true" />
       <div className={styles.veil} aria-hidden="true" />
       <div className={styles.content}>
-        <p className={styles.eyebrow}>{eyebrow}</p>
+        {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
         <h1 id="hero-title" className={styles.title}>
           {titleLines.map((line) => (
             <span key={line} className={styles.line}>

@@ -186,15 +186,14 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 > Criada em 03/12/2026 a pedido do proprietário. As seis suítes são iguais, por isso a página apresenta um padrão único. Textos em `lib/content.ts` (`suitesPage`). Os links do menu e do rodapé apontam para `/#seção`, para funcionarem a partir desta página. **Textos novos (exceto a frase de abertura e os fatos da casa) aguardam revisão do proprietário.**
 
 - **Banner:** foto da ala das suítes ao anoitecer (`BANNER SUITES.jpg`; recorte vertical no mobile), mais baixo que a tela.
-  - Overline: CASA PRAIAMAR · SEIS SUÍTES
   - H1 (MAIÚSCULAS, mesmo tamanho do hero da inicial): Acomodações
   - Indicação de scroll: Explore → `#apresentacao`
-- **Apresentação:** AS SUÍTES · *Seis suítes, um mesmo cuidado.*
+- **Apresentação:** *Seis suítes, um mesmo cuidado.*
   - Depois de um dia de sol e mar, nada melhor do que encontrar um ambiente acolhedor para renovar as energias.
   - As seis suítes da Casa Praiamar seguem o mesmo padrão: climatizadas, com a mesma composição e o mesmo conforto. Não existe quarto melhor ou pior, cada hóspede encontra a mesma experiência.
   - Números: 06 Suítes padronizadas · 24 Hóspedes na casa
 - **Galeria:** GALERIA · *As suítes, de perto.* · botão Ver em tela cheia (abre a galeria de suítes)
-- **Comodidades:** PADRÃO DAS SUÍTES · *Comodidades* · O que você encontra em cada uma das seis suítes da casa.
+- **Comodidades:** *Comodidades* · O que você encontra em cada uma das seis suítes da casa.
   - 6 suítes padronizadas · Cama de casal · Ar-condicionado · Frigobar · Wi-Fi · Smart TV · Vista para o mar · Roupas de cama e banho · Serviço de camareira
 - **Frase sobre foto:** O privilégio de viver sem pressa.
 - **Para a sua estadia:** PARA A SUA ESTADIA · *Bom saber antes de chegar.*
