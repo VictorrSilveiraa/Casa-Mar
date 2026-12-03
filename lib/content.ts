@@ -57,7 +57,7 @@ export const content = {
   suites: {
     title: "Nossas suítes",
     action: "Conheça nossas suítes",
-    images: ["suiteNordestina", "suitePassaro", "suiteArvoreLoft", "suiteArvore", "suiteRenda"],
+    images: ["suiteBed", "suiteHammock", "suiteGlassDoor", "suiteArtwork", "suiteDesk"],
   },
   features: {
     eyebrow: "PENSADA PARA VIVER BEM",
