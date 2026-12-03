@@ -1,0 +1,33 @@
+/*
+ * Suites gallery (/suites, 03/12/2026). Dark olive ground, like the suites track on the home page.
+ * Desktop: one row at a common height; each photo keeps its own proportion (--ratio from images.ts).
+ * The row starts on the container's left line and bleeds off the right edge.
+ * 900px and below: every photo in the same 4:5 frame, centred, the neighbours peeking at the sides.
+ */
+.section { --edge: max(var(--gutter), calc((100vw - var(--container)) / 2)); overflow: hidden; padding-block: clamp(4.5rem, 3rem + 3vw, 6rem); background: var(--color-olive-deep); color: var(--color-background); }
+.intro { width: min(calc(100% - 2 * var(--gutter)), var(--container)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; }
+.heading :global(h2) { color: var(--color-background); }
+.heading > p { color: var(--color-background); }
+.action { min-height: 52px; padding: .75rem 1.25rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-background); background: transparent; color: var(--color-background); font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; line-height: normal; letter-spacing: .12em; text-align: center; text-transform: uppercase; white-space: nowrap; transition: color var(--dur-fast) var(--ease-out); --fill: var(--color-background); }
+@media (hover: hover) and (pointer: fine) { .action:hover { color: var(--color-ink); } }
+
+.track { display: flex; align-items: stretch; gap: clamp(1rem, 1.6vw, 1.75rem); margin-top: clamp(2.75rem, 2rem + 2.5vw, 4.5rem); padding: 0 var(--edge) clamp(2.5rem, 2rem + 1.5vw, 3.5rem); overflow-x: auto; overscroll-behavior-inline: contain; scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.slide { position: relative; flex: 0 0 auto; height: clamp(22rem, 58svh, 42rem); aspect-ratio: var(--ratio); max-width: 78vw; margin: 0; overflow: hidden; scroll-snap-align: start; background: rgb(0 0 0 / .12); }
+.slide :global(img) { transition: transform var(--dur-image) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .slide:hover :global(img) { transform: scale(1.025); } }
+.section :focus-visible { outline-color: var(--color-background); }
+
+@media (max-width: 900px) {
+  /* Photos first, then the controls, then the full-screen invitation (as on the home page). */
+  .section { display: flex; flex-direction: column; }
+  .intro { display: contents; }
+  .heading { order: 1; width: calc(100% - 2 * var(--gutter)); margin-inline: auto; }
+  .track { order: 2; }
+  .controls { order: 3; }
+  .actionWrap { order: 4; margin: 2.5rem var(--gutter) 0; }
+  .track { gap: .75rem; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .slide { width: min(86vw, 32rem); height: auto; aspect-ratio: 4 / 5; max-width: none; scroll-snap-align: center; }
+}
+@media (max-width: 480px) { .action { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .slide :global(img) { transition: none; } }

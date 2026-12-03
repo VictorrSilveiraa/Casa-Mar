@@ -48,12 +48,13 @@ export function splitLines(el: HTMLElement): void {
   el.dataset.split = "true";
 }
 
-/** Observes every pending `[data-reveal]` and marks it `data-visible` once. Returns a cleanup. */
+/**
+ * Observes every pending `[data-reveal]` and marks it `data-visible` once. Elements that arrive later
+ * (a page streamed in after a client-side navigation) are picked up by a MutationObserver. Returns a cleanup.
+ */
 export function startReveals(): () => void {
-  const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-visible])"))
-    .filter((element) => !element.closest("dialog"));
-  const lineTargets = targets.filter((element) => element.dataset.reveal === "lines");
-  lineTargets.forEach(splitLines);
+  const lineTargets = new Set<HTMLElement>();
+  const observed = new WeakSet<HTMLElement>();
 
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -62,19 +63,36 @@ export function startReveals(): () => void {
       observer.unobserve(entry.target);
     }
   }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
-  targets.forEach((target) => observer.observe(target));
+
+  const collect = (root: ParentNode) => {
+    const found = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]:not([data-visible])"));
+    if (root instanceof HTMLElement && root.matches("[data-reveal]:not([data-visible])")) found.unshift(root);
+    for (const element of found) {
+      if (observed.has(element) || element.closest("dialog")) continue;
+      observed.add(element);
+      if (element.dataset.reveal === "lines") { splitLines(element); lineTargets.add(element); }
+      observer.observe(element);
+    }
+  };
+  collect(document);
+
+  const mutations = new MutationObserver((records) => {
+    for (const record of records) record.addedNodes.forEach((node) => { if (node instanceof HTMLElement) collect(node); });
+  });
+  mutations.observe(document.body, { childList: true, subtree: true });
 
   let resizeTimer = 0;
   const onResize = () => {
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
-      lineTargets.filter((element) => !element.dataset.visible).forEach(splitLines);
+      lineTargets.forEach((element) => { if (!element.isConnected) lineTargets.delete(element); else if (!element.dataset.visible) splitLines(element); });
     }, 150);
   };
   window.addEventListener("resize", onResize, { passive: true });
 
   return () => {
     observer.disconnect();
+    mutations.disconnect();
     window.clearTimeout(resizeTimer);
     window.removeEventListener("resize", onResize);
   };

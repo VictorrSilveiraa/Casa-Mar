@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { content } from "@/lib/content";
 import { ReserveLink } from "./ReserveLink";
 import styles from "./Footer.module.css";
@@ -31,14 +32,14 @@ export function Footer() {
       <div className={styles.inner}>
         <div className={styles.info} data-footer-info>
           <div className={styles.identity}>
-            <a className={styles.brand} href="#topo">{content.footer.brand}</a>
+            <Link className={styles.brand} href="/#topo">{content.footer.brand}</Link>
             <p className={styles.statement}>{content.footer.statement}</p>
           </div>
 
           <div className={styles.navigationGroup}>
             <p className={styles.label}>{content.footer.navigationLabel}</p>
             <nav className={styles.navigation} aria-label="Navegação do rodapé">
-              {content.footer.links.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
+              {content.footer.links.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
               <ReserveLink source="footer-nav">{content.footer.reserveLink}</ReserveLink>
             </nav>
           </div>
@@ -55,9 +56,9 @@ export function Footer() {
       </div>
 
       <div className={styles.wordmarkFrame}>
-        <a className={styles.wordmark} href="#topo" aria-label="Casa Praiamar — voltar ao início" data-footer-wordmark>
+        <Link className={styles.wordmark} href="/#topo" aria-label="Casa Praiamar — voltar ao início" data-footer-wordmark>
           {content.footer.wordmark}
-        </a>
+        </Link>
       </div>
     </footer>
   );

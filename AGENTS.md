@@ -47,7 +47,9 @@ Em caso de conflito entre regras, vale esta ordem:
 
 **Nunca inventar:** preços, promoções, disponibilidade, avaliações, depoimentos, estrelas, número de quartos diferente de 6, spa, academia, restaurante, transfer, distâncias, regras de check-in/check-out, políticas de cancelamento, endereço exato, telefone, e-mail, CNPJ, amenidades não confirmadas.
 
-Também não afirmar: vista para o mar em todas as suítes, varanda, TV, tipo de cama, banheira, equipe 24 horas, alimentação incluída.
+- **Suítes (confirmado pelo proprietário em 03/12/2026):** as seis suítes são iguais (padronizadas), com cama de casal, ar-condicionado, frigobar, Wi-Fi, Smart TV e vista para o mar. Página própria em `/suites` (`app/suites/page.tsx`, textos em `lib/content.ts` → `suitesPage`).
+
+Também não afirmar: varanda, banheira, equipe 24 horas, alimentação incluída, capacidade por suíte.
 
 ## 6. Tipografia (regra obrigatória)
 

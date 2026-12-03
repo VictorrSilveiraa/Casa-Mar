@@ -1,4 +1,6 @@
+import { preload } from "react-dom";
 import { content } from "@/lib/content";
+import { imageSrcSet, imageUrl } from "@/lib/images";
 import { siteConfig } from "@/lib/site.config";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -25,6 +27,9 @@ function TextLink({ href, children, external = false }: { href: string; children
 }
 
 export default function Home() {
+  // Hero photo per screen, preloaded with high priority (moved here from the layout on 03/12/2026 so other pages skip it).
+  preload(imageUrl("heroMobile", 1200, "avif"), { as: "image", imageSrcSet: imageSrcSet("heroMobile", "avif"), imageSizes: "100vw", type: "image/avif", media: "(max-width: 767px)", fetchPriority: "high" });
+  preload(imageUrl("heroDesktop", 2880, "avif"), { as: "image", imageSrcSet: imageSrcSet("heroDesktop", "avif"), imageSizes: "100vw", type: "image/avif", media: "(min-width: 768px)", fetchPriority: "high" });
   return <>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <Header />

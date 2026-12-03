@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, Ref } from "react";
+import Link from "next/link";
 import { content } from "@/lib/content";
 import type { ImageKey } from "@/lib/images";
 import { ReserveLink } from "./ReserveLink";
@@ -32,12 +33,12 @@ export function SiteMenu({ state, onClose, onNavigate, ref }: Props) {
           <p className={`${styles.eyebrow} ${styles.item}`} data-menu-item style={order(index++, total)}>{copy.eyebrow}</p>
           <nav className={styles.primary} aria-label={copy.primaryLabel}>
             {copy.primary.map((item) => (
-              <a key={item.href} href={item.href} onClick={onNavigate} className={styles.item} data-menu-item style={order(index++, total)}>{item.label}</a>
+              <Link key={item.href} href={item.href} onClick={onNavigate} className={styles.item} data-menu-item style={order(index++, total)}>{item.label}</Link>
             ))}
           </nav>
           <nav className={styles.secondary} aria-label={copy.secondaryLabel}>
             {copy.secondary.map((item) => (
-              <a key={item.href} href={item.href} onClick={onNavigate} className={styles.item} data-menu-item style={order(index++, total)}>{item.label}</a>
+              <Link key={item.href} href={item.href} onClick={onNavigate} className={styles.item} data-menu-item style={order(index++, total)}>{item.label}</Link>
             ))}
             <span className={styles.item} data-menu-item style={order(index++, total)}><ReserveLink source="menu" onClick={onNavigate}>{copy.reserve}</ReserveLink></span>
           </nav>
@@ -49,10 +50,10 @@ export function SiteMenu({ state, onClose, onNavigate, ref }: Props) {
         <ul className={styles.features} aria-label="Fotos da casa">
           {copy.features.map((feature, position) => (
             <li key={feature.href} className={styles.feature} style={{ "--p": position } as CSSProperties}>
-              <a href={feature.href} onClick={onNavigate}>
+              <Link href={feature.href} onClick={onNavigate}>
                 <span className={styles.photo}>{state !== "closed" && <ResponsiveImage image={feature.image as ImageKey} sizes="(max-width: 899px) 46vw, 24vw" />}</span>
                 <span className={styles.caption}>{feature.label}</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

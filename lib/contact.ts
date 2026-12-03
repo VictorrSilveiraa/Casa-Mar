@@ -7,4 +7,4 @@ import { siteConfig } from "./site.config";
  */
 export const reservationLink = siteConfig.whatsappNumber
   ? { href: `https://wa.me/${siteConfig.whatsappNumber}`, external: true }
-  : { href: "#informacoes", external: false };
+  : { href: "/#informacoes", external: false };

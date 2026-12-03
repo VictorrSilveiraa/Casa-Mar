@@ -24,6 +24,9 @@ export const images = {
   suiteGlassDoor: { source: "assets/suites/casa-praiamar-suite-porta-vidro.jpg", slug: "suite-porta-vidro", width: 2400, height: 1600, alt: "Suíte com bancada de concreto, fotografia em preto e branco e porta de vidro com cortinas", desktop: "60% 50%", mobile: "66% 50%" },
   suiteArtwork: { source: "assets/suites/casa-praiamar-suite-quadro.jpg", slug: "suite-quadro", width: 1600, height: 2400, alt: "Detalhe da suíte: fotografia emoldurada e luminária de madeira sobre a bancada de concreto", desktop: "50% 56%", mobile: "50% 56%" },
   suiteDesk: { source: "assets/suites/casa-praiamar-suite-bancada.jpg", slug: "suite-bancada", width: 2400, height: 1600, alt: "Bancada de concreto com frigobar, fotografia em preto e branco e porta de madeira entreaberta", desktop: "58% 55%", mobile: "62% 55%" },
+  // Página de suítes (03/12/2026): banner real ao anoitecer (original "BANNER SUITES.jpg" intacto na raiz); recorte 3:4 da mesma foto no mobile.
+  suitesBanner: { source: "assets/suites/casa-praiamar-suites-banner.jpg", slug: "suites-banner", width: 2880, height: 1920, alt: "Ala das suítes da Casa Praiamar ao anoitecer, com redes nos dois andares e a piscina iluminada em primeiro plano", desktop: "50% 60%", mobile: "50% 60%" },
+  suitesBannerMobile: { source: "assets/suites/casa-praiamar-suites-banner-mobile.jpg", slug: "suites-banner-mobile", width: 1200, height: 1600, alt: "Ala das suítes da Casa Praiamar ao anoitecer, com redes nos dois andares e a piscina iluminada em primeiro plano", desktop: "50% 62%", mobile: "50% 62%" },
 } as const;
 
 export const imageWidths = (width: number) => [...new Set([640, 960, 1440, 1920, width].filter((size) => size <= width))].sort((a, b) => a - b);

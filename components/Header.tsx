@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { content } from "@/lib/content";
 import { brandAssets } from "@/lib/brand";
 import { ReserveLink } from "./ReserveLink";
@@ -105,13 +106,13 @@ export function Header() {
             <span className={styles.toggleClose}>{copy.close}</span>
           </span>
         </button>
-        <a href="#topo" className={styles.wordmark} aria-label="Casa Praiamar — voltar ao início" onClick={() => closeMenu(false)}>
+        <Link href="/#topo" className={styles.wordmark} aria-label="Casa Praiamar — voltar ao início" onClick={() => closeMenu(false)}>
           <picture>
             <source srcSet={logo.avif} type="image/avif" />
             <source srcSet={logo.webp} type="image/webp" />
             <img src={logo.webp} alt="" width={logo.crop.width} height={logo.crop.height} />
           </picture>
-        </a>
+        </Link>
         <ReserveLink className={styles.reserve} source="header">Reservar</ReserveLink>
       </div>
     </header>

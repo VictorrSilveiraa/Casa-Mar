@@ -3,7 +3,8 @@
  * full-bleed photo, one serif title, the place above it, a scroll cue at the bottom centre.
  * The title sits in the lower third, over the darker lawn and loungers, so the house stays clear.
  *
- * Entrance (keys on html[data-intro], set when the opening curtain leaves):
+ * Entrance (keys on .hero[data-ready], set by HeroReady when the opening curtain leaves or, on arrival
+ * from another page, as soon as the page mounts):
  *   photo settles 1.14 → 1 over 2.6s · veil lifts .55 → 0 over 1.8s
  *   place: fades in while its letters close from .32em to the overline tracking (300ms delay), on one line
  *   title: each word rises out of its own mask, 1.3s, 85ms apart (from 480ms)
@@ -11,6 +12,9 @@
  */
 .hero { position: relative; isolation: isolate; height: 100svh; min-height: 560px; overflow: hidden; color: var(--color-white); background: var(--color-ink); }
 .photo { position: absolute; inset: 0; }
+/* Banner (inner pages, 03/12/2026): full width, shorter than the screen, so the page below is announced. */
+.banner { height: clamp(30rem, 76svh, 54rem); min-height: 0; }
+.banner .content { bottom: clamp(6.5rem, 15svh, 9.5rem); }
 .shade, .veil { position: absolute; inset: 0; pointer-events: none; }
 /* Legibility: a soft lift at the top for the header, a deeper fall at the bottom for the title. */
 .shade { background:
@@ -35,17 +39,17 @@
 
 /* ---- entrance ---- */
 :global(html.js) .photo img { transition: transform 2600ms cubic-bezier(.16, 1, .3, 1); }
-:global(html.js:not([data-intro])) .photo img { transform: scale(1.14); }
+:global(html.js) .hero:not([data-ready]) .photo img { transform: scale(1.14); }
 :global(html.js) .veil { transition: opacity 1800ms var(--ease-out-strong); }
-:global(html.js:not([data-intro])) .veil { opacity: .55; }
+:global(html.js) .hero:not([data-ready]) .veil { opacity: .55; }
 :global(html.js) .eyebrow { transition: opacity 1200ms var(--ease-out-strong) 300ms, letter-spacing 1600ms var(--ease-out-strong) 300ms; }
 /* Starts slightly spread and closes in; nowrap keeps it on one line on narrow phones (no jump). */
-:global(html.js:not([data-intro])) .eyebrow { opacity: 0; letter-spacing: .32em; }
+:global(html.js) .hero:not([data-ready]) .eyebrow { opacity: 0; letter-spacing: .32em; }
 :global(html.js) .word > span { transition: transform 1300ms var(--ease-out-strong); transition-delay: calc(480ms + var(--w, 0) * 85ms); }
-:global(html.js:not([data-intro])) .word > span { transform: translateY(110%); }
+:global(html.js) .hero:not([data-ready]) .word > span { transform: translateY(110%); }
 :global(html.js) .scroll { transition: opacity 900ms var(--ease-out-strong) 1500ms; }
-:global(html.js:not([data-intro])) .scroll { opacity: 0; }
-:global(html[data-intro="done"]) .scrollLine::after { animation: cue 2800ms cubic-bezier(.65, 0, .35, 1) 400ms infinite; }
+:global(html.js) .hero:not([data-ready]) .scroll { opacity: 0; }
+.hero[data-ready] .scrollLine::after { animation: cue 2800ms cubic-bezier(.65, 0, .35, 1) 1400ms infinite; }
 @keyframes cue {
   0% { transform: translateY(-100%); }
   55%, 100% { transform: translateY(230%); }
@@ -65,4 +69,6 @@
     linear-gradient(to bottom, rgb(14 18 15 / .38) 0%, rgb(14 18 15 / 0) 20%),
     linear-gradient(to top, rgb(14 18 15 / .74) 0%, rgb(14 18 15 / .46) 34%, rgb(14 18 15 / 0) 66%); }
   .content { inset-inline: var(--gutter); bottom: clamp(6.5rem, 16vh, 9rem); }
+  .banner { height: max(30rem, 74svh); }
+  .banner .content { bottom: clamp(8.25rem, 18svh, 9.5rem); }
 }

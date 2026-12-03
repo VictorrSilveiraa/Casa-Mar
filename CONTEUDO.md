@@ -20,7 +20,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 - **Barra:** MENU (vira FECHAR com o painel aberto) · logo (volta ao início) · Reservar → link único de reserva (`lib/contact.ts`)
 - **Painel — sobretítulo:** PRAIA DE ARPOEIRAS · ACARAÚ, CE
-- **Links principais (Newsreader 300):** A Casa → `#a-casa` · Suítes → `#suites` · Ambientes → `#ambientes` · Experiências → `#experiencias` · Localização → `#localizacao`
+- **Links principais (Newsreader 300):** A Casa → `#a-casa` · Suítes → `/suites` (página própria, 03/12/2026) · Ambientes → `#ambientes` · Experiências → `#experiencias` · Localização → `#localizacao`
 - **Links menores:** Diferenciais → `#diferenciais` · Hospitalidade → `#hospitalidade` · Perguntas frequentes → `#informacoes` · Reservar → link único de reserva
 - **Fotos:** A casa (fachada ao entardecer) → `#a-casa` · Ambientes (piscina à noite) → `#ambientes`
 - **Assinatura (só desktop):** CASA PRAIAMAR · O privilégio de viver sem pressa.
@@ -99,7 +99,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
   A Casa Praiamar dispõe de seis suítes climatizadas, proporcionando conforto para que cada hóspede aproveite a estadia no seu próprio ritmo.
 - **Destaques:** 06 suítes · Ambientes climatizados · Até 24 hóspedes
-- **CTA:** Conheça as acomodações → abre a galeria (categoria suítes)
+- **CTA:** Conheça nossas suítes → página `/suites` (03/12/2026; antes abria a galeria)
 
 ## 6. Hospitalidade e equipe
 
@@ -180,3 +180,26 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 *Removido do site em 25/11/2026 a pedido do proprietário.*
 
 - Rótulo: Consultar → rola até `#reservas`. Aparece depois que o hero sai da tela, some quando a barra de consulta está visível e antes do rodapé, respeita a área segura do aparelho e nunca cobre conteúdo.
+
+## Página de suítes — `/suites`
+
+> Criada em 03/12/2026 a pedido do proprietário. As seis suítes são iguais, por isso a página apresenta um padrão único. Textos em `lib/content.ts` (`suitesPage`). Os links do menu e do rodapé apontam para `/#seção`, para funcionarem a partir desta página. **Textos novos (exceto a frase de abertura e os fatos da casa) aguardam revisão do proprietário.**
+
+- **Banner:** foto da ala das suítes ao anoitecer (`BANNER SUITES.jpg`; recorte vertical no mobile), mais baixo que a tela.
+  - Overline: CASA PRAIAMAR · SEIS SUÍTES
+  - H1 (MAIÚSCULAS, mesmo tamanho do hero da inicial): Acomodações
+  - Indicação de scroll: Explore → `#apresentacao`
+- **Apresentação:** AS SUÍTES · *Seis suítes, um mesmo cuidado.*
+  - Depois de um dia de sol e mar, nada melhor do que encontrar um ambiente acolhedor para renovar as energias.
+  - As seis suítes da Casa Praiamar seguem o mesmo padrão: climatizadas, com a mesma composição e o mesmo conforto. Não existe quarto melhor ou pior, cada hóspede encontra a mesma experiência.
+  - Números: 06 Suítes padronizadas · 24 Hóspedes na casa
+- **Galeria:** GALERIA · *As suítes, de perto.* · botão Ver em tela cheia (abre a galeria de suítes)
+- **Comodidades:** PADRÃO DAS SUÍTES · *Comodidades* · O que você encontra em cada uma das seis suítes da casa.
+  - 6 suítes padronizadas · Cama de casal · Ar-condicionado · Frigobar · Wi-Fi · Smart TV · Vista para o mar · Roupas de cama e banho · Serviço de camareira
+- **Frase sobre foto:** O privilégio de viver sem pressa.
+- **Para a sua estadia:** PARA A SUA ESTADIA · *Bom saber antes de chegar.*
+  - Roupas de cama e banho: Disponibilizadas pela casa, com troca a cada três dias.
+  - Equipe: Cozinheira, camareira e segurança noturna estão incluídas na hospedagem.
+  - Capacidade: A casa recebe até 24 hóspedes e dispõe de seis suítes climatizadas.
+  - Não incluídos: Alimentos, bebidas e itens de higiene pessoal.
+- **Convite:** CASA PRAIAMAR · *Sua estadia começa por aqui.* · Fale com nossa equipe para consultar datas e condições. · Consultar estadia (link único de reserva) · Voltar para a casa

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { content } from "@/lib/content";
-import { imageSrcSet } from "@/lib/images";
 import { siteConfig } from "@/lib/site.config";
 import { Loader } from "@/components/Loader";
 import { MotionController } from "@/components/MotionController";
@@ -41,8 +40,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="pt-BR" suppressHydrationWarning className={`${urbanist300.variable} ${urbanist400.variable} ${urbanist500.variable} ${newsreader300.variable} ${newsreader400.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <link rel="preload" as="image" imageSrcSet={imageSrcSet("heroMobile", "avif")} imageSizes="100vw" type="image/avif" media="(max-width: 767px)" fetchPriority="high" />
-        <link rel="preload" as="image" imageSrcSet={imageSrcSet("heroDesktop", "avif")} imageSizes="100vw" type="image/avif" media="(min-width: 768px)" fetchPriority="high" />
       </head>
       <body><Loader />{children}<MotionController /></body>
     </html>
