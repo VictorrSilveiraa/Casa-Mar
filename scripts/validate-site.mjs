@@ -78,24 +78,24 @@ for (const width of widths) {
   assert.equal(await page.getByText("O prazer de descansar", { exact: false }).count(), 0);
   assert.equal(await page.getByText("O conforto de estar longe", { exact: false }).count(), 0);
   assert.equal(await page.locator('#suites button[aria-haspopup="dialog"]').count(), 1);
-  // A Casa (02/12/2026): editorial spread inside the page margins — title and text first, then two photos.
   const essenceLayout = await page.locator("#a-casa").evaluate((section) => {
-    const title = section.querySelector("[data-essence-title]")?.getBoundingClientRect();
-    const copy = section.querySelector("[data-essence-copy]")?.getBoundingClientRect();
-    const photos = Array.from(section.querySelectorAll("[data-essence-image]")).map((photo) => photo.getBoundingClientRect());
-    if (!title || !copy || photos.length !== 2) throw new Error("Essence layout elements were not found.");
-    const container = section.firstElementChild.getBoundingClientRect();
+    const image = section.querySelector("[data-essence-image]");
+    const copy = section.querySelector("[data-essence-copy]");
+    if (!image || !copy) throw new Error("Essence layout elements were not found.");
+    const imageRect = image.getBoundingClientRect();
+    const copyRect = copy.getBoundingClientRect();
     return {
-      textAbovePhotos: Math.max(title.bottom, copy.bottom) <= Math.min(...photos.map((photo) => photo.top)) + 1,
-      insideMargins: photos.every((photo) => photo.left >= container.left - 1 && photo.right <= container.right + 1) && container.left >= 16,
-      sideBySide: copy.left >= title.right && Math.abs(copy.top - title.top) <= 40,
-      detailLower: photos[1].top > photos[0].top,
+      imageLeftOfCopy: imageRect.right <= copyRect.left,
+      copyAboveImage: copyRect.bottom <= imageRect.top,
+      centerDelta: Math.abs((imageRect.top + imageRect.height / 2) - (copyRect.top + copyRect.height / 2)),
     };
   });
-  assert.equal(essenceLayout.textAbovePhotos, true, `${width}px essence text must come before its photos`);
-  assert.equal(essenceLayout.insideMargins, true, `${width}px essence photos must stay inside the page margins`);
-  assert.equal(essenceLayout.detailLower, true, `${width}px essence small photo must sit lower than the large one`);
-  if (width >= 1024) assert.equal(essenceLayout.sideBySide, true, `${width}px essence title and text must sit side by side`);
+  if (width > 767) {
+    assert.equal(essenceLayout.imageLeftOfCopy, true, `${width}px essence image must sit left of its copy`);
+    assert.ok(essenceLayout.centerDelta <= 40, `${width}px essence image and copy must remain vertically centered`);
+  } else {
+    assert.equal(essenceLayout.copyAboveImage, true, `${width}px essence copy must remain above its image on mobile`);
+  }
   await page.locator("#suites [data-reveal='slide']").scrollIntoViewIfNeeded();
   await page.waitForFunction(() => document.querySelector("#suites [data-reveal='slide']")?.dataset.visible === "true");
   await page.waitForTimeout(1300);

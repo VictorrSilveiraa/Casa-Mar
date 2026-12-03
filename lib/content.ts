@@ -53,11 +53,6 @@ export const content = {
       "Aqui, cada detalhe convida você a aproveitar o melhor da vida à beira-mar.",
     ],
     action: "Conheça nossa casa",
-    /** Editorial spread (02/12/2026): two real photos the page did not show yet, large and small. */
-    photos: [
-      { image: "poolDay", caption: "A piscina durante o dia" },
-      { image: "lawnPortrait", caption: "Fim de tarde no gramado" },
-    ],
   },
   suites: {
     title: "Nossas suítes",

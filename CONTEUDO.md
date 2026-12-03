@@ -54,7 +54,6 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
   Aqui, cada detalhe convida você a aproveitar o melhor da vida à beira-mar.
 - **CTA (link editorial):** Conheça nossa casa → `#ambientes`
-- **Fotos (02/12/2026, composição editorial):** A piscina durante o dia (grande) · Fim de tarde no gramado (pequena, mais abaixo). A foto antiga das espreguiçadeiras diante da fachada saiu por repetir a cena do hero.
 
 ## 3. Diferenciais
 
