@@ -39,15 +39,15 @@ export function Footer() {
           <div className={styles.navigationGroup}>
             <p className={styles.label}>{content.footer.navigationLabel}</p>
             <nav className={styles.navigation} aria-label="Navegação do rodapé">
-              {content.footer.links.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
-              <ReserveLink source="footer-nav">{content.footer.reserveLink}</ReserveLink>
+              {content.footer.links.map((item) => <Link key={item.href} href={item.href} data-underline>{item.label}</Link>)}
+              <ReserveLink source="footer-nav" underline>{content.footer.reserveLink}</ReserveLink>
             </nav>
           </div>
 
           <div className={styles.destination}>
             <p className={styles.label}>{content.footer.destinationLabel}</p>
             <p className={styles.location}>{content.footer.location}</p>
-            <ReserveLink className={styles.action} source="footer" fill>
+            <ReserveLink className={styles.action} source="footer" fill="invert">
               {content.footer.action}
             </ReserveLink>
           </div>

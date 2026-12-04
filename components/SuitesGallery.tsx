@@ -86,6 +86,7 @@ export function SuitesGallery() {
               type="button"
               role="tab"
               aria-selected={index === category}
+              data-choice
               aria-controls="galeria-painel"
               tabIndex={index === category ? 0 : -1}
               onClick={() => choose(index)}
@@ -124,6 +125,7 @@ export function SuitesGallery() {
                 type="button"
                 className={styles.slide}
                 data-place={place}
+                data-nudge={place === "center" ? "expand" : undefined}
                 data-jump={Math.abs(offset - before) > 1 ? "" : undefined}
                 style={{ "--o": offset } as CSSProperties}
                 tabIndex={place === "far" ? -1 : 0}
@@ -137,7 +139,7 @@ export function SuitesGallery() {
               >
                 <ResponsiveImage image={item.image as ImageKey} sizes="(max-width: 900px) 82vw, 64vw" className={styles.photo} />
                 <span className={styles.expand} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" data-icon><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg>
                 </span>
               </button>
             );
@@ -145,8 +147,8 @@ export function SuitesGallery() {
         </div>
 
         <div className={styles.meta}>
-          <button type="button" className={`${styles.arrow} ${styles.previous}`} onClick={() => go(active - 1)} aria-label={copy.previous}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          <button type="button" className={`${styles.arrow} ${styles.previous}`} onClick={() => go(active - 1)} aria-label={copy.previous} data-fill="invert" data-nudge="previous">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true" data-icon><path d="M15 5l-7 7 7 7" /></svg>
           </button>
           <p className={styles.srOnly} aria-live="polite" aria-atomic="true">Foto {active + 1} de {count}</p>
           <div className={styles.progress} aria-hidden="true">
@@ -156,8 +158,8 @@ export function SuitesGallery() {
             </span>
             <span className={styles.counter}>{String(count).padStart(2, "0")}</span>
           </div>
-          <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => go(active + 1)} aria-label={copy.next}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => go(active + 1)} aria-label={copy.next} data-fill="invert" data-nudge="next">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true" data-icon><path d="M9 5l7 7-7 7" /></svg>
           </button>
         </div>
       </div>

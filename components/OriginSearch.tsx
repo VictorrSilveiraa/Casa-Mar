@@ -151,7 +151,7 @@ export function OriginSearch({ onSelect, onClear, hasRoute }: { onSelect: (place
           ))}
         </ul>
         {!results.length && <p className={styles.suggestionsEmpty}>{loading ? copy.searching : copy.noResults}</p>}
-        <p className={styles.poweredBy}>Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Geoapify</a></p>
+        <p className={styles.poweredBy}>Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer" data-underline="static">Geoapify</a></p>
       </div>
       <span className={styles.srOnly} aria-live="polite">{showList ? (results.length ? `${results.length} ${copy.suggestionsCount}` : loading ? "" : copy.noResults) : ""}</span>
     </form>

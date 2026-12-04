@@ -113,7 +113,7 @@ export function Header() {
             <img src={logo.webp} alt="" width={logo.crop.width} height={logo.crop.height} />
           </picture>
         </Link>
-        <ReserveLink className={styles.reserve} source="header">Reservar</ReserveLink>
+        <ReserveLink className={styles.reserve} source="header" fill="invert">Reservar</ReserveLink>
       </div>
     </header>
   );

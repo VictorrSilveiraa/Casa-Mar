@@ -33,7 +33,7 @@ export function LocationSection() {
         </div>
         <div data-reveal="fade" style={delay(160)}>
           <div className={styles.map}><LocationMap /></div>
-          <p className={styles.mapCredits}>Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">colaboradores do OpenStreetMap</a></p>
+          <p className={styles.mapCredits}>Mapa: <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer" data-underline="static">OpenFreeMap</a> · © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer" data-underline="static">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" data-underline="static">colaboradores do OpenStreetMap</a></p>
         </div>
       </div>
     </section>

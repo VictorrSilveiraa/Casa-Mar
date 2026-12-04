@@ -67,8 +67,6 @@
 .finalActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem 2.5rem; margin-top: 2.5rem; }
 .primary { --fill: var(--color-olive-deep); min-height: 52px; display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.6rem; background: var(--color-ink); color: var(--color-background); font-family: var(--font-sans-medium); font-size: var(--text-action); font-weight: 500; line-height: normal; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; }
 .back { min-height: var(--target-min); display: inline-flex; align-items: center; gap: .625rem; font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; line-height: normal; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
-.back span { transition: transform var(--dur-fast) var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .back:hover span { transform: translateX(4px); } }
 
 /* Laptops and small desktops: two columns, so the longer names stay on one line. */
 @media (max-width: 1200px) { .amenityList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -100,4 +98,4 @@
   .primary { width: 100%; }
   .back { justify-content: center; }
 }
-@media (prefers-reduced-motion: reduce) { .amenityIcon, .back span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .amenityIcon { transition: none; } }

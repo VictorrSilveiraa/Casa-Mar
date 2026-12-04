@@ -30,10 +30,7 @@
 .brand { margin: 0; color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; letter-spacing: var(--tracking-eyebrow); }
 .statement { margin: .5rem 0 0; font-family: var(--font-display-regular); font-size: var(--text-h3); font-weight: 400; line-height: var(--leading-highlight); letter-spacing: -.005em; }
 
-/* Hovering one link quiets the others. */
-@media (hover: hover) and (pointer: fine) {
-  .primary:hover a:not(:hover), .secondary:hover a:not(:hover) { color: rgb(35 40 36 / .38); }
-}
+/* Hovering one link quiets the others: data-quiet (app/interaction.css). */
 .primary a:focus-visible, .secondary a:focus-visible, .feature a:focus-visible { outline: 2px solid var(--color-olive-deep); outline-offset: 4px; }
 
 /* ---- right column: two photos of the house ---- */

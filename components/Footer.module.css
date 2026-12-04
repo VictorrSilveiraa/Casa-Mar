@@ -69,10 +69,8 @@
   text-decoration: none;
 }
 
-.navigation a:hover {
-  text-decoration: underline;
-  text-underline-offset: .35rem;
-}
+.navigation { --underline-y: .7rem; }
+.navigation a { width: fit-content; } /* the drawn underline follows the word, not the grid cell */
 
 .location {
   max-width: 20ch;
@@ -99,14 +97,9 @@
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
-.action { --fill: var(--color-background); }
-
-@media (hover: hover) and (pointer: fine) {
-  .action:hover { color: var(--color-ink); }
-}
+.action { --fill: var(--color-background); --fill-ink: var(--color-ink); }
 
 .wordmarkFrame {
   width: 100%;

@@ -123,7 +123,7 @@ export default function SuitesPage() {
             <p>{copy.final.text}</p>
             <div className={styles.finalActions}>
               <ReserveLink className={styles.primary} source="suites" fill>{copy.final.action}</ReserveLink>
-              <Link className={styles.back} href="/" data-underline>{copy.final.back}<span aria-hidden="true">→</span></Link>
+              <Link className={styles.back} href="/" data-underline data-nudge="next">{copy.final.back}<span aria-hidden="true" data-icon>→</span></Link>
             </div>
           </div>
         </div>

@@ -78,6 +78,18 @@
   --dur-settle: 1400ms;
   --dur-loader-exit: 900ms;
   --reveal-distance: 28px;
+  /* interaction — docs/REGRAS-INTERACAO.md (hover, press, selectors) */
+  --ui-ease: var(--ease-out-strong);
+  --ui-in: 320ms;              /* hover/focus arrives */
+  --ui-out: 200ms;             /* hover leaves: always faster */
+  --ui-press: 120ms;
+  --ui-press-scale: .98;       /* boxed actions */
+  --ui-press-scale-icon: .94;  /* icon-only buttons */
+  --ui-press-scale-choice: .97;
+  --ui-nudge: 4px;             /* how far an arrow travels */
+  --ui-dim: .62;               /* unchosen option */
+  --ui-quiet-color: rgb(35 40 36 / .38); /* list items stepping back (light grounds) */
+  --ui-photo-zoom: 1.03;       /* clickable photo under the cursor */
   --z-sticky-cta: 40;
   --z-header: 50;
   --z-mobile-nav: 60;
@@ -115,6 +127,5 @@ p { text-wrap: pretty; }
 .not-found { min-height: 100svh; padding: var(--gutter); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; max-width: 900px; margin-inline: auto; }
 .not-found p { font-family: var(--font-sans-ui); font-size: var(--text-eyebrow); font-weight: 400; letter-spacing: var(--tracking-eyebrow); }
 .not-found h1 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: -.02em; }
-.not-found a { min-height: 52px; padding: .75rem 1.25rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-ink); background: transparent; font-family: var(--font-sans); font-size: 1rem; font-weight: 300; line-height: normal; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; transition: background var(--dur-fast) var(--ease-out); }
-.not-found a:hover { background: var(--color-sand); }
+.not-found a { min-height: 52px; padding: .75rem 1.25rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-ink); background: transparent; font-family: var(--font-sans); font-size: 1rem; font-weight: 300; line-height: normal; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

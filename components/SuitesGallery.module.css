@@ -25,10 +25,10 @@
 
 .tabs { --tab: 0; --tabs: 2; position: relative; display: grid; grid-template-columns: repeat(var(--tabs), minmax(0, 1fr)); width: min(100%, 23rem); padding: 4px; border: 1px solid var(--color-line-inverse); }
 .tabFill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--tabs)); background: var(--color-background); transform: translateX(calc(var(--tab) * 100%)); transition: transform var(--dur) var(--ease-out-strong); }
-.tab { position: relative; z-index: 1; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: .625rem; padding: .5rem 1rem; border: 0; background: none; color: var(--color-background); font-family: var(--font-sans-medium); font-size: var(--text-action); font-weight: 500; line-height: normal; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: color var(--dur) var(--ease-out-strong); }
+.tab { position: relative; z-index: 1; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: .625rem; padding: .5rem 1rem; border: 0; background: none; color: var(--color-background); font-family: var(--font-sans-medium); font-size: var(--text-action); font-weight: 500; line-height: normal; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; --choice-dim: .8; --choice-color-dur: var(--dur); }
+/* data-choice: unchosen at .8 (keeps 4.5:1 on olive-deep), full on hover; the chosen one turns ink as the fill arrives. */
 .tab[aria-selected="true"] { color: var(--color-ink); }
 .tabCount { font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; letter-spacing: var(--tracking-body); font-variant-numeric: tabular-nums; opacity: .62; }
-@media (hover: hover) and (pointer: fine) { .tab[aria-selected="false"]:hover { color: var(--color-sand); } }
 
 /* ---- stage ---- */
 .gallery { position: relative; margin-top: clamp(2.5rem, 4vw, 3.75rem); }
@@ -52,13 +52,17 @@
 .slide[data-jump]::after { transition: none; }
 .photo { pointer-events: none; }
 .photo :global(img) { -webkit-user-drag: none; }
+/* Hover: the centre photo leans in (--ui-photo-zoom) and the expand mark answers (chip + data-nudge="expand");
+   a side photo lightens a little, inviting the step. */
 @media (hover: hover) and (pointer: fine) {
   .slide[data-place="side"]:hover::after { opacity: .55; }
-  .slide[data-place="side"] .photo:hover :global(img), .slide[data-place="far"] :global(img) { transform: none; }
+  .slide[data-place="center"]:hover .photo :global(img) { transform: scale(var(--ui-photo-zoom)); }
+  .slide[data-place="center"]:is(:hover, :focus-visible) .expand::before { opacity: 1; scale: 1; transition-duration: var(--ui-in); }
 }
 
 .expand { position: absolute; right: clamp(.75rem, 1.4vw, 1.25rem); bottom: clamp(.75rem, 1.4vw, 1.25rem); z-index: 1; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: radial-gradient(closest-side, rgb(14 18 15 / .5), rgb(14 18 15 / 0)); color: var(--color-white); opacity: 0; transform: translateY(6px); transition: opacity var(--dur) var(--ease-out-strong), transform var(--dur) var(--ease-out-strong); }
-.expand svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .7)); }
+.expand::before { content: ""; position: absolute; inset: 0; background: rgb(14 18 15 / .62); opacity: 0; scale: .86; transition: opacity var(--ui-out) var(--ui-ease), scale var(--ui-out) var(--ui-ease); }
+.expand svg { position: relative; width: 22px; height: 22px; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .7)); }
 .slide[data-place="center"] .expand { opacity: 1; transform: none; transition-delay: 250ms; }
 .slide[data-jump] .expand { transition: none; }
 
@@ -72,9 +76,8 @@
 .bar[data-active] { width: 3rem; background: var(--color-background); }
 
 /* ---- arrows: across the centre photo's edges, halfway down, half inside and half outside ---- */
-.arrow { --size: 3.25rem; position: absolute; top: calc(var(--h) / 2); z-index: 3; width: var(--size); height: var(--size); margin-top: calc(var(--size) / -2); display: grid; place-items: center; padding: 0; border: 1px solid var(--color-background); background: var(--color-background); color: var(--color-ink); cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
-.arrow:active { transform: scale(.96); }
-@media (hover: hover) and (pointer: fine) { .arrow:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-background); } }
+.arrow { --size: 3.25rem; position: absolute; top: calc(var(--h) / 2); z-index: 3; width: var(--size); height: var(--size); margin-top: calc(var(--size) / -2); display: grid; place-items: center; padding: 0; border: 1px solid var(--color-background); background: var(--color-background); color: var(--color-ink); cursor: pointer; --fill: var(--color-ink); --fill-ink: var(--color-background); --press-scale: var(--ui-press-scale-icon); }
+/* data-fill="invert" + data-nudge: ink rises from the bottom, the arrow turns light and steps toward its direction. */
 .previous { left: calc(50% - var(--w) / 2 - var(--size) / 2); }
 .next { right: calc(50% - var(--w) / 2 - var(--size) / 2); }
 
@@ -88,6 +91,6 @@
 @keyframes stage-in { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide, .slide::after, .tabFill, .expand { transition: opacity 200ms linear; }
+  .slide, .slide::after, .tabFill, .expand, .expand::before { transition: opacity 200ms linear; }
   .stage { animation: none; }
 }

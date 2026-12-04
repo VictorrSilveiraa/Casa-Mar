@@ -1,7 +1,7 @@
 .section { overflow: hidden; padding-block: clamp(4.5rem, 3rem + 3vw, 6rem); background: var(--color-olive-deep); color: var(--color-background); scroll-margin-top: var(--header-h); }
 .intro { width: min(calc(100% - 2 * var(--gutter)), var(--container)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
 .intro :global(h2) { max-width: 810px; color: var(--color-background); }
-.cta { min-height: 52px; padding: .75rem 1.25rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-background); background: var(--color-background); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; white-space: nowrap; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.cta { min-height: 52px; padding: .75rem 1.25rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-background); background: var(--color-background); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
 
 .track { display: flex; align-items: flex-start; gap: clamp(1rem, 2vw, 2rem); margin-top: clamp(2.5rem, 2rem + 2vw, 4rem); padding: 0 max(var(--gutter), calc((100vw - var(--container)) / 2)) clamp(3rem, 2rem + 2vw, 4rem) 0; overflow-x: auto; overscroll-behavior-inline: contain; scroll-padding-inline: 0 max(var(--gutter), calc((100vw - var(--container)) / 2)); scroll-snap-type: x mandatory; scrollbar-width: none; }
 .track::-webkit-scrollbar { display: none; }
@@ -11,7 +11,7 @@
 .frame:nth-child(2n) { flex-basis: clamp(22rem, 33vw, 31rem); height: clamp(25rem, 39vw, 36rem); margin-top: 2.5rem; }
 .frame:nth-child(3) { flex-basis: clamp(26rem, 40vw, 37rem); height: clamp(24rem, 37vw, 34rem); }
 .frame :global(img) { transition: transform var(--dur-image) var(--ease-out); }
-.frame:hover :global(img) { transform: scale(1.025); }
+.frame:hover :global(img) { transform: scale(var(--ui-photo-zoom)); }
 .section :focus-visible { outline-color: var(--color-background); }
 @media (max-width: 900px) {
   /* Mobile/tablet: photos first, then the invitation. The intro dissolves so the CTA can follow the controls. */

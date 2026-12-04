@@ -12,10 +12,13 @@
 
 .options { margin: clamp(1.5rem, 3vw, 2rem) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-line); }
 .options li { border-bottom: 1px solid var(--color-line); }
-.options a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: 0 .25rem; color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; transition: background var(--dur-fast) var(--ease-out), padding var(--dur-fast) var(--ease-out); }
-.arrow { flex: 0 0 auto; transition: transform var(--dur-fast) var(--ease-out); }
-.options a:focus-visible { padding-inline: 1rem; outline-offset: -2px; }
+.options a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; padding: 0 .25rem; color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+.arrow { flex: 0 0 auto; display: grid; }
+.options a:focus-visible { outline-offset: -2px; }
+/* Row = data-fill (sand rises) + data-nudge="diagonal" (the arrow leaves); the label steps in with the fill. */
+.label { transition: translate var(--ui-out) var(--ui-ease); }
 @media (hover: hover) and (pointer: fine) {
-  .options a:hover { padding-inline: 1rem; background: var(--color-sand); }
-  .options a:hover .arrow { transform: translate(2px, -2px); }
+  .options a:is(:hover, :focus-visible) .label { translate: .75rem 0; transition-duration: var(--ui-in); }
+  .options a:is(:hover, :focus-visible) .arrow { margin-right: .75rem; }
 }
+@media (prefers-reduced-motion: reduce) { .label { translate: none !important; } }

@@ -5,9 +5,8 @@
 .progress { position: relative; height: 1px; background: var(--color-line-inverse); }
 .progress span { position: absolute; inset: 0; background: var(--color-background); transform-origin: left center; transition: transform 400ms var(--ease-out); }
 .buttons { display: flex; gap: .5rem; }
-.buttons button { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--color-line-inverse); background: transparent; color: var(--color-background); transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.buttons button { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--color-line-inverse); background: transparent; color: var(--color-background); --fill: var(--color-background); --fill-ink: var(--color-ink); --press-scale: var(--ui-press-scale-icon); }
 .buttons svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
-.buttons button:hover:not(:disabled) { background: var(--color-background); color: var(--color-ink); }
 .buttons button:disabled { opacity: .3; cursor: default; }
 .buttons :focus-visible { outline-color: var(--color-background); }
 .previousIcon { transform: rotate(180deg); }

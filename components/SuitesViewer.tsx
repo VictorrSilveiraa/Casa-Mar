@@ -83,7 +83,7 @@ export function SuitesViewer({ open, categories, category, index, onChange, onCl
       <div className={styles.top}>
         <div className={styles.tabs} role="group" aria-label={labels.tabs}>
           {categories.map((entry, position) => (
-            <button key={entry.id} type="button" className={styles.tab} aria-pressed={position === category} onClick={() => { if (position !== category) onChange(position, 0); }}>
+            <button key={entry.id} type="button" className={styles.tab} aria-pressed={position === category} data-choice onClick={() => { if (position !== category) onChange(position, 0); }}>
               {entry.label}
             </button>
           ))}
@@ -91,9 +91,9 @@ export function SuitesViewer({ open, categories, category, index, onChange, onCl
         <p className={styles.count} aria-live="polite" aria-atomic="true">
           <span className={styles.srOnly}>Foto </span>{String(index + 1).padStart(2, "0")}<span aria-hidden="true"> / </span><span className={styles.srOnly}> de </span>{String(count).padStart(2, "0")}
         </p>
-        <button type="button" className={styles.close} onClick={() => dialog.current?.close()}>
+        <button type="button" className={styles.close} onClick={() => dialog.current?.close()} data-nudge="turn">
           <span>{labels.close}</span>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true" data-icon><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </div>
 
@@ -101,18 +101,18 @@ export function SuitesViewer({ open, categories, category, index, onChange, onCl
         <div key={`${category}-${item.image}`} className={styles.frame} style={{ aspectRatio: `${images[item.image].width} / ${images[item.image].height}`, "--ratio": images[item.image].width / images[item.image].height } as CSSProperties}>
           {open ? <ResponsiveImage image={item.image} sizes="100vw" className={styles.photo} still /> : null}
         </div>
-        <button type="button" className={`${styles.arrow} ${styles.previous}`} onClick={() => go(index - 1)} aria-label={labels.previous}>
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
+        <button type="button" className={`${styles.arrow} ${styles.previous}`} onClick={() => go(index - 1)} aria-label={labels.previous} data-fill="invert" data-nudge="previous">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true" data-icon><path d="M15 4l-8 8 8 8" /></svg>
         </button>
-        <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => go(index + 1)} aria-label={labels.next}>
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg>
+        <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => go(index + 1)} aria-label={labels.next} data-fill="invert" data-nudge="next">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true" data-icon><path d="M9 4l8 8-8 8" /></svg>
         </button>
       </div>
 
       <div className={styles.bottom}>
         <div ref={thumbs} className={styles.thumbs}>
           {items.map((entry, position) => (
-            <button key={entry.image} type="button" className={styles.thumb} aria-current={position === index} aria-label={`Foto ${position + 1} de ${count}`} onClick={() => go(position)}>
+            <button key={entry.image} type="button" className={styles.thumb} aria-current={position === index} data-choice aria-label={`Foto ${position + 1} de ${count}`} onClick={() => go(position)}>
               {open ? <ResponsiveImage image={entry.image} sizes="7rem" still /> : null}
             </button>
           ))}

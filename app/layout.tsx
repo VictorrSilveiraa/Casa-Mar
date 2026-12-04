@@ -6,6 +6,7 @@ import { Loader } from "@/components/Loader";
 import { MotionController } from "@/components/MotionController";
 import "./globals.css";
 import "./motion.css";
+import "./interaction.css";
 
 /**
  * Runs before first paint: enables motion styles (html.js), skips the opening on back/forward

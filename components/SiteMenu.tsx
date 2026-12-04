@@ -31,12 +31,12 @@ export function SiteMenu({ state, onClose, onNavigate, ref }: Props) {
       <div ref={ref} className={styles.panel} role="dialog" aria-modal="true" aria-label={copy.panelLabel}>
         <div className={styles.body}>
           <p className={`${styles.eyebrow} ${styles.item}`} data-menu-item style={order(index++, total)}>{copy.eyebrow}</p>
-          <nav className={styles.primary} aria-label={copy.primaryLabel}>
+          <nav className={styles.primary} aria-label={copy.primaryLabel} data-quiet>
             {copy.primary.map((item) => (
               <Link key={item.href} href={item.href} onClick={onNavigate} className={styles.item} data-menu-item style={order(index++, total)}>{item.label}</Link>
             ))}
           </nav>
-          <nav className={styles.secondary} aria-label={copy.secondaryLabel}>
+          <nav className={styles.secondary} aria-label={copy.secondaryLabel} data-quiet>
             {copy.secondary.map((item) => (
               <Link key={item.href} href={item.href} onClick={onNavigate} className={styles.item} data-menu-item style={order(index++, total)}>{item.label}</Link>
             ))}

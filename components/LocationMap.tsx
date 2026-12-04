@@ -252,7 +252,7 @@ export function LocationMap() {
               </dl>
             )}
           </div>
-          <button type="button" className={styles.routeClear} onClick={() => { clearRoute(); setSearchKey((key) => key + 1); }}>{routeCopy.clear}</button>
+          <button type="button" className={styles.routeClear} data-underline="static" onClick={() => { clearRoute(); setSearchKey((key) => key + 1); }}>{routeCopy.clear}</button>
         </section>
       )}
 

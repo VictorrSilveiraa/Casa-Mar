@@ -1,0 +1,111 @@
+/*
+ * Interaction system (03/12/2026) — docs/REGRAS-INTERACAO.md is the authority.
+ * Every button, link and selector on the site uses one of these primitives, declared as a data attribute
+ * on the element. Components choose colours only (--fill, --fill-ink, --choice-dim…), never timing or motion.
+ *
+ *   data-fill            boxed action (text or icon): a fill rises from the bottom; "invert" also swaps text/border colour
+ *   data-underline       text link: a 1px line draws from the left and leaves to the right
+ *   data-underline="static"  inline link that is always underlined: the line gains strength
+ *   data-nudge           the element's [data-icon] moves: next | previous | diagonal | turn | expand
+ *   data-choice          option in a selector (tab, toggle, thumbnail): dimmed → full on hover → marked when chosen
+ *   data-quiet           list of choices: the item under the cursor stays, the others step back
+ *
+ * Timing: enter in --ui-in, leave in --ui-out (exits are faster), press in --ui-press, always --ui-ease.
+ * Hover and keyboard-focus states only where a fine pointer can hover; press feedback on every device.
+ * Only transform (translate/rotate/scale), opacity, clip-path and colour animate.
+ * Base declarations sit inside :where() (zero specificity), so a component's own layout (position: absolute,
+ * display: grid…) always wins; the state rules carry normal specificity. Components must not redeclare
+ * `transition` on an element that carries a primitive.
+ */
+
+/* ---- data-fill: boxed actions ---- */
+:where([data-fill]) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color var(--ui-out) var(--ui-ease), border-color var(--ui-out) var(--ui-ease), scale var(--ui-press) var(--ui-ease);
+}
+[data-fill]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill, var(--color-sand));
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--ui-out) var(--ui-ease);
+  pointer-events: none;
+}
+[data-fill]:not(:disabled):active { scale: var(--press-scale, var(--ui-press-scale)); }
+
+/* ---- data-underline: text links ---- */
+:where([data-underline]:not([data-underline="static"])) { position: relative; }
+[data-underline]:not([data-underline="static"])::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: var(--underline-y, .55rem);
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--ui-out) var(--ui-ease);
+  pointer-events: none;
+}
+[data-underline="static"] {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--underline-offset, .28em);
+  text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+}
+:where([data-underline="static"]) { transition: text-decoration-color var(--ui-out) var(--ui-ease); }
+
+/* ---- data-nudge: the icon answers ---- */
+:where([data-icon]:not(svg)) { display: inline-block; }
+:where([data-icon]) {
+  transition: translate var(--ui-out) var(--ui-ease), rotate var(--ui-out) var(--ui-ease), scale var(--ui-out) var(--ui-ease);
+}
+
+/* ---- data-choice: options in a selector ---- */
+:where([data-choice]) {
+  transition:
+    opacity var(--ui-out) var(--ui-ease),
+    color var(--choice-color-dur, var(--ui-out)) var(--ui-ease),
+    scale var(--ui-press) var(--ui-ease);
+}
+[data-choice]:not([aria-selected="true"], [aria-pressed="true"], [aria-current="true"]) { opacity: var(--choice-dim, var(--ui-dim)); }
+[data-choice]:active { scale: var(--ui-press-scale-choice); }
+
+/* ---- data-quiet: lists of choices ---- */
+:where([data-quiet] :is(a, summary)) { transition: color var(--ui-out) var(--ui-ease); }
+
+/* ---- hover (and keyboard focus) where a fine pointer can hover ---- */
+@media (hover: hover) and (pointer: fine) {
+  [data-fill]:not(:disabled):is(:hover, :focus-visible)::before { clip-path: inset(0); transition-duration: var(--ui-in); }
+  [data-fill="invert"]:not(:disabled):is(:hover, :focus-visible) { color: var(--fill-ink); border-color: var(--fill); }
+  [data-fill]:not(:disabled):is(:hover, :focus-visible) { transition-duration: var(--ui-in), var(--ui-in), var(--ui-press); }
+
+  [data-underline]:not([data-underline="static"]):is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition-duration: var(--ui-in);
+  }
+  [data-underline="static"]:hover { text-decoration-color: currentColor; transition-duration: var(--ui-in); }
+
+  [data-nudge]:is(:hover, :focus-visible) [data-icon] { transition-duration: var(--ui-in); }
+  [data-nudge="next"]:is(:hover, :focus-visible) [data-icon] { translate: var(--ui-nudge) 0; }
+  [data-nudge="previous"]:is(:hover, :focus-visible) [data-icon] { translate: calc(-1 * var(--ui-nudge)) 0; }
+  [data-nudge="diagonal"]:is(:hover, :focus-visible) [data-icon] { translate: calc(var(--ui-nudge) / 2) calc(var(--ui-nudge) / -2); }
+  [data-nudge="turn"]:is(:hover, :focus-visible) [data-icon] { rotate: 90deg; }
+  [data-nudge="expand"]:is(:hover, :focus-visible) [data-icon] { scale: 1.14; }
+
+  [data-choice]:hover { opacity: 1; transition-duration: var(--ui-in), var(--choice-color-dur, var(--ui-in)), var(--ui-press); }
+
+  [data-quiet]:has(:is(a, summary):hover) :is(a, summary):not(:hover) { color: var(--quiet-color, var(--ui-quiet-color)); }
+}
+
+/* Reduced motion: colour and fill stay (instant, via globals.css); nothing moves or scales. */
+@media (prefers-reduced-motion: reduce) {
+  [data-icon], [data-fill], [data-choice] { translate: none !important; rotate: none !important; scale: none !important; }
+  [data-underline]:not([data-underline="static"])::after { transform-origin: left center; }
+}

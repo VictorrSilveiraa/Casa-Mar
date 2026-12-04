@@ -34,15 +34,15 @@ export function DirectionsDialog({ label, className }: { label: string; classNam
       <div className={styles.panel}>
         <div className={styles.top}>
           <h2 id={titleId}>{copy.title}</h2>
-          <button type="button" className={styles.close} onClick={close}>{copy.close} <span aria-hidden="true">×</span></button>
+          <button type="button" className={styles.close} onClick={close} data-nudge="turn">{copy.close} <span aria-hidden="true" data-icon>×</span></button>
         </div>
         <p id={descriptionId} className={styles.description}>{copy.description}</p>
         <ul className={styles.options}>
           {apps.map((app) => (
             <li key={app.key}>
-              <a href={app.href} target="_blank" rel="noopener noreferrer" onClick={() => { trackEvent("route_click", { app: app.key, source: "directions_dialog" }); close(); }}>
-                <span>{app.label}</span>
-                <LocationGlyph name="arrow" className={styles.arrow} />
+              <a href={app.href} target="_blank" rel="noopener noreferrer" data-fill data-nudge="diagonal" onClick={() => { trackEvent("route_click", { app: app.key, source: "directions_dialog" }); close(); }}>
+                <span className={styles.label}>{app.label}</span>
+                <span className={styles.arrow} data-icon><LocationGlyph name="arrow" /></span>
               </a>
             </li>
           ))}

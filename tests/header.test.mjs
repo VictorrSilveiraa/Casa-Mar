@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 test("desktop reservation CTA uses the shared reservation link without a decorative arrow", async () => {
   const header = await readFile(new URL("../components/Header.tsx", import.meta.url), "utf8");
 
-  assert.ok(header.includes('<ReserveLink className={styles.reserve} source="header">Reservar</ReserveLink>'));
+  assert.ok(header.includes('<ReserveLink className={styles.reserve} source="header" fill="invert">Reservar</ReserveLink>'));
 });
 
 test("reservation link opens WhatsApp only when a number is configured", async () => {

@@ -34,20 +34,23 @@
 .wordmark picture, .wordmark img { display: block; width: 100%; height: auto; }
 
 .reserve { justify-self: end; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid currentColor; padding: .45rem 1.35rem; white-space: nowrap; text-decoration: none; font-family: var(--font-sans); font-size: var(--text-small); font-weight: 300; line-height: normal; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+/* Hover: the box fills with the bar's text colour and the label inverts (data-fill="invert"). */
+.reserve { --fill: var(--color-white); --fill-ink: var(--color-ink); }
+.solid .reserve { --fill: var(--color-ink); --fill-ink: var(--color-background); }
 .header :focus-visible { outline-color: currentColor; }
 
 /* Menu open: the bar turns clear; MENU/FECHAR sits on the light panel, Reservar on the dimmed page. */
 .header:not([data-menu="closed"]) { background: transparent; border-bottom-color: transparent; }
 .header:not([data-menu="closed"])::before { display: none; }
 .header:not([data-menu="closed"]) .menuToggle { color: var(--color-ink); }
-.header:not([data-menu="closed"]) .reserve { color: var(--color-white); }
+.header:not([data-menu="closed"]) .reserve { --fill: var(--color-white); --fill-ink: var(--color-ink); color: var(--color-white); }
 .header:not([data-menu="closed"]) .wordmark { opacity: 0; pointer-events: none; }
 
 @media (max-width: 899px) {
   .wordmark { width: clamp(7.5rem, 34vw, 9.5rem); }
   .reserve { min-height: 44px; padding-inline: 1rem; }
   /* Full-screen panel: everything in the bar sits on the light sheet, logo included. */
-  .header:not([data-menu="closed"]) .reserve { color: var(--color-ink); }
+  .header:not([data-menu="closed"]) .reserve { --fill: var(--color-ink); --fill-ink: var(--color-background); color: var(--color-ink); }
   .header:not([data-menu="closed"]) .wordmark { opacity: 1; pointer-events: auto; }
 }
 /* Phones: smaller label size so MENU/FECHAR, the logo and RESERVAR keep clear space between them. */
