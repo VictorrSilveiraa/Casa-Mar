@@ -37,6 +37,8 @@ export function SuitesViewer({ open, categories, category, index, onChange, onCl
     if (!element) return;
     if (open && !element.open) {
       element.showModal();
+      // showModal() focuses the first control (the Quarto tab); start on the dialog itself instead.
+      element.focus({ preventScroll: true });
       // Lock the page and drop the reserved scrollbar gutter, so the viewer covers the whole screen.
       document.documentElement.style.overflow = "hidden";
       document.documentElement.style.scrollbarGutter = "auto";
@@ -69,6 +71,7 @@ export function SuitesViewer({ open, categories, category, index, onChange, onCl
     <dialog
       ref={dialog}
       className={styles.dialog}
+      tabIndex={-1}
       aria-label={labels.title}
       onKeyDown={onKey}
       onClose={() => {

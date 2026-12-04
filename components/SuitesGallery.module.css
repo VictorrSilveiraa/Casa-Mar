@@ -4,7 +4,7 @@
  * Stage: the active photo in the centre (--w × --h); the neighbours at --side scale, dimmed, cut by the
  * screen edges. Each slide sits at translateX(offset × --step), so the gap between photos stays --gap.
  * Desktop: 3:2 frame sized to fit one screen, arrows across the centre photo's edges.
- * 900px and below: 4:5 frame, arrows just inside the centre photo's edges.
+ * 900px and below: 4:5 frame; arrows across the photo's edges as on desktop.
  */
 .section {
   --w: min(64vw, calc((100svh - 23rem) * 1.5), 78rem);
@@ -57,7 +57,8 @@
   .slide[data-place="side"] .photo:hover :global(img), .slide[data-place="far"] :global(img) { transform: none; }
 }
 
-.expand { position: absolute; right: clamp(.75rem, 1.4vw, 1.25rem); bottom: clamp(.75rem, 1.4vw, 1.25rem); z-index: 1; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: rgb(245 243 238 / .92); color: var(--color-ink); opacity: 0; transform: translateY(6px); transition: opacity var(--dur) var(--ease-out-strong), transform var(--dur) var(--ease-out-strong); }
+.expand { position: absolute; right: clamp(.75rem, 1.4vw, 1.25rem); bottom: clamp(.75rem, 1.4vw, 1.25rem); z-index: 1; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: radial-gradient(closest-side, rgb(14 18 15 / .5), rgb(14 18 15 / 0)); color: var(--color-white); opacity: 0; transform: translateY(6px); transition: opacity var(--dur) var(--ease-out-strong), transform var(--dur) var(--ease-out-strong); }
+.expand svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 3px rgb(0 0 0 / .7)); }
 .slide[data-place="center"] .expand { opacity: 1; transform: none; transition-delay: 250ms; }
 .slide[data-jump] .expand { transition: none; }
 
@@ -70,7 +71,7 @@
 .bar { width: 1.75rem; height: 1px; background: var(--color-line-inverse); transition: background var(--dur) var(--ease-out), width var(--dur) var(--ease-out-strong); }
 .bar[data-active] { width: 3rem; background: var(--color-background); }
 
-/* ---- arrows: on the centre photo, halfway down (desktop: across its edges; phones: just inside them) ---- */
+/* ---- arrows: across the centre photo's edges, halfway down, half inside and half outside ---- */
 .arrow { --size: 3.25rem; position: absolute; top: calc(var(--h) / 2); z-index: 3; width: var(--size); height: var(--size); margin-top: calc(var(--size) / -2); display: grid; place-items: center; padding: 0; border: 1px solid var(--color-background); background: var(--color-background); color: var(--color-ink); cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
 .arrow:active { transform: scale(.96); }
 @media (hover: hover) and (pointer: fine) { .arrow:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-background); } }
@@ -79,9 +80,7 @@
 
 @media (max-width: 900px) {
   .section { --w: min(80vw, 30rem); --h: calc(var(--w) * 1.25); --side: .86; --gap: .625rem; }
-  .arrow { --size: 2.75rem; border-color: transparent; background: rgb(245 243 238 / .9); }
-  .previous { left: calc(50% - var(--w) / 2 + .625rem); }
-  .next { right: calc(50% - var(--w) / 2 + .625rem); }
+  .arrow { --size: 2.75rem; }
   .bar { width: 1rem; }
   .bar[data-active] { width: 1.75rem; }
 }
