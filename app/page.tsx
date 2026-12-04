@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { preload } from "react-dom";
 import { content } from "@/lib/content";
 import { imageSrcSet, imageUrl } from "@/lib/images";
@@ -72,11 +73,12 @@ export default function Home() {
               <div className={styles.environmentCopy} data-reveal="fade" style={{ "--reveal-delay": "300ms" } as React.CSSProperties}><h3>{content.environments.items[1].label}</h3><p>{content.environments.items[1].description}</p></div>
             </article>
             <article className={styles.environmentItem} data-environment-item>
-              <div className={styles.environmentImage} data-reveal="image" style={{ "--reveal-delay": "240ms" } as React.CSSProperties}><ResponsiveImage image="environmentTerrace" sizes="(max-width: 767px) 100vw, 33vw" /></div>
+              <div className={styles.environmentImage} data-reveal="image" style={{ "--reveal-delay": "240ms" } as React.CSSProperties}><ResponsiveImage image="rooftop2" sizes="(max-width: 767px) 100vw, 33vw" /></div>
               <div className={styles.environmentCopy} data-reveal="fade" style={{ "--reveal-delay": "400ms" } as React.CSSProperties}><h3>{content.environments.items[2].label}</h3><p>{content.environments.items[2].description}</p></div>
             </article>
           </div>
-          <div className={styles.environmentAction} data-reveal="fade"><Lightbox label={content.environments.action} gallery="ambientes" /></div>
+          {/* 04/12/2026: the invitation leads to the environments page (it used to open the gallery). */}
+          <div className={styles.environmentAction} data-reveal="fade"><Link href="/ambientes" className={styles.textLink} data-fill>{content.environments.action}</Link></div>
         </div>
       </section>
 

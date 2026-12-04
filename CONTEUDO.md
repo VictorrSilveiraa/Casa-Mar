@@ -20,9 +20,9 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 - **Barra:** MENU (vira FECHAR com o painel aberto) · logo (volta ao início) · Reservar → link único de reserva (`lib/contact.ts`)
 - **Painel — sobretítulo:** PRAIA DE ARPOEIRAS · ACARAÚ, CE
-- **Links principais (Newsreader 300):** A Casa → `#a-casa` · Suítes → `/suites` (página própria, 03/12/2026) · Ambientes → `#ambientes` · Experiências → `#experiencias` · Localização → `#localizacao`
+- **Links principais (Newsreader 300):** A Casa → `#a-casa` · Suítes → `/suites` (página própria, 03/12/2026) · Ambientes → `/ambientes` (página própria, 04/12/2026) · Experiências → `#experiencias` · Localização → `#localizacao`
 - **Links menores:** Diferenciais → `#diferenciais` · Hospitalidade → `#hospitalidade` · Perguntas frequentes → `#informacoes` · Reservar → link único de reserva
-- **Fotos:** A casa (fachada ao entardecer) → `#a-casa` · Ambientes (piscina à noite) → `#ambientes`
+- **Fotos:** A casa (fachada ao entardecer) → `#a-casa` · Ambientes (piscina à noite) → `/ambientes`
 - **Assinatura (só desktop):** CASA PRAIAMAR · O privilégio de viver sem pressa.
 
 ## 1. Hero — `#topo` / `#reservas`
@@ -81,14 +81,14 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 **Cozinha gourmet**
 
 - Título: Os melhores encontros acontecem à mesa.
-- Descrição: Um espaço acolhedor, pensado para compartilhar sabores, histórias e momentos que merecem durar.
+- Descrição: Um espaço climatizado e acolhedor, pensado para compartilhar sabores, histórias e momentos que merecem durar. *(04/12/2026: "climatizado" incluído a pedido do proprietário.)*
 
-**Terraço**
+**Rooftop** *(04/12/2026: substitui "Terraço" a pedido do proprietário; foto `rooftop (2).jpg`.)*
 
 - Título: Quando o pôr do sol se torna um ritual.
 - Descrição: Um lugar para contemplar o horizonte, sentir a brisa e apreciar a beleza dos últimos instantes do dia.
 
-- **CTA geral:** Explore os ambientes → abre a galeria (categoria ambientes)
+- **CTA geral:** Conheça todos os ambientes → página `/ambientes` (04/12/2026; antes abria a galeria)
 
 ## 5. Acomodações — `#acomodacoes`
 
@@ -202,3 +202,37 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
   - Capacidade: A casa recebe até 24 hóspedes e dispõe de seis suítes climatizadas.
   - Não incluídos: Alimentos, bebidas e itens de higiene pessoal.
 - **Convite:** CASA PRAIAMAR · *Sua estadia começa por aqui.* · Fale com nossa equipe para consultar datas e condições. · Consultar estadia (link único de reserva) · Voltar para a casa
+
+## Página de ambientes — `/ambientes`
+
+> Criada em 04/12/2026 a pedido do proprietário: os espaços compartilhados da casa, um capítulo para cada, na ordem pedida, e a galeria completa. Textos em `lib/content.ts` (`environmentsPage`); fotos numeradas do proprietário (originais intactos na raiz, cópias em `assets/ambientes`). **Os títulos de piscina, cozinha e rooftop vêm da seção 4; os demais textos são novos, escritos a partir das fotos reais, e aguardam revisão do proprietário.**
+
+- **Banner:** rooftop ao pôr do sol com kites sobre o mar (`rooftop (3).jpg`; recorte vertical no mobile), mais baixo que a tela.
+  - H1 (MAIÚSCULAS): Ambientes
+  - Indicação de scroll: Explore → `#apresentacao`
+- **Apresentação:** *Espaços que convidam a ficar.*
+  - Dos dias ensolarados às noites de conversas prolongadas, a Praiamar reúne espaços que convidam a estar junto e aproveitar cada instante.
+  - Da piscina ao rooftop, cada ambiente tem a sua luz e o seu ritmo. Escolha por onde começar.
+- **Índice (links para os capítulos):** 01 Piscina — No centro da casa · 02 Cozinha gourmet — Climatizada · 03 Rooftop — Vista para o pôr do sol · 04 Deck — À sombra do pergolado · 05 Vista mar — Frente ao mar. No desktop, a foto do ambiente acompanha o cursor; no celular, miniatura em cada linha.
+- **01 Piscina** — *Mergulhe no seu próprio ritmo.*
+  - O convite perfeito para aproveitar o sol, relaxar e transformar uma tarde qualquer em uma boa lembrança.
+  - Rodeada pelo jardim, entre a ala das suítes e a cozinha gourmet, ela muda com o dia: azul sob o sol, acesa quando a noite chega.
+  - Destaques: Espreguiçadeiras · Iluminação noturna · Cercada pelo jardim
+- **02 Cozinha gourmet** — *Os melhores encontros acontecem à mesa.*
+  - Um espaço climatizado e acolhedor, pensado para compartilhar sabores, histórias e momentos que merecem durar.
+  - A mesa longa de madeira, sob luminárias de fibra natural, reúne o grupo, e a sala integrada, com grandes janelas para o jardim, mantém a conversa perto de quem cozinha.
+  - Destaques: Climatizada · Mesa longa de madeira · Sala de estar integrada
+- **03 Rooftop** — *Quando o pôr do sol se torna um ritual.* (foto de ponta a ponta, título sobre ela)
+  - Um lugar para contemplar o horizonte, sentir a brisa e apreciar a beleza dos últimos instantes do dia.
+  - No alto da casa, entre o muro de pedra e os bancos de almofadas listradas, o mar se abre por inteiro e os kites cruzam o céu de Arpoeiras.
+  - Destaques: Vista para o pôr do sol · Vista para o mar · Ao ar livre
+- **04 Deck** — *À sombra, no tempo da rede.*
+  - Sob o pergolado de madeira, ao lado da piscina, o deck reúne rede, sofás e uma mesa para as refeições ao ar livre.
+  - É o lugar da sesta, da leitura e da conversa sem hora para acabar, enquanto a luz da tarde desenha sombras nas paredes.
+  - Destaques: Pergolado de madeira · Rede · Mesa ao ar livre
+- **05 Vista mar** — *O mar como paisagem de todos os dias.* (foto de ponta a ponta, título sobre ela)
+  - Frente ao mar, o jardim se estende entre coqueiros até a beira da praia, onde um pequeno deck de madeira encara as ondas.
+  - Espreguiçadeiras no gramado, uma mesa à sombra das palmeiras e o vaivém dos kites no horizonte: aqui, a vista é o programa.
+  - Destaques: Frente ao mar · Espreguiçadeiras no gramado · Mesa entre coqueiros
+- **Galeria:** *Os ambientes, de perto.* · filtros **Todos · Piscina · Cozinha gourmet · Rooftop · Deck · Vista mar** · 34 fotos em linhas justificadas (cada foto inteira, sem corte), sem legendas; clique abre a tela cheia (setas, miniaturas, Esc fecha). Fora da página por repetirem quase a mesma cena: `cozinha gurmet (2)`, `cozinha gurmet (5)` e `deck (3)`.
+- **Convite:** CASA PRAIAMAR · *Sua estadia começa por aqui.* · Fale com nossa equipe para consultar datas e condições. · Consultar estadia (link único de reserva) · Conheça nossas suítes → `/suites` · Voltar para a casa

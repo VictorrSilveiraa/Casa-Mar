@@ -1,0 +1,50 @@
+/*
+ * Environments index (/ambientes, 04/12/2026). Five numbered lines on hairlines; the name in the section-title
+ * role (Newsreader 300, --text-h2), number and hint in the overline/UI roles. Hover photo only with a fine pointer.
+ * Preview: opens from the bottom (clip-path, 700ms), photos crossfade (500ms) and settle from 1.08 (900ms).
+ */
+.index { position: relative; }
+.list { --quiet-color: rgb(35 40 36 / .3); margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--color-line); }
+.item { position: relative; }
+.item::after { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 1px; background: var(--color-ink); opacity: .22; }
+
+.link { position: relative; z-index: 1; display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto 2.75rem; align-items: center; column-gap: clamp(1rem, 2.5vw, 2.5rem); min-height: clamp(5.75rem, 8.4vw, 8rem); padding-block: 1.25rem; color: var(--color-ink); text-decoration: none; }
+.number { font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); font-variant-numeric: tabular-nums; }
+.thumb { display: none; }
+.name { font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; font-optical-sizing: auto; }
+.hint { font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); text-align: right; text-transform: uppercase; }
+.arrow { display: grid; justify-items: end; }
+
+/* ---- the photo that follows the cursor ---- */
+.preview {
+  position: absolute; top: 0; left: 0; z-index: 2;
+  width: clamp(13rem, 17vw, 18.5rem); aspect-ratio: 4 / 5;
+  overflow: hidden; pointer-events: none;
+  background: var(--color-sand);
+  clip-path: inset(100% 0 0 0);
+  opacity: 0;
+  transition: clip-path 700ms var(--ease-in-out-strong), opacity 400ms var(--ease-out-strong);
+}
+.preview[data-show] { clip-path: inset(0); opacity: 1; }
+.previewImage { position: absolute; inset: 0; opacity: 0; scale: 1.08; transition: opacity 500ms var(--ease-out-strong), scale 900ms var(--ease-out-strong); }
+.previewImage[data-on] { opacity: 1; scale: 1; }
+
+/* No hover photo on touch screens, narrow screens, or with reduced motion. */
+@media (hover: none), (pointer: coarse), (max-width: 900px) { .preview { display: none; } }
+@media (prefers-reduced-motion: reduce) { .preview { display: none; } }
+
+/* ---- tablets: the hint moves under the name ---- */
+@media (max-width: 1100px) {
+  .link { grid-template-columns: 4rem minmax(0, 1fr) 2.75rem; grid-template-areas: "number name arrow" "number hint arrow"; row-gap: .625rem; }
+  .number { grid-area: number; }
+  .name { grid-area: name; }
+  .hint { grid-area: hint; text-align: left; }
+  .arrow { grid-area: arrow; }
+}
+
+/* ---- phones: a small photo opens each line ---- */
+@media (max-width: 900px) {
+  .link { grid-template-columns: 4.5rem minmax(0, 1fr) 2rem; grid-template-areas: "thumb name arrow" "thumb hint arrow"; column-gap: 1.125rem; min-height: 0; padding-block: 1.125rem; }
+  .number { display: none; }
+  .thumb { grid-area: thumb; display: block; width: 4.5rem; aspect-ratio: 1; overflow: hidden; }
+}

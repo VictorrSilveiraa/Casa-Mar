@@ -1,0 +1,91 @@
+/*
+ * Ambientes (04/12/2026). Grounds, top to bottom: photo banner · off-white (idea + index) · chapters
+ * (off-white / sand; rooftop and vista mar open with a photo edge to edge) · ink gallery · off-white invitation ·
+ * ink footer. Type only from the tokens (docs/REGRAS-TIPOGRAFIA.md); terracotta only as the small detail marker.
+ * Breakpoints: 900px (typographic and layout), 640px and 480px (phones).
+ */
+.container { width: min(calc(100% - 2 * var(--gutter)), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--section-y); scroll-margin-top: var(--header-h); }
+.paragraphs { max-width: var(--container-text); }
+.paragraphs p { margin: 0 0 1.25rem; font-family: var(--font-sans); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); }
+.paragraphs p:last-child { margin-bottom: 0; }
+
+/* ---- 1 · the idea and the index ---- */
+.introHead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 7vw, 8rem); align-items: end; }
+.introHeading { max-width: 32rem; }
+/* The first chapter's own top padding is the gap after the index. */
+.intro { padding-bottom: 0; }
+.index { margin-top: clamp(4rem, 7vw, 6.5rem); }
+
+/* ---- 2 · chapters ---- */
+.chapter { padding-block: var(--section-y); scroll-margin-top: var(--header-h); }
+.chapter[data-ground="sand"] { background: var(--color-sand); }
+.chapter[data-layout="bleed"] { padding-top: 0; }
+
+/* Overline: 01 / 05 ———— PISCINA. The hairline is the rule reveal's ::after, drawn from the left between the two. */
+.overline { display: flex; align-items: center; gap: 1rem; margin: 0 0 clamp(1.75rem, 3vw, 2.5rem); color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.overline::after { content: ""; order: 2; flex: 1 1 auto; height: 1px; background: currentColor; opacity: .4; }
+.overlineNumber { color: var(--color-ink); }
+.overlineTotal { margin-left: -.375rem; }
+.overlineLabel { order: 3; }
+
+.cover { aspect-ratio: 16 / 7; overflow: hidden; }
+
+.body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 8vw, 9rem); align-items: start; margin-top: clamp(3.5rem, 6vw, 6.5rem); }
+.chapter[data-side="right"] .text { order: 2; }
+/* The text stays in view while the two photos beside it pass. */
+.text { position: sticky; top: calc(var(--header-h) + 2.5rem); max-width: 31rem; }
+.chapter[data-side="right"] .text { justify-self: end; }
+.title { margin: 0 0 2.25rem; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
+
+/* Details: three short lines on hairlines, a small terracotta square before each (decorative marker). */
+.details { margin: clamp(2.25rem, 3.5vw, 3rem) 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--color-line); }
+.details li { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; padding-block: .875rem; font-family: var(--font-sans-ui); font-size: var(--text-small); font-weight: 400; line-height: normal; letter-spacing: .03em; }
+.details li::before { content: ""; flex: 0 0 auto; width: .375rem; height: .375rem; background: var(--color-terracotta); }
+.details li::after { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 1px; background: var(--color-line); }
+
+.figures { display: grid; gap: clamp(2rem, 5vw, 5.5rem); }
+.figureWide { aspect-ratio: 3 / 2; overflow: hidden; }
+.figureTall { width: 60%; aspect-ratio: 4 / 5; overflow: hidden; justify-self: end; }
+.chapter[data-side="right"] .figureTall { justify-self: start; }
+
+/* Bleed: the photo edge to edge, the overline and the title over its lower part. */
+.bleed { position: relative; isolation: isolate; height: clamp(34rem, 92svh, 62rem); display: flex; align-items: flex-end; overflow: hidden; background: var(--color-ink); color: var(--color-white); }
+.bleedImage { position: absolute; inset: 0; z-index: -2; }
+.bleedScrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(14 18 15 / .68) 0%, rgb(14 18 15 / .34) 34%, rgb(14 18 15 / 0) 60%), linear-gradient(to bottom, rgb(14 18 15 / .28) 0%, rgb(14 18 15 / 0) 20%); }
+.bleedCopy { padding-bottom: clamp(3.5rem, 10svh, 7rem); }
+.bleedCopy .overline { color: var(--color-white); text-shadow: 0 1px 14px rgb(14 18 15 / .4); }
+.bleedCopy .overlineNumber { color: inherit; }
+.bleedCopy .title { max-width: 16ch; margin: 0; text-shadow: 0 2px 30px rgb(14 18 15 / .35); }
+.bleed :focus-visible { outline-color: var(--color-white); }
+
+/* ---- 4 · invitation ---- */
+.final { text-align: center; }
+.finalCopy { max-width: 46rem; margin-inline: auto; padding-inline: var(--gutter); }
+.finalEyebrow { margin-bottom: 1.5rem; color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-eyebrow); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); }
+.finalCopy h2 { margin: 0 0 1.75rem; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
+.finalCopy p:not(.finalEyebrow) { max-width: 34rem; margin: 0 auto; font-family: var(--font-sans); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); }
+.finalActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+.primary, .secondary { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.6rem; font-size: var(--text-action); line-height: normal; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; }
+.primary { --fill: var(--color-olive-deep); background: var(--color-ink); color: var(--color-background); font-family: var(--font-sans-medium); font-weight: 500; }
+.secondary { border: 1px solid var(--color-ink); color: var(--color-ink); font-family: var(--font-sans); font-weight: 300; }
+.back { min-height: var(--target-min); display: inline-flex; align-items: center; gap: .625rem; margin-top: 1.5rem; font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; line-height: normal; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+
+/* ---- phones and tablets ---- */
+@media (max-width: 900px) {
+  .introHead { grid-template-columns: 1fr; gap: 2rem; }
+  .introHeading { max-width: none; }
+  .cover { aspect-ratio: 4 / 5; }
+  .body { grid-template-columns: 1fr; gap: 3rem; margin-top: 2.5rem; }
+  .chapter[data-side="right"] .text { order: 0; justify-self: start; }
+  .text { position: static; max-width: none; }
+  .title { margin-bottom: 1.75rem; }
+  .figures { gap: 1.25rem; }
+  .figureTall { width: 72%; }
+  .bleed { height: max(32rem, 86svh); }
+  .bleedCopy { padding-bottom: clamp(3rem, 8svh, 4.5rem); }
+}
+@media (max-width: 480px) {
+  .finalActions { flex-direction: column; align-items: stretch; }
+  .primary, .secondary { width: 100%; }
+}

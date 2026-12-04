@@ -6,7 +6,7 @@ export const content = {
   navigation: [
     { label: "A Casa", href: "/#a-casa" },
     { label: "Suítes", href: "/suites" },
-    { label: "Ambientes", href: "/#ambientes" },
+    { label: "Ambientes", href: "/ambientes" },
     { label: "Localização", href: "/#localizacao" },
   ],
   /** Site menu (02/12/2026): MENU at the left of the header, logo in the centre, panel that opens from the corner. */
@@ -21,7 +21,7 @@ export const content = {
     primary: [
       { label: "A Casa", href: "/#a-casa" },
       { label: "Suítes", href: "/suites" },
-      { label: "Ambientes", href: "/#ambientes" },
+      { label: "Ambientes", href: "/ambientes" },
       { label: "Experiências", href: "/#experiencias" },
       { label: "Localização", href: "/#localizacao" },
     ],
@@ -34,7 +34,7 @@ export const content = {
     reserve: "Reservar",
     features: [
       { image: "featuresPortrait", label: "A casa", href: "/#a-casa" },
-      { image: "environmentPool", label: "Ambientes", href: "/#ambientes" },
+      { image: "environmentPool", label: "Ambientes", href: "/ambientes" },
     ],
     brand: "CASA PRAIAMAR",
     statement: "O privilégio de viver sem pressa.",
@@ -73,8 +73,8 @@ export const content = {
     title: "Cada ambiente, uma nova forma de aproveitar.",
     items: [
       { key: "pool", label: "Piscina", title: "Mergulhe no seu próprio ritmo.", description: "O convite perfeito para aproveitar o sol, relaxar e transformar uma tarde qualquer em uma boa lembrança." },
-      { key: "kitchen", label: "Cozinha gourmet", title: "Os melhores encontros acontecem à mesa.", description: "Um espaço acolhedor, pensado para compartilhar sabores, histórias e momentos que merecem durar." },
-      { key: "terrace", label: "Terraço", title: "Quando o pôr do sol se torna um ritual.", description: "Um lugar para contemplar o horizonte, sentir a brisa e apreciar a beleza dos últimos instantes do dia." },
+      { key: "kitchen", label: "Cozinha gourmet", title: "Os melhores encontros acontecem à mesa.", description: "Um espaço climatizado e acolhedor, pensado para compartilhar sabores, histórias e momentos que merecem durar." },
+      { key: "rooftop", label: "Rooftop", title: "Quando o pôr do sol se torna um ritual.", description: "Um lugar para contemplar o horizonte, sentir a brisa e apreciar a beleza dos últimos instantes do dia." },
     ],
     action: "Conheça todos os ambientes",
   },
@@ -232,6 +232,128 @@ export const content = {
       back: "Voltar para a casa",
     },
   },
+  /**
+   * Página de ambientes (04/12/2026, pedido do proprietário): os espaços compartilhados, um capítulo para cada,
+   * na ordem pedida (piscina, cozinha gourmet, rooftop, deck, vista mar), e a galeria completa no fim.
+   * Textos novos escritos a partir das fotos reais; os títulos de piscina, cozinha e rooftop vêm de CONTEUDO.md §4.
+   */
+  environmentsPage: {
+    metadata: {
+      title: "Ambientes | Casa Praiamar, Praia de Arpoeiras (CE)",
+      description: "Piscina, cozinha gourmet climatizada, rooftop, deck e jardim frente ao mar: conheça os ambientes da Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE).",
+    },
+    hero: { titleLines: ["Ambientes"], scroll: "Explore" },
+    intro: {
+      title: "Espaços que convidam a ficar.",
+      paragraphs: [
+        "Dos dias ensolarados às noites de conversas prolongadas, a Praiamar reúne espaços que convidam a estar junto e aproveitar cada instante.",
+        "Da piscina ao rooftop, cada ambiente tem a sua luz e o seu ritmo. Escolha por onde começar.",
+      ],
+      indexLabel: "Ambientes da casa",
+    },
+    /**
+     * layout "framed": photo inside the margins, title beside the text; "bleed": photo edge to edge with the title over it.
+     * images: [landscape shown wide (3:2), photo shown tall (4:5), preferably a portrait].
+     */
+    chapters: [
+      {
+        id: "piscina",
+        label: "Piscina",
+        hint: "No centro da casa",
+        title: "Mergulhe no seu próprio ritmo.",
+        paragraphs: [
+          "O convite perfeito para aproveitar o sol, relaxar e transformar uma tarde qualquer em uma boa lembrança.",
+          "Rodeada pelo jardim, entre a ala das suítes e a cozinha gourmet, ela muda com o dia: azul sob o sol, acesa quando a noite chega.",
+        ],
+        details: ["Espreguiçadeiras", "Iluminação noturna", "Cercada pelo jardim"],
+        layout: "framed",
+        cover: "piscina5",
+        images: ["piscina1", "piscina2"],
+      },
+      {
+        id: "cozinha-gourmet",
+        label: "Cozinha gourmet",
+        hint: "Climatizada",
+        title: "Os melhores encontros acontecem à mesa.",
+        paragraphs: [
+          "Um espaço climatizado e acolhedor, pensado para compartilhar sabores, histórias e momentos que merecem durar.",
+          "A mesa longa de madeira, sob luminárias de fibra natural, reúne o grupo, e a sala integrada, com grandes janelas para o jardim, mantém a conversa perto de quem cozinha.",
+        ],
+        details: ["Climatizada", "Mesa longa de madeira", "Sala de estar integrada"],
+        layout: "framed",
+        cover: "cozinha3",
+        images: ["cozinha8", "cozinha1"],
+      },
+      {
+        id: "rooftop",
+        label: "Rooftop",
+        hint: "Vista para o pôr do sol",
+        title: "Quando o pôr do sol se torna um ritual.",
+        paragraphs: [
+          "Um lugar para contemplar o horizonte, sentir a brisa e apreciar a beleza dos últimos instantes do dia.",
+          "No alto da casa, entre o muro de pedra e os bancos de almofadas listradas, o mar se abre por inteiro e os kites cruzam o céu de Arpoeiras.",
+        ],
+        details: ["Vista para o pôr do sol", "Vista para o mar", "Ao ar livre"],
+        layout: "bleed",
+        cover: "rooftop4",
+        images: ["rooftop5", "rooftop2"],
+      },
+      {
+        id: "deck",
+        label: "Deck",
+        hint: "À sombra do pergolado",
+        title: "À sombra, no tempo da rede.",
+        paragraphs: [
+          "Sob o pergolado de madeira, ao lado da piscina, o deck reúne rede, sofás e uma mesa para as refeições ao ar livre.",
+          "É o lugar da sesta, da leitura e da conversa sem hora para acabar, enquanto a luz da tarde desenha sombras nas paredes.",
+        ],
+        details: ["Pergolado de madeira", "Rede", "Mesa ao ar livre"],
+        layout: "framed",
+        cover: "deck4",
+        images: ["deck9", "deck1"],
+      },
+      {
+        id: "vista-mar",
+        label: "Vista mar",
+        hint: "Frente ao mar",
+        title: "O mar como paisagem de todos os dias.",
+        paragraphs: [
+          "Frente ao mar, o jardim se estende entre coqueiros até a beira da praia, onde um pequeno deck de madeira encara as ondas.",
+          "Espreguiçadeiras no gramado, uma mesa à sombra das palmeiras e o vaivém dos kites no horizonte: aqui, a vista é o programa.",
+        ],
+        details: ["Frente ao mar", "Espreguiçadeiras no gramado", "Mesa entre coqueiros"],
+        layout: "bleed",
+        cover: "vistaMar8",
+        images: ["vistaMar5", "vistaMar2"],
+      },
+    ],
+    /** Galeria (04/12/2026): todas as fotos escolhidas, na sequência de cada ambiente; filtro por ambiente e tela cheia. Sem legendas, como na galeria das suítes. */
+    gallery: {
+      title: "Os ambientes, de perto.",
+      label: "Fotos dos ambientes",
+      filtersLabel: "Escolha o ambiente",
+      all: "Todos",
+      open: "Ampliar foto",
+      close: "Fechar",
+      previous: "Foto anterior",
+      next: "Próxima foto",
+      categories: [
+        { id: "piscina", label: "Piscina", items: [{ image: "piscina5" }, { image: "piscina1" }, { image: "piscina3" }, { image: "piscina4" }, { image: "piscina2" }, { image: "piscina6" }] },
+        { id: "cozinha-gourmet", label: "Cozinha gourmet", items: [{ image: "cozinha3" }, { image: "cozinha9" }, { image: "cozinha1" }, { image: "cozinha8" }, { image: "cozinha4" }, { image: "cozinha6" }, { image: "cozinha7" }] },
+        { id: "rooftop", label: "Rooftop", items: [{ image: "rooftop3" }, { image: "rooftop2" }, { image: "rooftop4" }, { image: "rooftop5" }, { image: "rooftop1" }] },
+        { id: "deck", label: "Deck", items: [{ image: "deck4" }, { image: "deck1" }, { image: "deck9" }, { image: "deck5" }, { image: "deck6" }, { image: "deck2" }, { image: "deck8" }, { image: "deck7" }] },
+        { id: "vista-mar", label: "Vista mar", items: [{ image: "vistaMar8" }, { image: "vistaMar5" }, { image: "vistaMar6" }, { image: "vistaMar2" }, { image: "vistaMar1" }, { image: "vistaMar4" }, { image: "vistaMar3" }, { image: "vistaMar7" }] },
+      ],
+    },
+    final: {
+      eyebrow: "CASA PRAIAMAR",
+      title: "Sua estadia começa por aqui.",
+      text: "Fale com nossa equipe para consultar datas e condições.",
+      action: "Consultar estadia",
+      suites: "Conheça nossas suítes",
+      back: "Voltar para a casa",
+    },
+  },
   final: {
     eyebrow: "SEU PRÓXIMO REFÚGIO À BEIRA-MAR",
     title: "Os melhores momentos merecem um lugar especial.",
@@ -251,7 +373,7 @@ export const content = {
       { label: "Início", href: "/#topo" },
       { label: "A Casa", href: "/#a-casa" },
       { label: "Suítes", href: "/suites" },
-      { label: "Ambientes", href: "/#ambientes" },
+      { label: "Ambientes", href: "/ambientes" },
       { label: "Localização", href: "/#localizacao" },
     ],
   },

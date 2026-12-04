@@ -48,6 +48,7 @@ Em caso de conflito entre regras, vale esta ordem:
 **Nunca inventar:** preços, promoções, disponibilidade, avaliações, depoimentos, estrelas, número de quartos diferente de 6, spa, academia, restaurante, transfer, distâncias, regras de check-in/check-out, políticas de cancelamento, endereço exato, telefone, e-mail, CNPJ, amenidades não confirmadas.
 
 - **Suítes (confirmado pelo proprietário em 03/12/2026):** as seis suítes são iguais (padronizadas), com cama de casal, ar-condicionado, frigobar, Wi-Fi, Smart TV e vista para o mar. Página própria em `/suites` (`app/suites/page.tsx`, textos em `lib/content.ts` → `suitesPage`).
+- **Ambientes (pedido do proprietário em 04/12/2026):** a cozinha gourmet é climatizada; o antigo "Terraço" passa a se chamar **Rooftop** (com vista para o mar e o pôr do sol); a casa tem também **deck** coberto com pergolado e jardim **frente ao mar** ("Vista mar"). Página própria em `/ambientes` (`app/ambientes/page.tsx`, textos em `lib/content.ts` → `environmentsPage`, fotos numeradas em `assets/ambientes` via `scripts/prepare-environment-photos.mjs`).
 
 Também não afirmar: varanda, banheira, equipe 24 horas, alimentação incluída, capacidade por suíte.
 

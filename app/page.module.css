@@ -96,7 +96,7 @@
   .environmentImage { aspect-ratio: 3 / 4; }
   .environmentCopy { padding-top: 1.25rem; }
   .environmentAction { justify-content: stretch; margin-top: 3rem; }
-  .environmentAction > button { width: 100%; }
+  .environmentAction > a { width: 100%; }
   .hospitalityImage { height: 88vw; max-height: 600px; }
   .hospitalityCopy .paragraphs { margin-top: 2.5rem; padding-top: 2rem; }
   .lifestyle { min-height: 620px; height: 78svh; max-height: 760px; }

@@ -1,0 +1,48 @@
+/*
+ * Environments gallery (/ambientes, 04/12/2026). Ink ground, wide container.
+ * Head: title on the left, filters on the right (text options; the chosen one underlined, the others at .62).
+ * Grid: justified rows. Each photo's flex-grow and flex-basis are proportional to its aspect ratio (--r),
+ * so the photos of one row share a height and the row fills the width; a filler after the last photo keeps
+ * the last row at the base height. --row is the base row height: about three photos a row on desktop,
+ * two on tablets and phones.
+ * Each photo reveals with the site fade (data-reveal), 70ms apart within a row; a filter change remounts the grid.
+ */
+.section { padding-block: var(--section-y); background: var(--color-ink); color: var(--color-background); scroll-margin-top: var(--header-h); }
+.section :focus-visible { outline-color: var(--color-background); }
+.inner { width: min(calc(100% - 2 * var(--gutter)), 1680px); margin-inline: auto; }
+
+/* ---- head ---- */
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem 4rem; }
+.title { max-width: 14ch; margin: 0; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
+.filters { display: flex; flex-wrap: wrap; gap: .25rem clamp(.25rem, 1vw, .75rem); margin-right: -.875rem; }
+.filter { min-height: 44px; display: inline-flex; align-items: baseline; gap: .5rem; padding: .5rem .875rem; border: 0; background: none; color: var(--color-background); font-family: var(--font-sans-medium); font-size: var(--text-label); font-weight: 500; line-height: normal; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.filter[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .6em; }
+.count { font-family: var(--font-sans-ui); font-weight: 400; letter-spacing: var(--tracking-body); font-variant-numeric: tabular-nums; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- justified rows ---- */
+.grid { --row: clamp(13rem, 19vw, 24rem); --g: clamp(.5rem, .8vw, .875rem); display: flex; flex-wrap: wrap; gap: var(--g); margin-top: clamp(2.5rem, 4vw, 4rem); }
+.grid::after { content: ""; flex: 100000 1 0; }
+.item {
+  --r: 1.5;
+  position: relative; flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row)); aspect-ratio: var(--r); min-width: 0;
+  padding: 0; border: 0; overflow: hidden; background: rgb(255 255 255 / .05); color: var(--color-white); cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+.photo { pointer-events: none; }
+.photo :global(img) { -webkit-user-drag: none; }
+
+/* Expand mark: a quiet corner chip that answers the cursor (data-nudge="expand" on the photo). */
+.expand { position: absolute; right: .75rem; bottom: .75rem; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; background: rgb(14 18 15 / .55); opacity: 0; transition: opacity var(--ui-out) var(--ui-ease); }
+.expand svg { width: 18px; height: 18px; }
+@media (hover: hover) and (pointer: fine) {
+  .item:is(:hover, :focus-visible) .expand { opacity: 1; transition-duration: var(--ui-in); }
+}
+
+@media (max-width: 1100px) { .grid { --row: clamp(10rem, 24vw, 13rem); } }
+@media (max-width: 900px) {
+  .head { flex-direction: column; align-items: flex-start; gap: 1.75rem; }
+  .filters { margin-inline: -.875rem; }
+}
+@media (max-width: 640px) { .grid { --row: 6.5rem; --g: .375rem; } .expand { display: none; } }
+

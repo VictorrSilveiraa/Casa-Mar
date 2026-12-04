@@ -113,8 +113,8 @@ for (const width of widths) {
   assert.equal(await page.getByText("ESPAÇOS QUE INSPIRAM", { exact: true }).count(), 0);
   assert.equal(await page.getByText("Dos dias ensolarados às noites de conversas prolongadas, a Praiamar reúne espaços que convidam a estar junto e aproveitar cada instante.", { exact: true }).count(), 0);
   assert.equal(await page.locator("#ambientes [data-environment-item]").count(), 3);
-  assert.deepEqual(await page.locator("#ambientes [data-environment-item] h3").allTextContents(), ["Piscina", "Cozinha gourmet", "Terraço"]);
-  assert.equal(await page.getByRole("button", { name: "Conheça todos os ambientes" }).count(), 1);
+  assert.deepEqual(await page.locator("#ambientes [data-environment-item] h3").allTextContents(), ["Piscina", "Cozinha gourmet", "Rooftop"]);
+  assert.equal(await page.getByRole("link", { name: "Conheça todos os ambientes" }).getAttribute("href"), "/ambientes");
   if (width === 1440) {
     const environmentLayout = await page.evaluate(() => {
       const section = document.querySelector("#ambientes");
@@ -341,7 +341,7 @@ for (const width of widths) {
         'header a[data-reserve][class]',
         '#a-casa a[href="#ambientes"]',
         '#suites button[aria-haspopup="dialog"]',
-        '#ambientes button',
+        '#ambientes a[href="/ambientes"]',
         '#experiencias button[aria-haspopup="dialog"]',
         '#localizacao button[aria-haspopup="dialog"]',
         '#informacoes a[data-reserve]',
@@ -419,14 +419,8 @@ await suites.getByText("01 / 05").waitFor({ state: "visible" });
 await page.locator("details summary").first().focus();
 await page.keyboard.press("Enter");
 assert.equal(await page.locator("details").first().getAttribute("open"), "");
-await page.getByRole("button", { name: "Conheça todos os ambientes" }).click();
-assert.equal(await page.getByRole("dialog", { name: "Galeria de ambientes" }).isVisible(), true);
-await page.keyboard.press("ArrowRight");
-assert.match(await page.locator("dialog[open]").textContent(), /2 \/ 6/);
-await page.keyboard.press("Escape");
-assert.equal(await page.getByRole("dialog", { name: "Galeria de ambientes" }).isVisible(), false);
-assert.equal(await page.locator(":focus").textContent(), "Conheça todos os ambientes");
-for (const [trigger, dialogName, total] of [["Conheça nossas suítes", "Galeria de suítes", 5], ["Conheça nossas experiências", "Galeria de ambientes", 6]]) {
+// 03–04/12/2026: suites and environments lead to their own pages; only "experiências" still opens the home gallery.
+for (const [trigger, dialogName, total] of [["Conheça nossas experiências", "Galeria de ambientes", 6]]) {
   await page.getByRole("button", { name: trigger }).click();
   const dialog = page.getByRole("dialog", { name: dialogName });
   assert.equal(await dialog.isVisible(), true);
@@ -596,6 +590,47 @@ assert.ok(Math.abs(faqTop) <= 120, `Deep link should land on the FAQ (top=${faqT
 assert.equal(await deepPage.locator("#informacoes h2").getAttribute("data-visible"), "true");
 await deep.close();
 console.log("Opening, reveals, header and deep links: PASS");
+
+// Ambientes (04/12/2026): banner, index, five chapters in order, gallery filters and the full-screen viewer.
+for (const width of [1440, 390]) {
+  const env = await browser.newContext({ viewport: { width, height: width < 768 ? 844 : 900 } });
+  const envPage = await env.newPage();
+  const envErrors = [];
+  envPage.on("pageerror", (error) => envErrors.push(error.message));
+  envPage.on("console", (msg) => { if (msg.type() === "error") envErrors.push(msg.text()); });
+  await envPage.goto(`${baseUrl}/ambientes`, { waitUntil: "networkidle" });
+  await introDone(envPage);
+  assert.equal(await envPage.locator("h1").count(), 1);
+  assert.equal((await envPage.locator("h1").textContent())?.trim(), "Ambientes");
+  const sectionIds = await envPage.locator("main > section[id]").evaluateAll((sections) => sections.map((section) => section.id));
+  assert.deepEqual(sectionIds, ["topo", "apresentacao", "piscina", "cozinha-gourmet", "rooftop", "deck", "vista-mar", "galeria"]);
+  const indexLinks = await envPage.getByRole("navigation", { name: "Ambientes da casa" }).getByRole("link").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  assert.deepEqual(indexLinks, ["#piscina", "#cozinha-gourmet", "#rooftop", "#deck", "#vista-mar"]);
+  assert.match(await envPage.locator("#cozinha-gourmet").innerText(), /climatizad/i);
+  assert.equal(await envPage.locator('main img:not([alt]), main img[alt=""]').count(), 0, "Every photo has an alt text");
+  await sweep(envPage);
+  assert.equal(await envPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `${width}px /ambientes must not scroll sideways`);
+  const gallery = envPage.locator("#galeria");
+  await gallery.scrollIntoViewIfNeeded();
+  assert.equal(await gallery.locator("[data-photo]").count(), 34);
+  const rooftopFilter = gallery.getByRole("button", { name: /^Rooftop/ });
+  await rooftopFilter.click();
+  assert.equal(await rooftopFilter.getAttribute("aria-pressed"), "true");
+  assert.equal(await gallery.locator("[data-photo]").count(), 5);
+  await gallery.locator("[data-photo]").nth(1).click();
+  const viewer = envPage.getByRole("dialog", { name: "Fotos dos ambientes" });
+  await viewer.waitFor({ state: "visible" });
+  if (width >= 900) assert.match(await viewer.textContent(), /02\D+05/);
+  await envPage.keyboard.press("ArrowRight");
+  if (width >= 900) assert.match(await viewer.textContent(), /03\D+05/);
+  await envPage.keyboard.press("Escape");
+  await viewer.waitFor({ state: "hidden" });
+  await envPage.waitForTimeout(100);
+  assert.equal(await envPage.locator(":focus").getAttribute("data-photo"), "rooftop4", "Focus returns to the photo last seen in the viewer");
+  assert.deepEqual(envErrors, []);
+  await env.close();
+}
+console.log("Ambientes page: chapters, index, gallery and viewer: PASS");
 
 // Route search (Geoapify via /api/geo): without a key the server says "not configured"...
 const geoProbe = await fetch(`${baseUrl}/api/geo/autocomplete?text=`).then((response) => response.json());
