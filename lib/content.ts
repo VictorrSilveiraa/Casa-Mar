@@ -214,9 +214,8 @@ export const content = {
         { icon: "housekeeping", label: "Serviço de camareira" },
       ],
     },
-    statement: { image: "suiteHammock", title: "O privilégio de viver sem pressa." },
+    statement: { image: "suiteStatement", title: "O privilégio de viver sem pressa." },
     stay: {
-      eyebrow: "PARA A SUA ESTADIA",
       title: "Bom saber antes de chegar.",
       items: [
         { term: "Roupas de cama e banho", text: "Disponibilizadas pela casa, com troca a cada três dias." },

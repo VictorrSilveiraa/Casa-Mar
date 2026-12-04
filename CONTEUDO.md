@@ -195,8 +195,8 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 - **Galeria:** *As suítes, de perto.* · seletor **Quarto / Banheiro** · foto central com as vizinhas nas laterais e contador, sem legendas (pedido do proprietário, 03/12/2026); clique na foto abre a tela cheia (setas, miniaturas, Esc fecha).
 - **Comodidades:** *Comodidades* · O que você encontra em cada uma das seis suítes da casa.
   - 6 suítes padronizadas · Cama de casal · Ar-condicionado · Frigobar · Wi-Fi · Smart TV · Vista para o mar · Roupas de cama e banho · Serviço de camareira
-- **Frase sobre foto:** O privilégio de viver sem pressa.
-- **Para a sua estadia:** PARA A SUA ESTADIA · *Bom saber antes de chegar.*
+- **Frase sobre foto:** O privilégio de viver sem pressa. (foto `Quarto (2).jpg`, 03/12/2026)
+- **Para a sua estadia:** *Bom saber antes de chegar.* (sem frase de apoio; quatro notas numeradas 01–04)
   - Roupas de cama e banho: Disponibilizadas pela casa, com troca a cada três dias.
   - Equipe: Cozinheira, camareira e segurança noturna estão incluídas na hospedagem.
   - Capacidade: A casa recebe até 24 hóspedes e dispõe de seis suítes climatizadas.

@@ -39,12 +39,24 @@
 
 /* ---- 5 · practical notes ---- */
 .stay { background: var(--color-sand); }
-.stayGrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 8rem); align-items: start; }
-.stayList { margin: 0; border-bottom: 1px solid var(--color-line); }
-.stayItem { position: relative; display: grid; grid-template-columns: minmax(10rem, .8fr) minmax(0, 1.2fr); gap: 2rem; padding: clamp(1.5rem, 2.2vw, 2rem) 0; }
-.stayItem::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--color-ink); opacity: .2; }
-.stayItem dt { font-family: var(--font-display-regular); font-size: var(--text-h3); font-weight: 400; line-height: var(--leading-highlight); letter-spacing: -.005em; font-optical-sizing: auto; }
-.stayItem dd { max-width: 30rem; margin: 0; font-family: var(--font-sans); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); }
+/* Notes (03/12/2026): one hairline drawn across four numbered columns, fine vertical rules between them.
+   Subgrid keeps every term on one row and every text on the next, whatever the length of the term. */
+.stayHeading { margin-bottom: clamp(3rem, 5vw, 4.5rem); }
+.stayList { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.stayList::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--color-ink); opacity: .3; }
+.stayItem { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 1.125rem; padding: clamp(1.75rem, 2.4vw, 2.25rem) clamp(1.25rem, 2.2vw, 2.25rem) 0; border-left: 1px solid var(--color-line); }
+.stayItem:first-child { padding-left: 0; border-left: 0; }
+.stayItem dt { font-family: var(--font-display-regular); font-size: var(--text-h3); font-weight: 400; line-height: var(--leading-highlight); letter-spacing: -.005em; text-wrap: balance; font-optical-sizing: auto; }
+.stayIndex { display: block; margin-bottom: 1.25rem; color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); font-variant-numeric: tabular-nums; }
+.stayItem dd { max-width: 22rem; margin: 0; font-family: var(--font-sans); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); }
+
+/* Tablets and small laptops: two by two. */
+@media (max-width: 1100px) {
+  .stayList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stayItem:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .stayItem:nth-child(-n + 2) { padding-bottom: clamp(2rem, 3vw, 2.5rem); }
+  .stayItem:nth-child(n + 3) { border-top: 1px solid var(--color-line); }
+}
 
 /* ---- 6 · invitation ---- */
 .final { text-align: center; }
@@ -63,16 +75,25 @@
 
 /* ---- phones and tablets ---- */
 @media (max-width: 900px) {
-  .introGrid, .amenitiesGrid, .stayGrid { grid-template-columns: 1fr; }
+  .introGrid, .amenitiesGrid { grid-template-columns: 1fr; }
   .introGrid { gap: 3rem; }
   .introCopy { max-width: none; }
   .introImage { height: min(118vw, 40rem); }
-  .amenitiesGrid, .stayGrid { gap: 2.5rem; }
+  .amenitiesGrid { gap: 2.5rem; }
   .amenitiesHeading { position: static; }
   .amenityList { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
   .amenity { flex-direction: column; align-items: flex-start; gap: .875rem; min-height: 0; padding: 1.375rem 0 1.5rem; }
   .statement { height: max(30rem, 78svh); }
-  .stayItem { grid-template-columns: 1fr; gap: .5rem; }
+}
+/* Phones: one list, the number beside each note. */
+@media (max-width: 640px) {
+  .stayHeading { margin-bottom: 2.25rem; }
+  .stayList { grid-template-columns: 1fr; border-bottom: 1px solid var(--color-line); }
+  .stayItem, .stayItem:nth-child(n) { grid-row: auto; grid-template-rows: none; grid-template-columns: 2.75rem minmax(0, 1fr); row-gap: .5rem; padding: 1.5rem 0; border-left: 0; }
+  .stayItem:nth-child(n + 2) { border-top: 1px solid var(--color-line); }
+  .stayItem dt { display: contents; }
+  .stayIndex { grid-row: 1 / span 2; margin: .5em 0 0; }
+  .stayItem dd { grid-column: 2; max-width: none; }
 }
 @media (max-width: 480px) {
   .finalActions { flex-direction: column; align-items: stretch; }

@@ -99,13 +99,14 @@ export default function SuitesPage() {
       </section>
 
       {/* 5 · Practical notes */}
+      {/* Four numbered notes side by side under one hairline (2 × 2 on tablets, a list on phones). */}
       <section id="estadia" className={`${styles.section} ${styles.stay}`} aria-labelledby="stay-title">
-        <div className={`${styles.container} ${styles.stayGrid}`}>
-          <SectionHeading id="stay-title" eyebrow={copy.stay.eyebrow} title={copy.stay.title} />
-          <dl className={styles.stayList}>
+        <div className={styles.container}>
+          <SectionHeading id="stay-title" title={copy.stay.title} className={styles.stayHeading} />
+          <dl className={styles.stayList} data-reveal="rule" style={delay(160)}>
             {copy.stay.items.map((item, index) => (
-              <div key={item.term} className={styles.stayItem} data-reveal="rule" style={delay(120 + index * 100)}>
-                <dt>{item.term}</dt>
+              <div key={item.term} className={styles.stayItem} data-reveal="fade" style={delay(280 + index * 120)}>
+                <dt><span className={styles.stayIndex} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item.term}</dt>
                 <dd>{item.text}</dd>
               </div>
             ))}
