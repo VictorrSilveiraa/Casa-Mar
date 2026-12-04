@@ -6,6 +6,7 @@ import { content } from "@/lib/content";
 import { imageSrcSet, imageUrl, type ImageKey } from "@/lib/images";
 import { siteConfig } from "@/lib/site.config";
 import { AmenityIcon, type AmenityIconName } from "@/components/AmenityIcon";
+import { CountUp } from "@/components/CountUp";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -53,11 +54,12 @@ export default function SuitesPage() {
           <div className={styles.introCopy}>
             <SectionHeading id="intro-title" title={copy.intro.title} />
             <div className={styles.paragraphs} data-reveal="fade" style={delay(200)}>{copy.intro.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
-            <dl className={styles.facts}>
+            {/* One continuous hairline draws across both facts; the numbers count up from zero as they appear. */}
+            <dl className={styles.facts} data-reveal="rule" style={delay(280)}>
               {copy.intro.facts.map((fact, index) => (
-                <div key={fact.label} className={styles.fact} data-reveal="rule" style={delay(320 + index * 120)}>
+                <div key={fact.label} className={styles.fact} data-reveal="fade" style={delay(420 + index * 160)}>
                   <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
+                  <dd><CountUp value={fact.value} /></dd>
                 </div>
               ))}
             </dl>
