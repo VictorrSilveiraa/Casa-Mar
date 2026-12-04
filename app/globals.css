@@ -120,6 +120,19 @@ img { display: block; max-width: 100%; }
 a { color: inherit; }
 p, h1, h2, h3 { margin-top: 0; }
 p { text-wrap: pretty; }
+/*
+ * Page scrollbar (03/12/2026): dark, in the house palette — graphite track, warm light thumb.
+ * scrollbar-color covers Chrome, Edge and Firefox; the ::-webkit-scrollbar rules only reach Safari.
+ * Inner scrollers inherit it; light panels that scroll set their own (see SiteMenu).
+ */
+:root { --scrollbar-track: #1A1E1B; --scrollbar-thumb: rgb(245 243 238 / .34); --scrollbar-thumb-hover: rgb(245 243 238 / .55); }
+html { scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); scrollbar-width: thin; }
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb { border: 2px solid var(--scrollbar-track); border-radius: 0; background: var(--scrollbar-thumb); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+  ::-webkit-scrollbar-corner { background: var(--scrollbar-track); }
+}
 ::selection { background: var(--color-olive-deep); color: var(--color-background); }
 :focus-visible { outline: 2px solid var(--color-olive-deep); outline-offset: 4px; }
 .skip-link { position: absolute; z-index: 100; top: -100px; left: var(--gutter); padding: 0.7rem 1rem; background: var(--color-background); color: var(--color-ink); }
