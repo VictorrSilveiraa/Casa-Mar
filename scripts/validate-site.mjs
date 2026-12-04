@@ -162,7 +162,7 @@ for (const width of widths) {
   assert.equal(await page.locator("#experiencias").count(), 1);
   assert.equal(await page.locator("#experiencias img:not(dialog img)").count(), 1);
   assert.equal(await page.locator("#experiencias h2").textContent(), "Experiências para viver sem pressa.");
-  assert.equal(await page.locator('#experiencias button[aria-haspopup="dialog"]').textContent(), "Conheça nossas experiências");
+  assert.equal(await page.locator('#experiencias a[href="/ambientes"]').textContent(), "Conheça nossas experiências");
   assert.equal(await page.getByText("A ARTE DE VIVER SEM PRESSA", { exact: true }).count(), 0);
   // Location (26/11/2026): title without eyebrow, nearby points, OpenFreeMap map centred on the house, and the "Como chegar" dialog.
   assert.equal(await page.locator('#localizacao [class*="eyebrow"]').count(), 0, "Location has no eyebrow (owner, 26/11/2026)");
@@ -419,18 +419,7 @@ await suites.getByText("01 / 05").waitFor({ state: "visible" });
 await page.locator("details summary").first().focus();
 await page.keyboard.press("Enter");
 assert.equal(await page.locator("details").first().getAttribute("open"), "");
-// 03–04/12/2026: suites and environments lead to their own pages; only "experiências" still opens the home gallery.
-for (const [trigger, dialogName, total] of [["Conheça nossas experiências", "Galeria de ambientes", 6]]) {
-  await page.getByRole("button", { name: trigger }).click();
-  const dialog = page.getByRole("dialog", { name: dialogName });
-  assert.equal(await dialog.isVisible(), true);
-  assert.match(await dialog.textContent(), new RegExp(`1 / ${total}`));
-  await page.keyboard.press("ArrowLeft");
-  assert.match(await dialog.textContent(), new RegExp(`${total} / ${total}`));
-  await page.keyboard.press("Escape");
-  assert.equal(await dialog.isVisible(), false);
-  assert.equal(await page.locator(":focus").textContent(), trigger);
-}
+// 03–04/12/2026: suites, environments and experiences lead to their own pages (/suites, /ambientes); no home gallery dialog remains.
 assert.deepEqual(interactiveProblems, []);
 console.log("Reservation links, menu, FAQ and gallery interactions: PASS");
 await context.close();

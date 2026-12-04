@@ -7,7 +7,6 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Lightbox } from "@/components/Lightbox";
 import { FaqList } from "@/components/FaqList";
 import { SuitesShowcase } from "@/components/SuitesShowcase";
 import { Footer } from "@/components/Footer";
@@ -96,7 +95,7 @@ export default function Home() {
           <div className={styles.lifestyleCopy}>
             <SectionHeading id="lifestyle-title" title={content.lifestyle.title} />
             <p className={styles.lifestyleDescription} data-reveal="fade" style={{ "--reveal-delay": "250ms" } as React.CSSProperties}>{content.lifestyle.description}</p>
-            <div data-reveal="fade" style={{ "--reveal-delay": "360ms" } as React.CSSProperties}><Lightbox label={content.lifestyle.action} gallery="ambientes" className={styles.lifestyleAction} /></div>
+            <div data-reveal="fade" style={{ "--reveal-delay": "360ms" } as React.CSSProperties}><Link href="/ambientes" className={styles.lifestyleAction} data-fill>{content.lifestyle.action}</Link></div>
           </div>
         </div>
       </section>
