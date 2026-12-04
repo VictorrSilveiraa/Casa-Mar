@@ -33,3 +33,15 @@ test("suites page exists, is linked from the home suites section and lists the c
     assert.ok(content.includes(`label: "${amenity}"`), amenity);
   }
 });
+
+test("suites gallery offers Quarto and Banheiro, with the new room photo in fourth place", async () => {
+  const content = await readFile(new URL("../lib/content.ts", import.meta.url), "utf8");
+  const gallery = await readFile(new URL("../components/SuitesGallery.tsx", import.meta.url), "utf8");
+
+  assert.ok(content.includes('label: "Quarto"') && content.includes('label: "Banheiro"'));
+  const room = content.slice(content.indexOf('id: "quarto"'), content.indexOf('id: "banheiro"'));
+  assert.deepEqual([...room.matchAll(/image: "([A-Za-z]+)"/g)].map((match) => match[1]), ["suiteBed", "suiteHammock", "suiteGlassDoor", "suiteRoom", "suiteDesk"]);
+  for (const key of ["bathOverview", "bathSink", "bathDoor", "bathMirror"]) assert.ok(content.includes(`image: "${key}"`), key);
+  assert.match(gallery, /role="tablist"/);
+  assert.match(gallery, /<SuitesViewer/);
+});

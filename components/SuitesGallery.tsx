@@ -1,51 +1,185 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { content } from "@/lib/content";
-import { images, type ImageKey } from "@/lib/images";
-import { useSnapCarousel } from "@/lib/useSnapCarousel";
-import { CarouselControls } from "./CarouselControls";
-import { Lightbox } from "./Lightbox";
+import type { ImageKey } from "@/lib/images";
 import { ResponsiveImage } from "./ResponsiveImage";
-import { SectionHeading } from "./SectionHeading";
+import { SuitesViewer, type ViewerCategory } from "./SuitesViewer";
 import styles from "./SuitesGallery.module.css";
 
 const copy = content.suitesPage.gallery;
+const categories = copy.categories as unknown as readonly ViewerCategory[];
+const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
+
+/** Signed distance from the active slide, wrapping around so there is always a neighbour on each side. */
+export function ringOffset(index: number, active: number, count: number) {
+  let distance = index - active;
+  if (distance > count / 2) distance -= count;
+  if (distance < -count / 2) distance += count;
+  return distance;
+}
 
 /**
- * Suites gallery (/suites, 03/12/2026): large photos on one line at their own proportions (desktop),
- * starting on the container edge and running off the right side, so the next photo is always announced.
- * Phones: one photo at a time, centred, same frame for all. Native scroll-snap; arrows and counter below.
+ * Suites gallery (/suites, 03/12/2026, redesenho pedido pelo proprietário).
+ * A Quarto/Banheiro selector on top; the stage runs the full width of the screen, one large photo in the
+ * centre and its neighbours smaller and dimmed at the sides; a short line about the photo and the counter
+ * below. Arrows, swipe, keyboard; a click on the centre photo opens the full-screen viewer (SuitesViewer).
+ * Slides move with transforms only; a slide that wraps around the ring jumps while hidden.
  */
 export function SuitesGallery() {
-  const keys = copy.images as readonly ImageKey[];
-  const { trackRef, itemRef, active, stopCount, goTo, onScroll } = useSnapCarousel(keys.length);
+  const [category, setCategory] = useState(0);
+  // `from` is the slide that was active before the last move: slides that wrap around the ring jump while hidden.
+  const [position, setPosition] = useState({ active: 0, from: 0 });
+  const { active, from } = position;
+  const [viewer, setViewer] = useState(false);
+  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const items = categories[category].items;
+  const count = items.length;
+  const go = (index: number) => setPosition((current) => ({ active: ((index % count) + count) % count, from: current.active }));
+
+  const choose = (next: number) => {
+    if (next === category) return;
+    setCategory(next);
+    setPosition({ active: 0, from: 0 });
+  };
+
+  const onTabKey = (event: KeyboardEvent) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const next = (category + (event.key === "ArrowRight" ? 1 : -1) + categories.length) % categories.length;
+    choose(next);
+    tabs.current[next]?.focus();
+  };
+
+  const onStageKey = (event: KeyboardEvent) => {
+    if (event.key === "ArrowLeft") { event.preventDefault(); go(active - 1); }
+    if (event.key === "ArrowRight") { event.preventDefault(); go(active + 1); }
+  };
+
+  const onPointerDown = (event: PointerEvent) => { drag.current = { x: event.clientX, y: event.clientY, moved: false }; };
+  const onPointerMove = (event: PointerEvent) => {
+    const start = drag.current;
+    if (start && Math.abs(event.clientX - start.x) > 10 && Math.abs(event.clientX - start.x) > Math.abs(event.clientY - start.y)) start.moved = true;
+  };
+  const onPointerUp = (event: PointerEvent) => {
+    const start = drag.current;
+    if (!start) return;
+    const distance = event.clientX - start.x;
+    if (start.moved && Math.abs(distance) > 40) go(active + (distance < 0 ? 1 : -1));
+    // Keep the flag until the click that follows this pointerup has been ignored.
+    window.setTimeout(() => { drag.current = null; }, 0);
+  };
+
   return (
     <section id="galeria" className={styles.section} aria-labelledby="galeria-title">
-      <div className={styles.intro}>
-        <SectionHeading id="galeria-title" eyebrow={copy.eyebrow} title={copy.title} className={styles.heading} />
-        <div className={styles.actionWrap} data-reveal="fade" style={{ "--reveal-delay": "240ms" } as CSSProperties}>
-          <Lightbox label={copy.action} gallery="suites" className={styles.action} />
+      <header className={styles.head}>
+        <h2 id="galeria-title" className={styles.title} data-reveal="lines">{copy.title}</h2>
+        <div className={styles.tabs} role="tablist" aria-label={copy.tabsLabel} onKeyDown={onTabKey} data-reveal="fade" style={{ ...delay(180), "--tab": category, "--tabs": categories.length } as CSSProperties}>
+          <span className={styles.tabFill} aria-hidden="true" />
+          {categories.map((entry, index) => (
+            <button
+              key={entry.id}
+              ref={(node) => { tabs.current[index] = node; }}
+              id={`galeria-tab-${entry.id}`}
+              className={styles.tab}
+              type="button"
+              role="tab"
+              aria-selected={index === category}
+              aria-controls="galeria-painel"
+              tabIndex={index === category ? 0 : -1}
+              onClick={() => choose(index)}
+            >
+              {entry.label}<span className={styles.tabCount} aria-hidden="true">{String(entry.items.length).padStart(2, "0")}</span>
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <div
+        id="galeria-painel"
+        className={styles.gallery}
+        role="tabpanel"
+        aria-labelledby={`galeria-tab-${categories[category].id}`}
+        aria-roledescription="carrossel"
+        onKeyDown={onStageKey}
+        data-reveal="fade"
+        style={delay(260)}
+      >
+        <div
+          key={categories[category].id}
+          className={styles.stage}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => { drag.current = null; }}
+        >
+          {items.map((item, index) => {
+            const offset = ringOffset(index, active, count);
+            const before = ringOffset(index, from, count);
+            const place = offset === 0 ? "center" : Math.abs(offset) === 1 ? "side" : "far";
+            return (
+              <button
+                key={item.image}
+                type="button"
+                className={styles.slide}
+                data-place={place}
+                data-jump={Math.abs(offset - before) > 1 ? "" : undefined}
+                style={{ "--o": offset } as CSSProperties}
+                tabIndex={place === "far" ? -1 : 0}
+                aria-hidden={place === "far" ? true : undefined}
+                aria-label={place === "center" ? `${copy.open}: ${item.caption}` : `Ver foto ${index + 1} de ${count}`}
+                onClick={() => {
+                  if (drag.current?.moved) return;
+                  if (place === "center") setViewer(true);
+                  else go(index);
+                }}
+              >
+                <ResponsiveImage image={item.image as ImageKey} sizes="(max-width: 900px) 82vw, 64vw" className={styles.photo} />
+                <span className={styles.expand} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className={styles.meta}>
+          <button type="button" className={`${styles.arrow} ${styles.previous}`} onClick={() => go(active - 1)} aria-label={copy.previous}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <div className={styles.caption}>
+            <p key={`${category}-${active}`} aria-live="polite">{items[active].caption}</p>
+            <div className={styles.progress} aria-hidden="true">
+              <span className={styles.counter}>{String(active + 1).padStart(2, "0")}</span>
+              <span className={styles.bars}>
+                {items.map((item, index) => <span key={item.image} className={styles.bar} data-active={index === active ? "" : undefined} />)}
+              </span>
+              <span className={styles.counter}>{String(count).padStart(2, "0")}</span>
+            </div>
+          </div>
+          <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => go(active + 1)} aria-label={copy.next}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
         </div>
       </div>
 
-      <div ref={trackRef} className={styles.track} onScroll={onScroll} tabIndex={0} role="group" aria-label={copy.label} data-reveal="slide" style={{ "--reveal-delay": "160ms" } as CSSProperties}>
-        {keys.map((key, index) => (
-          <figure ref={itemRef(index)} className={styles.slide} key={key} style={{ "--ratio": `${images[key].width} / ${images[key].height}` } as CSSProperties} aria-label={`Foto ${index + 1} de ${keys.length}`}>
-            <ResponsiveImage image={key} sizes="(max-width: 900px) 88vw, 70vw" />
-          </figure>
-        ))}
-      </div>
-
-      <CarouselControls
-        className={styles.controls}
-        style={{ "--reveal-delay": "320ms" } as CSSProperties}
-        active={active}
-        stopCount={stopCount}
-        onPrevious={() => goTo(active - 1)}
-        onNext={() => goTo(active + 1)}
-        previousLabel="Foto anterior"
-        nextLabel="Próxima foto"
+      <SuitesViewer
+        open={viewer}
+        categories={categories}
+        category={category}
+        index={active}
+        onChange={(nextCategory, nextIndex) => {
+          if (nextCategory !== category) { setCategory(nextCategory); setPosition({ active: nextIndex, from: nextIndex }); }
+          else setPosition((current) => ({ active: nextIndex, from: current.active }));
+        }}
+        onClose={() => {
+          setViewer(false);
+          // Focus returns to the photo now in the centre (the viewer may have changed photo or tab).
+          window.requestAnimationFrame(() => document.querySelector<HTMLElement>("#galeria-painel [data-place=\"center\"]")?.focus({ preventScroll: true }));
+        }}
+        labels={{ title: copy.label, close: copy.close, previous: copy.previous, next: copy.next, tabs: copy.tabsLabel }}
       />
     </section>
   );
