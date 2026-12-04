@@ -22,8 +22,7 @@ export function ringOffset(index: number, active: number, count: number) {
 /**
  * Suites gallery (/suites, 03/12/2026, redesenho pedido pelo proprietário).
  * A Quarto/Banheiro selector on top; the stage runs the full width of the screen, one large photo in the
- * centre and its neighbours smaller and dimmed at the sides; a short line about the photo and the counter
- * below. Arrows, swipe, keyboard; a click on the centre photo opens the full-screen viewer (SuitesViewer).
+ * centre and its neighbours smaller and dimmed at the sides; the counter below (no captions, 03/12/2026). Arrows, swipe, keyboard; a click on the centre photo opens the full-screen viewer (SuitesViewer).
  * Slides move with transforms only; a slide that wraps around the ring jumps while hidden.
  */
 export function SuitesGallery() {
@@ -129,7 +128,7 @@ export function SuitesGallery() {
                 style={{ "--o": offset } as CSSProperties}
                 tabIndex={place === "far" ? -1 : 0}
                 aria-hidden={place === "far" ? true : undefined}
-                aria-label={place === "center" ? `${copy.open}: ${item.caption}` : `Ver foto ${index + 1} de ${count}`}
+                aria-label={place === "center" ? `${copy.open} ${index + 1} de ${count}` : `Ver foto ${index + 1} de ${count}`}
                 onClick={() => {
                   if (drag.current?.moved) return;
                   if (place === "center") setViewer(true);
@@ -149,15 +148,13 @@ export function SuitesGallery() {
           <button type="button" className={`${styles.arrow} ${styles.previous}`} onClick={() => go(active - 1)} aria-label={copy.previous}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
           </button>
-          <div className={styles.caption}>
-            <p key={`${category}-${active}`} aria-live="polite">{items[active].caption}</p>
-            <div className={styles.progress} aria-hidden="true">
-              <span className={styles.counter}>{String(active + 1).padStart(2, "0")}</span>
-              <span className={styles.bars}>
-                {items.map((item, index) => <span key={item.image} className={styles.bar} data-active={index === active ? "" : undefined} />)}
-              </span>
-              <span className={styles.counter}>{String(count).padStart(2, "0")}</span>
-            </div>
+          <p className={styles.srOnly} aria-live="polite" aria-atomic="true">Foto {active + 1} de {count}</p>
+          <div className={styles.progress} aria-hidden="true">
+            <span className={styles.counter}>{String(active + 1).padStart(2, "0")}</span>
+            <span className={styles.bars}>
+              {items.map((item, index) => <span key={item.image} className={styles.bar} data-active={index === active ? "" : undefined} />)}
+            </span>
+            <span className={styles.counter}>{String(count).padStart(2, "0")}</span>
           </div>
           <button type="button" className={`${styles.arrow} ${styles.next}`} onClick={() => go(active + 1)} aria-label={copy.next}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>

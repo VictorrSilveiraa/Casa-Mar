@@ -192,9 +192,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
   - Depois de um dia de sol e mar, nada melhor do que encontrar um ambiente acolhedor para renovar as energias.
   - As seis suítes da Casa Praiamar seguem o mesmo padrão: climatizadas, com a mesma composição e o mesmo conforto. Não existe quarto melhor ou pior, cada hóspede encontra a mesma experiência.
   - Números: 06 Suítes padronizadas · 24 Hóspedes na casa
-- **Galeria:** *As suítes, de perto.* · seletor **Quarto / Banheiro** · foto central com as vizinhas nas laterais; clique na foto abre a tela cheia (setas, miniaturas, Esc fecha). Uma frase por foto:
-  - Quarto: Cama de casal, cabeceira em ripas de madeira e luz baixa. · A porta de vidro se abre para a rede e o jardim. · Bancada de concreto e cortinas que filtram a luz. · Fotografia, madeira e luz quente no fim do dia. · Bancada com frigobar, ao lado da porta de madeira.
-  - Banheiro: Cerâmica avermelhada, concreto e o chuveiro ao fundo. · Pia de concreto, metais pretos e espelho redondo. · Nicho com cabides, ao lado da porta de madeira. · Luz embutida e o espelho sobre a parede de cerâmica.
+- **Galeria:** *As suítes, de perto.* · seletor **Quarto / Banheiro** · foto central com as vizinhas nas laterais e contador, sem legendas (pedido do proprietário, 03/12/2026); clique na foto abre a tela cheia (setas, miniaturas, Esc fecha).
 - **Comodidades:** *Comodidades* · O que você encontra em cada uma das seis suítes da casa.
   - 6 suítes padronizadas · Cama de casal · Ar-condicionado · Frigobar · Wi-Fi · Smart TV · Vista para o mar · Roupas de cama e banho · Serviço de camareira
 - **Frase sobre foto:** O privilégio de viver sem pressa.

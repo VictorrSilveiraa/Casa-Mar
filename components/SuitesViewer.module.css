@@ -1,7 +1,7 @@
 /*
  * Full-screen viewer for the suites gallery (03/12/2026). The whole screen on ink; three rows:
- * top (Quarto/Banheiro, counter, close) · the photo whole, as large as the screen allows · the line and thumbnails.
- * Arrows at the screen's sides on desktop; on phones they sit low over the photo, within thumb reach.
+ * top (Quarto/Banheiro, counter, close) · the photo whole, as large as the screen allows · the thumbnails (no captions).
+ * Arrows at the screen's sides on desktop; on phones over the photo, left and right.
  */
 .dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #121513; color: var(--color-background); overflow: hidden; }
 .dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; animation: viewer-in 420ms var(--ease-out-strong) both; }
@@ -38,7 +38,6 @@
 
 /* ---- bottom ---- */
 .bottom { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(.875rem, 1.4vw, 1.25rem); padding: clamp(.875rem, 1.6vw, 1.375rem) clamp(1rem, 2.4vw, 2rem) max(clamp(1rem, 2vw, 1.75rem), env(safe-area-inset-bottom)); }
-.caption { max-width: 40rem; margin: 0; font-family: var(--font-display-regular); font-size: var(--text-h3); font-weight: 400; line-height: var(--leading-highlight); letter-spacing: -.005em; text-align: center; text-wrap: balance; font-optical-sizing: auto; animation: caption-in 520ms var(--ease-out-strong) both; }
 .thumbs { display: flex; gap: .5rem; max-width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 3px; }
 .thumbs::-webkit-scrollbar { display: none; }
 .thumb { flex: 0 0 auto; width: clamp(4.5rem, 6vw, 6.5rem); aspect-ratio: 3 / 2; padding: 0; border: 0; background: rgb(255 255 255 / .06); opacity: .45; cursor: pointer; outline-offset: 2px; transition: opacity var(--dur) var(--ease-out); }
@@ -51,15 +50,15 @@
   .tab { padding-inline: .625rem; }
   .stage { padding-inline: 0; }
   @supports (width: 1cqw) { .frame { width: min(100cqw, 100cqh * var(--ratio, 1.5)); } }
-  .arrow { top: auto; bottom: .75rem; margin-top: 0; width: 3rem; height: 3rem; background: rgb(18 21 19 / .62); }
-  .previous { left: auto; right: 4.25rem; }
-  .next { right: .75rem; }
+  /* Over the photo, left and right, halfway down. */
+  .arrow { width: 2.75rem; height: 2.75rem; margin-top: -1.375rem; border-color: transparent; background: rgb(18 21 19 / .55); }
+  .previous { left: .625rem; }
+  .next { right: .625rem; }
 }
 
 @keyframes viewer-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes photo-in { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
-@keyframes caption-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .dialog[open], .frame, .caption { animation-duration: 1ms; }
+  .dialog[open], .frame { animation-duration: 1ms; }
   .close svg { transition: none; }
 }

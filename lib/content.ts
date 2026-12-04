@@ -166,7 +166,7 @@ export const content = {
       ],
       image: "suiteArtwork",
     },
-    /** Galeria (03/12/2026): seletor Quarto/Banheiro, foto central com as vizinhas nas laterais e uma frase curta por foto. */
+    /** Galeria (03/12/2026): seletor Quarto/Banheiro, foto central com as vizinhas nas laterais; sem legendas (pedido do proprietário). */
     gallery: {
       title: "As suítes, de perto.",
       label: "Fotos das suítes",
@@ -180,21 +180,21 @@ export const content = {
           id: "quarto",
           label: "Quarto",
           items: [
-            { image: "suiteBed", caption: "Cama de casal, cabeceira em ripas de madeira e luz baixa." },
-            { image: "suiteHammock", caption: "A porta de vidro se abre para a rede e o jardim." },
-            { image: "suiteGlassDoor", caption: "Bancada de concreto e cortinas que filtram a luz." },
-            { image: "suiteRoom", caption: "Fotografia, madeira e luz quente no fim do dia." },
-            { image: "suiteDesk", caption: "Bancada com frigobar, ao lado da porta de madeira." },
+            { image: "suiteBed" },
+            { image: "suiteHammock" },
+            { image: "suiteGlassDoor" },
+            { image: "suiteRoom" },
+            { image: "suiteDesk" },
           ],
         },
         {
           id: "banheiro",
           label: "Banheiro",
           items: [
-            { image: "bathOverview", caption: "Cerâmica avermelhada, concreto e o chuveiro ao fundo." },
-            { image: "bathSink", caption: "Pia de concreto, metais pretos e espelho redondo." },
-            { image: "bathDoor", caption: "Nicho com cabides, ao lado da porta de madeira." },
-            { image: "bathMirror", caption: "Luz embutida e o espelho sobre a parede de cerâmica." },
+            { image: "bathOverview" },
+            { image: "bathSink" },
+            { image: "bathDoor" },
+            { image: "bathMirror" },
           ],
         },
       ],

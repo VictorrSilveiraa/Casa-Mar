@@ -3,17 +3,17 @@
  * Head: centred title and the Quarto/Banheiro selector (a fill slides under the active tab).
  * Stage: the active photo in the centre (--w × --h); the neighbours at --side scale, dimmed, cut by the
  * screen edges. Each slide sits at translateX(offset × --step), so the gap between photos stays --gap.
- * Desktop: 3:2 frame sized to fit one screen, arrows on the centre photo's edges.
- * 900px and below: 4:5 frame, arrows beside the line of text below.
+ * Desktop: 3:2 frame sized to fit one screen, arrows across the centre photo's edges.
+ * 900px and below: 4:5 frame, arrows just inside the centre photo's edges.
  */
 .section {
-  --w: min(64vw, calc((100svh - 20rem) * 1.5), 78rem);
+  --w: min(64vw, calc((100svh - 23rem) * 1.5), 78rem);
   --h: calc(var(--w) / 1.5);
   --side: .8;
   --gap: clamp(1rem, 1.8vw, 2rem);
   --step: calc(var(--w) * (1 + var(--side)) / 2 + var(--gap));
   overflow: hidden;
-  padding-block: clamp(4.5rem, 3rem + 3vw, 6.5rem);
+  padding-block: clamp(4rem, 2.75rem + 3vw, 6rem);
   background: var(--color-olive-deep);
   color: var(--color-background);
 }
@@ -61,47 +61,34 @@
 .slide[data-place="center"] .expand { opacity: 1; transform: none; transition-delay: 250ms; }
 .slide[data-jump] .expand { transition: none; }
 
-/* ---- below: arrows, the line about the photo, the counter ---- */
-.meta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; width: min(calc(100% - 2 * var(--gutter)), var(--w)); margin: clamp(1.75rem, 2.4vw, 2.25rem) auto 0; }
-.caption { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 1.125rem; min-width: 0; text-align: center; }
-.caption p { min-height: calc(var(--text-h3) * var(--leading-highlight)); margin: 0; font-family: var(--font-display-regular); font-size: var(--text-h3); font-weight: 400; line-height: var(--leading-highlight); letter-spacing: -.005em; text-wrap: balance; font-optical-sizing: auto; animation: caption-in 600ms var(--ease-out-strong) both; }
+/* ---- below: the counter (no captions, 03/12/2026) ---- */
+.meta { display: flex; justify-content: center; margin-top: clamp(1.5rem, 2.2vw, 2rem); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .progress { display: flex; align-items: center; gap: .875rem; font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-body); font-variant-numeric: tabular-nums; }
 .counter { min-width: 1.5em; }
 .bars { display: flex; gap: .375rem; }
 .bar { width: 1.75rem; height: 1px; background: var(--color-line-inverse); transition: background var(--dur) var(--ease-out), width var(--dur) var(--ease-out-strong); }
 .bar[data-active] { width: 3rem; background: var(--color-background); }
 
-.arrow { width: 3.25rem; height: 3.25rem; display: grid; place-items: center; padding: 0; border: 1px solid var(--color-background); background: var(--color-background); color: var(--color-ink); cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+/* ---- arrows: on the centre photo, halfway down (desktop: across its edges; phones: just inside them) ---- */
+.arrow { --size: 3.25rem; position: absolute; top: calc(var(--h) / 2); z-index: 3; width: var(--size); height: var(--size); margin-top: calc(var(--size) / -2); display: grid; place-items: center; padding: 0; border: 1px solid var(--color-background); background: var(--color-background); color: var(--color-ink); cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
 .arrow:active { transform: scale(.96); }
 @media (hover: hover) and (pointer: fine) { .arrow:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-background); } }
-.previous { grid-column: 1; }
-.next { grid-column: 3; }
-
-/* Desktop: the arrows sit on the centre photo's edges, halfway down. */
-@media (min-width: 901px) {
-  .arrow { position: absolute; top: calc(var(--h) / 2); z-index: 3; margin-top: -1.625rem; }
-  .previous { left: calc(50% - var(--w) / 2 - 1.625rem); }
-  .next { right: calc(50% - var(--w) / 2 - 1.625rem); }
-}
+.previous { left: calc(50% - var(--w) / 2 - var(--size) / 2); }
+.next { right: calc(50% - var(--w) / 2 - var(--size) / 2); }
 
 @media (max-width: 900px) {
   .section { --w: min(80vw, 30rem); --h: calc(var(--w) * 1.25); --side: .86; --gap: .625rem; }
-  .meta { width: calc(100% - 2 * var(--gutter)); gap: 1rem; align-items: start; }
-  .arrow { width: 2.875rem; height: 2.875rem; }
-  .caption { gap: .875rem; }
-  /* Room for three lines, so the arrows and the counter stay put from photo to photo. */
-  .caption p { min-height: calc(3 * var(--text-h3) * var(--leading-highlight)); display: grid; align-items: center; }
+  .arrow { --size: 2.75rem; border-color: transparent; background: rgb(245 243 238 / .9); }
+  .previous { left: calc(50% - var(--w) / 2 + .625rem); }
+  .next { right: calc(50% - var(--w) / 2 + .625rem); }
   .bar { width: 1rem; }
   .bar[data-active] { width: 1.75rem; }
 }
-@media (max-width: 480px) {
-  .meta { grid-template-columns: auto minmax(0, 1fr) auto; }
-}
 
 @keyframes stage-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes caption-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .slide, .slide::after, .tabFill, .expand { transition: opacity 200ms linear; }
-  .stage, .caption p { animation: none; }
+  .stage { animation: none; }
 }

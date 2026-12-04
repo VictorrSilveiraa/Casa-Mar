@@ -5,7 +5,7 @@ import { images, type ImageKey } from "@/lib/images";
 import { ResponsiveImage } from "./ResponsiveImage";
 import styles from "./SuitesViewer.module.css";
 
-export type ViewerCategory = { id: string; label: string; items: readonly { image: ImageKey; caption: string }[] };
+export type ViewerCategory = { id: string; label: string; items: readonly { image: ImageKey }[] };
 
 type Props = {
   open: boolean;
@@ -19,8 +19,8 @@ type Props = {
 
 /**
  * Full-screen viewer for the suites gallery (03/12/2026). Native <dialog> over the whole screen:
- * the photo whole (contain) on ink, large arrows at the sides, Quarto/Banheiro on top, the line about the
- * photo and the thumbnails below. Keyboard (arrows, Esc), swipe, focus kept inside and returned on close,
+ * the photo whole (contain) on ink, large arrows at the sides, Quarto/Banheiro on top and the thumbnails
+ * below. Keyboard (arrows, Esc), swipe, focus kept inside and returned on close,
  * page scroll locked while open; the gallery puts focus back on its centre photo. Shares its position with the gallery, so closing lands on the same photo.
  */
 export function SuitesViewer({ open, categories, category, index, onChange, onClose, labels }: Props) {
@@ -107,7 +107,6 @@ export function SuitesViewer({ open, categories, category, index, onChange, onCl
       </div>
 
       <div className={styles.bottom}>
-        <p key={`${category}-${index}`} className={styles.caption}>{item.caption}</p>
         <div ref={thumbs} className={styles.thumbs}>
           {items.map((entry, position) => (
             <button key={entry.image} type="button" className={styles.thumb} aria-current={position === index} aria-label={`Foto ${position + 1} de ${count}`} onClick={() => go(position)}>
