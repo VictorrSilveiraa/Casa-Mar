@@ -229,7 +229,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 - **04 Deck** — *À sombra, no tempo da rede.*
   - Sob o pergolado de madeira, ao lado da piscina, o deck reúne rede, sofás e uma mesa para as refeições ao ar livre.
   - É o lugar da sesta, da leitura e da conversa sem hora para acabar, enquanto a luz da tarde desenha sombras nas paredes.
-  - Destaques: Pergolado de madeira · Rede · Mesa ao ar livre
+  - Destaques: Pergolado de madeira · Churrasqueira · Mesa ao ar livre (churrasqueira informada pelo proprietário, 05/12/2026)
 - **05 Vista mar** — *O mar como paisagem de todos os dias.* (foto de ponta a ponta, título sobre ela)
   - Frente ao mar, o jardim se estende entre coqueiros até a beira da praia, onde um pequeno deck de madeira encara as ondas.
   - Espreguiçadeiras no gramado, uma mesa à sombra das palmeiras e o vaivém dos kites no horizonte: aqui, a vista é o programa.

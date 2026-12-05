@@ -26,7 +26,7 @@
 .sun .art { transform-origin: 50% 100%; animation: sunrise 800ms var(--ease-out-strong) 700ms both; }
 
 .wordmark { display: block; width: clamp(184px, 17vw, 264px); margin-top: clamp(1.5rem, 2.2vw, 2rem); animation: draw 900ms var(--ease-out-strong) 900ms both; }
-.wordmark .art { aspect-ratio: 400 / 53; height: auto; }
+.wordmark .art { aspect-ratio: 1046 / 140; height: auto; }
 
 .rule { position: relative; display: block; width: clamp(184px, 17vw, 264px); height: 1px; margin-top: 1.375rem; background: var(--color-line-inverse); overflow: hidden; }
 .rule::after { content: ""; position: absolute; inset: 0; background: var(--color-background); transform-origin: left center; animation: progress 1700ms linear 900ms both; }

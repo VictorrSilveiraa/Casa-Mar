@@ -21,7 +21,7 @@ export const brandAssets = {
       sun: { left: 105, top: 456, width: 162, height: 64 },
       house: { left: 105, top: 521, width: 162, height: 68 },
       waves: { left: 105, top: 594, width: 162, height: 30 },
-      wordmark: { left: 337, top: 488, width: 1014, height: 135 },
+      wordmark: { left: 311, top: 485, width: 1046, height: 140 }, // 05/12/2026: starts left of the P (it began at 337 and cut the P)
     },
   },
 } as const;

@@ -307,7 +307,7 @@ export const content = {
           "Sob o pergolado de madeira, ao lado da piscina, o deck reúne rede, sofás e uma mesa para as refeições ao ar livre.",
           "É o lugar da sesta, da leitura e da conversa sem hora para acabar, enquanto a luz da tarde desenha sombras nas paredes.",
         ],
-        details: ["Pergolado de madeira", "Rede", "Mesa ao ar livre"],
+        details: ["Pergolado de madeira", "Churrasqueira", "Mesa ao ar livre"],
         layout: "framed",
         cover: "deck4",
         images: ["deck9", "deck5"],
