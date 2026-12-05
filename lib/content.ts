@@ -43,7 +43,7 @@ export const content = {
     // Hero minimalista (02/12/2026): só o local, o título e o convite para rolar.
     eyebrow: "PRAIA DE ARPOEIRAS · CEARÁ",
     titleLines: ["Onde a casa", "encontra o mar."],
-    scroll: "Explore",
+    scroll: "Rolar para a próxima seção",
   },
   essence: {
     title: "Há lugares que nos fazem esquecer das horas.",
@@ -153,7 +153,7 @@ export const content = {
       title: "Suítes | Casa Praiamar, Praia de Arpoeiras (CE)",
       description: "Seis suítes climatizadas e padronizadas na Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): cama de casal, frigobar, Wi-Fi, Smart TV e vista para o mar.",
     },
-    hero: { titleLines: ["Acomodações"], scroll: "Explore" },
+    hero: { titleLines: ["Acomodações"], scroll: "Rolar para a próxima seção" },
     intro: {
       title: "Seis suítes, um mesmo cuidado.",
       paragraphs: [
@@ -242,7 +242,7 @@ export const content = {
       title: "Ambientes | Casa Praiamar, Praia de Arpoeiras (CE)",
       description: "Piscina, cozinha gourmet climatizada, rooftop, deck e jardim frente ao mar: conheça os ambientes da Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE).",
     },
-    hero: { titleLines: ["Ambientes"], scroll: "Explore" },
+    hero: { titleLines: ["Ambientes"], scroll: "Rolar para a próxima seção" },
     intro: {
       title: "Espaços que convidam a ficar.",
       paragraphs: [

@@ -32,7 +32,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 - **Foto:** Casa Praiamar ao entardecer (`Nova Hero PC.jpg`; recorte vertical da mesma foto no mobile)
 - **Local (overline):** PRAIA DE ARPOEIRAS · CEARÁ
 - **H1 (Newsreader 300, centralizado):** Onde a casa encontra o mar.
-- **Indicação de scroll:** Explore → `#a-casa`
+- **Indicação de scroll:** botão redondo com um mouse que pula (05/12/2026), rótulo para leitores de tela "Rolar para a próxima seção" → `#a-casa`
 
 **Barra de consulta** — *removida do site em 25/11/2026; reservas pelo botão "Reservar" → WhatsApp (ver AGENTS.md §10).*
 
@@ -187,7 +187,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 - **Banner:** foto da ala das suítes ao anoitecer (`BANNER SUITES.jpg`; recorte vertical no mobile), mais baixo que a tela.
   - H1 (MAIÚSCULAS, mesmo tamanho do hero da inicial): Acomodações
-  - Indicação de scroll: Explore → `#apresentacao`
+  - Indicação de scroll: botão redondo com mouse, "Rolar para a próxima seção" → `#apresentacao`
 - **Apresentação:** *Seis suítes, um mesmo cuidado.*
   - Depois de um dia de sol e mar, nada melhor do que encontrar um ambiente acolhedor para renovar as energias.
   - As seis suítes da Casa Praiamar seguem o mesmo padrão: climatizadas, com a mesma composição e o mesmo conforto. Não existe quarto melhor ou pior, cada hóspede encontra a mesma experiência.
@@ -209,7 +209,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 - **Banner:** piscina ao entardecer diante da cozinha gourmet (`piscina (4).jpg`; recorte vertical no mobile), mais baixo que a tela (05/12/2026; antes, o rooftop).
   - H1 (MAIÚSCULAS): Ambientes
-  - Indicação de scroll: Explore → `#apresentacao`
+  - Indicação de scroll: botão redondo com mouse, "Rolar para a próxima seção" → `#apresentacao`
 - **Apresentação:** *Espaços que convidam a ficar.*
   - Dos dias ensolarados às noites de conversas prolongadas, a Praiamar reúne espaços que convidam a estar junto e aproveitar cada instante.
   - Da piscina ao rooftop, cada ambiente tem a sua luz e o seu ritmo. Escolha por onde começar.

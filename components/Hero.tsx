@@ -51,9 +51,14 @@ export function Hero({
           ))}
         </h1>
       </div>
-      <a href={scroll.href} className={styles.scroll}>
-        <span>{scroll.label}</span>
-        <span className={styles.scrollLine} aria-hidden="true" />
+      {/* Scroll cue (05/12/2026, owner): a round button with a mouse that bounces; a click glides to the next section. */}
+      <a href={scroll.href} className={styles.scroll} aria-label={scroll.label} data-fill="invert">
+        <span className={styles.mouse} aria-hidden="true">
+          <svg viewBox="0 0 16 24" width="14" height="21" fill="none" stroke="currentColor" strokeWidth="1.3">
+            <rect x="1" y="1" width="14" height="22" rx="7" />
+            <path className={styles.wheel} d="M8 5.5v3.5" strokeLinecap="round" />
+          </svg>
+        </span>
       </a>
       <HeroReady id="topo" />
     </section>
