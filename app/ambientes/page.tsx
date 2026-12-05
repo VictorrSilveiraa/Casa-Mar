@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     title: copy.metadata.title,
     description: copy.metadata.description,
-    images: [{ url: imageUrl("environmentsBanner", 1440, "webp"), width: 1440, height: 960, alt: "Rooftop da Casa Praiamar ao pôr do sol, com kites sobre o mar" }],
+    images: [{ url: imageUrl("environmentsBanner", 1440, "webp"), width: 1440, height: 960, alt: "Piscina da Casa Praiamar ao entardecer, diante da cozinha gourmet" }],
   },
   twitter: { card: "summary_large_image", title: copy.metadata.title, description: copy.metadata.description, images: [imageUrl("environmentsBanner", 1440, "webp")] },
 };
@@ -46,7 +46,7 @@ function Overline({ index, label }: { index: number; label: string }) {
 
 /**
  * One chapter per space. "framed": overline, a wide photo inside the margins, then the text (sticky on desktop)
- * beside two photos that scroll past it, a landscape and a smaller portrait cut toward the outer edge.
+ * beside two landscape photos (3:2) that scroll past it, one under the other.
  * "bleed": the photo runs edge to edge with the title over it, then the same text and photos below.
  * Chapters alternate sides (odd: text left; even: text right) and grounds (sand on the even framed ones).
  */
@@ -62,12 +62,12 @@ function EnvironmentChapter({ chapter, index }: { chapter: Chapter; index: numbe
         {bleed ? null : <h2 id={titleId} className={styles.title} data-reveal="lines">{chapter.title}</h2>}
         <div className={styles.paragraphs} data-reveal="fade" style={delay(bleed ? 0 : 200)}>{chapter.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
         <ul className={styles.details} aria-label={`Destaques: ${chapter.label}`}>
-          {chapter.details.map((detail, position) => <li key={detail} data-reveal="rule" style={delay(260 + position * 110)}>{detail}</li>)}
+          {chapter.details.map((detail, position) => <li key={detail} data-reveal="fade" style={delay(260 + position * 110)}>{detail}</li>)}
         </ul>
       </div>
       <div className={styles.figures}>
-        <div className={styles.figureWide} data-reveal="image" style={delay(80)}><ResponsiveImage image={first} sizes="(max-width: 900px) 100vw, 52vw" /></div>
-        <div className={styles.figureTall} data-reveal={side === "left" ? "image" : "image-x"} style={delay(120)}><ResponsiveImage image={second} sizes="(max-width: 900px) 72vw, 32vw" /></div>
+        <div className={styles.figure} data-reveal="image" style={delay(80)}><ResponsiveImage image={first} sizes="(max-width: 900px) 100vw, 52vw" /></div>
+        <div className={styles.figure} data-reveal="image" style={delay(120)}><ResponsiveImage image={second} sizes="(max-width: 900px) 100vw, 52vw" /></div>
       </div>
     </div>
   );
@@ -106,8 +106,8 @@ function EnvironmentChapter({ chapter, index }: { chapter: Chapter; index: numbe
  * press states the interaction primitives (app/interaction.css).
  */
 export default function EnvironmentsPage() {
-  preload(imageUrl("environmentsBannerMobile", 1200, "avif"), { as: "image", imageSrcSet: imageSrcSet("environmentsBannerMobile", "avif"), imageSizes: "100vw", type: "image/avif", media: "(max-width: 767px)", fetchPriority: "high" });
-  preload(imageUrl("environmentsBanner", 2880, "avif"), { as: "image", imageSrcSet: imageSrcSet("environmentsBanner", "avif"), imageSizes: "100vw", type: "image/avif", media: "(min-width: 768px)", fetchPriority: "high" });
+  preload(imageUrl("environmentsBannerMobile", 1440, "avif"), { as: "image", imageSrcSet: imageSrcSet("environmentsBannerMobile", "avif"), imageSizes: "100vw", type: "image/avif", media: "(max-width: 767px)", fetchPriority: "high" });
+  preload(imageUrl("environmentsBanner", 3200, "avif"), { as: "image", imageSrcSet: imageSrcSet("environmentsBanner", "avif"), imageSizes: "100vw", type: "image/avif", media: "(min-width: 768px)", fetchPriority: "high" });
 
   const index = copy.chapters.map((chapter) => ({ id: chapter.id, label: chapter.label, hint: chapter.hint, cover: chapter.cover as ImageKey }));
 

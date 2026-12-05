@@ -253,7 +253,7 @@ export const content = {
     },
     /**
      * layout "framed": photo inside the margins, title beside the text; "bleed": photo edge to edge with the title over it.
-     * images: [landscape shown wide (3:2), photo shown tall (4:5), preferably a portrait].
+     * images: two landscape photos, both shown horizontal (3:2), one under the other (05/12/2026: no portrait crops).
      */
     chapters: [
       {
@@ -267,8 +267,8 @@ export const content = {
         ],
         details: ["Espreguiçadeiras", "Iluminação noturna", "Cercada pelo jardim"],
         layout: "framed",
-        cover: "piscina5",
-        images: ["piscina1", "piscina2"],
+        cover: "piscina1",
+        images: ["piscina5", "piscina2"],
       },
       {
         id: "cozinha-gourmet",
@@ -295,8 +295,8 @@ export const content = {
         ],
         details: ["Vista para o pôr do sol", "Vista para o mar", "Ao ar livre"],
         layout: "bleed",
-        cover: "rooftop4",
-        images: ["rooftop5", "rooftop2"],
+        cover: "rooftop3",
+        images: ["rooftop1", "rooftop5"],
       },
       {
         id: "deck",
@@ -310,7 +310,7 @@ export const content = {
         details: ["Pergolado de madeira", "Rede", "Mesa ao ar livre"],
         layout: "framed",
         cover: "deck4",
-        images: ["deck9", "deck1"],
+        images: ["deck9", "deck5"],
       },
       {
         id: "vista-mar",
@@ -323,7 +323,7 @@ export const content = {
         ],
         details: ["Frente ao mar", "Espreguiçadeiras no gramado", "Mesa entre coqueiros"],
         layout: "bleed",
-        cover: "vistaMar8",
+        cover: "vistaMar1",
         images: ["vistaMar5", "vistaMar2"],
       },
     ],
@@ -338,11 +338,11 @@ export const content = {
       previous: "Foto anterior",
       next: "Próxima foto",
       categories: [
-        { id: "piscina", label: "Piscina", items: [{ image: "piscina5" }, { image: "piscina1" }, { image: "piscina3" }, { image: "piscina4" }, { image: "piscina2" }, { image: "piscina6" }] },
+        { id: "piscina", label: "Piscina", items: [{ image: "piscina1" }, { image: "piscina5" }, { image: "piscina4" }, { image: "piscina3" }, { image: "piscina2" }, { image: "piscina6" }] },
         { id: "cozinha-gourmet", label: "Cozinha gourmet", items: [{ image: "cozinha3" }, { image: "cozinha9" }, { image: "cozinha1" }, { image: "cozinha8" }, { image: "cozinha4" }, { image: "cozinha6" }, { image: "cozinha7" }] },
         { id: "rooftop", label: "Rooftop", items: [{ image: "rooftop3" }, { image: "rooftop2" }, { image: "rooftop4" }, { image: "rooftop5" }, { image: "rooftop1" }] },
         { id: "deck", label: "Deck", items: [{ image: "deck4" }, { image: "deck1" }, { image: "deck9" }, { image: "deck5" }, { image: "deck6" }, { image: "deck2" }, { image: "deck8" }, { image: "deck7" }] },
-        { id: "vista-mar", label: "Vista mar", items: [{ image: "vistaMar8" }, { image: "vistaMar5" }, { image: "vistaMar6" }, { image: "vistaMar2" }, { image: "vistaMar1" }, { image: "vistaMar4" }, { image: "vistaMar3" }, { image: "vistaMar7" }] },
+        { id: "vista-mar", label: "Vista mar", items: [{ image: "vistaMar1" }, { image: "vistaMar8" }, { image: "vistaMar5" }, { image: "vistaMar6" }, { image: "vistaMar2" }, { image: "vistaMar4" }, { image: "vistaMar3" }, { image: "vistaMar7" }] },
       ],
     },
     final: {

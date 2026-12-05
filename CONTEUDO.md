@@ -207,7 +207,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 > Criada em 04/12/2026 a pedido do proprietário: os espaços compartilhados da casa, um capítulo para cada, na ordem pedida, e a galeria completa. Textos em `lib/content.ts` (`environmentsPage`); fotos numeradas do proprietário (originais intactos na raiz, cópias em `assets/ambientes`). **Os títulos de piscina, cozinha e rooftop vêm da seção 4; os demais textos são novos, escritos a partir das fotos reais, e aguardam revisão do proprietário.**
 
-- **Banner:** rooftop ao pôr do sol com kites sobre o mar (`rooftop (3).jpg`; recorte vertical no mobile), mais baixo que a tela.
+- **Banner:** piscina ao entardecer diante da cozinha gourmet (`piscina (4).jpg`; recorte vertical no mobile), mais baixo que a tela (05/12/2026; antes, o rooftop).
   - H1 (MAIÚSCULAS): Ambientes
   - Indicação de scroll: Explore → `#apresentacao`
 - **Apresentação:** *Espaços que convidam a ficar.*
@@ -234,5 +234,6 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
   - Frente ao mar, o jardim se estende entre coqueiros até a beira da praia, onde um pequeno deck de madeira encara as ondas.
   - Espreguiçadeiras no gramado, uma mesa à sombra das palmeiras e o vaivém dos kites no horizonte: aqui, a vista é o programa.
   - Destaques: Frente ao mar · Espreguiçadeiras no gramado · Mesa entre coqueiros
-- **Galeria:** *Os ambientes, de perto.* · filtros **Todos · Piscina · Cozinha gourmet · Rooftop · Deck · Vista mar** · 34 fotos em linhas justificadas (cada foto inteira, sem corte), sem legendas; clique abre a tela cheia (setas, miniaturas, Esc fecha). Fora da página por repetirem quase a mesma cena: `cozinha gurmet (2)`, `cozinha gurmet (5)` e `deck (3)`.
+- **Fotos dos capítulos (05/12/2026):** foto de abertura grande e, ao lado do texto, duas fotos horizontais, uma sob a outra (nada vertical, no desktop e no celular). Piscina: abre com `piscina (1)`; Rooftop: `rooftop (3)` de ponta a ponta; Vista mar: `vista mar (1)` de ponta a ponta. Destaques sem linhas divisórias.
+- **Galeria:** *Os ambientes, de perto.* (sempre em uma linha) · filtros **Todos · Piscina · Cozinha gourmet · Rooftop · Deck · Vista mar** (sem contagem) · 34 fotos em linhas justificadas (cada foto inteira, sem corte), sem legendas; clique abre a tela cheia (setas, miniaturas, Esc fecha). Fora da página por repetirem quase a mesma cena: `cozinha gurmet (2)`, `cozinha gurmet (5)` e `deck (3)`.
 - **Convite:** CASA PRAIAMAR · *Sua estadia começa por aqui.* · Fale com nossa equipe para consultar datas e condições. · Consultar estadia (link único de reserva) · Conheça nossas suítes → `/suites` · Voltar para a casa

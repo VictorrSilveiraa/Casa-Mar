@@ -79,6 +79,8 @@ Proibido:
 - Título (Display) com entrelinha acima de 1.1.
 - `font-size` com valor solto (px/rem) em componente: sempre um token.
 
+**Regra de encaixe (pedido do proprietário, 05/12/2026):** quando o proprietário pede um título em uma linha só e ele não cabe no celular com o tamanho do token, o tamanho pode ser limitado pela largura da tela, sem passar do token: `font-size: min(var(--text-h2), <largura disponível>)`. Usada em `/ambientes`, nos nomes do índice ("Cozinha gourmet") e no título da galeria ("Os ambientes, de perto."). No desktop vale sempre o token.
+
 Padrões fixos:
 
 - Newsreader só em títulos e frases de destaque; todo o resto é Urbanist.

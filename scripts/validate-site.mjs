@@ -41,7 +41,7 @@ for (const width of widths) {
   assert.equal(await page.locator("#reservas").count(), 0, "Booking bar must stay removed");
   assert.equal(await page.locator('input[type="date"]').count(), 0);
   assert.equal(await page.getByText("Consultar", { exact: true }).count(), 0, "Mobile sticky CTA must stay removed");
-  assert.equal(await page.locator("header [data-reserve]").first().getAttribute("href"), "#informacoes");
+  assert.equal(await page.locator("header [data-reserve]").first().getAttribute("href"), "/#informacoes");
   // Header (02/12/2026): MENU at the left, logo in the centre, Reservar at the right, at every width.
   const headerLayout = await page.evaluate(() => {
     const box = (selector) => document.querySelector(selector)?.getBoundingClientRect();
@@ -77,7 +77,7 @@ for (const width of widths) {
   assert.equal(await page.locator('#suites [class*="eyebrow"]').count(), 0);
   assert.equal(await page.getByText("O prazer de descansar", { exact: false }).count(), 0);
   assert.equal(await page.getByText("O conforto de estar longe", { exact: false }).count(), 0);
-  assert.equal(await page.locator('#suites button[aria-haspopup="dialog"]').count(), 1);
+  assert.equal(await page.locator('#suites a[href="/suites"]').count(), 1);
   const essenceLayout = await page.locator("#a-casa").evaluate((section) => {
     const image = section.querySelector("[data-essence-image]");
     const copy = section.querySelector("[data-essence-copy]");
@@ -239,7 +239,7 @@ for (const width of widths) {
   assert.match(finalTransition.gradient, /linear-gradient/i);
   const footerWordmark = page.locator("#rodape [data-footer-wordmark]");
   assert.equal(await footerWordmark.textContent(), "PRAIAMAR");
-  assert.equal(await footerWordmark.getAttribute("href"), "#topo");
+  assert.equal(await footerWordmark.getAttribute("href"), "/#topo");
   const footerLayout = await page.locator("#rodape").evaluate((footer) => {
     const wordmark = footer.querySelector("[data-footer-wordmark]");
     const wordmarkFrame = wordmark?.parentElement;
@@ -340,9 +340,9 @@ for (const width of widths) {
       const selectors = [
         'header a[data-reserve][class]',
         '#a-casa a[href="#ambientes"]',
-        '#suites button[aria-haspopup="dialog"]',
+        '#suites a[href="/suites"]',
         '#ambientes a[href="/ambientes"]',
-        '#experiencias button[aria-haspopup="dialog"]',
+        '#experiencias a[href="/ambientes"]',
         '#localizacao button[aria-haspopup="dialog"]',
         '#informacoes a[data-reserve]',
         'main section:last-of-type a[data-reserve]',
@@ -388,7 +388,7 @@ await page.goto(baseUrl, { waitUntil: "networkidle" });
 await introDone(page);
 const reserveLinks = await page.locator("[data-reserve]").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
 assert.ok(reserveLinks.length >= 5, "Header, menu, FAQ, final CTA and footer must share the reservation link");
-assert.ok(reserveLinks.every((href) => href === "#informacoes"), "Without a WhatsApp number every reservation link must lead to the FAQ");
+assert.ok(reserveLinks.every((href) => href === "/#informacoes"), "Without a WhatsApp number every reservation link must lead to the FAQ");
 await page.getByRole("button", { name: "Abrir menu" }).click();
 assert.equal(await page.getByRole("button", { name: "Fechar menu" }).getAttribute("aria-expanded"), "true");
 assert.equal(await page.locator("main").getAttribute("inert"), "");
@@ -596,6 +596,17 @@ for (const width of [1440, 390]) {
   const indexLinks = await envPage.getByRole("navigation", { name: "Ambientes da casa" }).getByRole("link").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
   assert.deepEqual(indexLinks, ["#piscina", "#cozinha-gourmet", "#rooftop", "#deck", "#vista-mar"]);
   assert.match(await envPage.locator("#cozinha-gourmet").innerText(), /climatizad/i);
+  // 05/12/2026 (owner): names and gallery title on one line, landscape photos only, no hairlines in the details.
+  const envLayout = await envPage.evaluate(() => {
+    const oneLine = (el) => el.getBoundingClientRect().height < parseFloat(getComputedStyle(el).fontSize) * 1.6;
+    return {
+      names: [...document.querySelectorAll("#apresentacao ol li a > span:nth-child(3)")].every(oneLine),
+      gallery: oneLine(document.querySelector("#galeria-title")),
+      portrait: [...document.querySelectorAll("[data-layout] [data-reveal='image'], [data-layout='framed'] [data-reveal='window']")].filter((box) => box.getBoundingClientRect().height > box.getBoundingClientRect().width).length,
+      lines: [...document.querySelectorAll("[data-layout] ul li")].filter((li) => getComputedStyle(li, "::after").content !== "none" || getComputedStyle(li).borderTopWidth !== "0px").length,
+    };
+  });
+  assert.deepEqual(envLayout, { names: true, gallery: true, portrait: 0, lines: 0 }, `Ambientes layout at ${width}px`);
   assert.equal(await envPage.locator('main img:not([alt]), main img[alt=""]').count(), 0, "Every photo has an alt text");
   await sweep(envPage);
   assert.equal(await envPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `${width}px /ambientes must not scroll sideways`);

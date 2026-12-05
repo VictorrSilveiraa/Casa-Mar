@@ -38,16 +38,14 @@
 .chapter[data-side="right"] .text { justify-self: end; }
 .title { margin: 0 0 2.25rem; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
 
-/* Details: three short lines on hairlines, a small terracotta square before each (decorative marker). */
-.details { margin: clamp(2.25rem, 3.5vw, 3rem) 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--color-line); }
-.details li { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; padding-block: .875rem; font-family: var(--font-sans-ui); font-size: var(--text-small); font-weight: 400; line-height: normal; letter-spacing: .03em; }
+/* Details: three short lines, a small terracotta square before each (decorative marker); no hairlines (owner, 05/12/2026). */
+.details { display: grid; gap: .875rem; margin: clamp(2rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; }
+.details li { display: flex; align-items: center; gap: 1rem; font-family: var(--font-sans-ui); font-size: var(--text-small); font-weight: 400; line-height: normal; letter-spacing: .03em; }
 .details li::before { content: ""; flex: 0 0 auto; width: .375rem; height: .375rem; background: var(--color-terracotta); }
-.details li::after { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 1px; background: var(--color-line); }
 
-.figures { display: grid; gap: clamp(2rem, 5vw, 5.5rem); }
-.figureWide { aspect-ratio: 3 / 2; overflow: hidden; }
-.figureTall { width: 60%; aspect-ratio: 4 / 5; overflow: hidden; justify-self: end; }
-.chapter[data-side="right"] .figureTall { justify-self: start; }
+/* Two landscape photos, one under the other, both 3:2 (owner, 05/12/2026: horizontal only, desktop and phone). */
+.figures { display: grid; gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+.figure { aspect-ratio: 3 / 2; overflow: hidden; }
 
 /* Bleed: the photo edge to edge, the overline and the title over its lower part. */
 .bleed { position: relative; isolation: isolate; height: clamp(34rem, 92svh, 62rem); display: flex; align-items: flex-end; overflow: hidden; background: var(--color-ink); color: var(--color-white); }
@@ -75,13 +73,12 @@
 @media (max-width: 900px) {
   .introHead { grid-template-columns: 1fr; gap: 2rem; }
   .introHeading { max-width: none; }
-  .cover { aspect-ratio: 4 / 5; }
+  .cover { aspect-ratio: 3 / 2; }
   .body { grid-template-columns: 1fr; gap: 3rem; margin-top: 2.5rem; }
   .chapter[data-side="right"] .text { order: 0; justify-self: start; }
   .text { position: static; max-width: none; }
   .title { margin-bottom: 1.75rem; }
   .figures { gap: 1.25rem; }
-  .figureTall { width: 72%; }
   .bleed { height: max(32rem, 86svh); }
   .bleedCopy { padding-bottom: clamp(3rem, 8svh, 4.5rem); }
 }

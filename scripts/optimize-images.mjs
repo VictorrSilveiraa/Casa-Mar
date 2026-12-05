@@ -17,7 +17,8 @@ for (const image of Object.values(images).filter((entry) => !only.length || only
       await sharp(source)
         .rotate()
         .resize({ width, withoutEnlargement: true })
-        .toFormat(format, format === "avif" ? { quality: image.slug.startsWith("hero-") ? 48 : 53, effort: 5 } : { quality: 78, effort: 5 })
+        // "hd" images (banners and full-width photos, 05/12/2026) keep more detail: they fill large and retina screens.
+        .toFormat(format, format === "avif" ? { quality: image.hd ? 64 : image.slug.startsWith("hero-") ? 48 : 53, effort: 5 } : { quality: image.hd ? 86 : 78, effort: 5 })
         .toFile(target);
       console.log(`${image.slug} ${width}px ${format}`);
     }
