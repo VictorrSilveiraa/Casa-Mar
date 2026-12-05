@@ -48,7 +48,7 @@ Por que assim: tamanhos fixos deixavam o texto pequeno em monitores grandes e cr
 | Display M — destaques, h3, fecho | `--text-h3` | Newsreader 400 | 22px | 26px | 28px | 1.35 | −0.005em |
 | Pergunta (FAQ) | `--text-question` | Urbanist 400 | 17px | 20px | 21px | 1.4 | 0.025em |
 | Corpo L — apoio sobre foto, frase de abertura | `--text-lead` | Urbanist 300 | 18px | 21px | 22px | 1.55 | 0.025em |
-| Corpo — parágrafos | `--text-body` | Urbanist 300 | 17px | 19px | 20px | 1.72 / 1.7 | 0.025em |
+| Corpo — parágrafos | `--text-body` | Urbanist 300 | 17px | 18px | 18px | 1.72 / 1.7 | 0.025em |
 | Ação — botões (MAIÚSCULAS) | `--text-action` | Urbanist 300 | 15px | 16px | 16px | normal | 0.12em |
 | UI — menu, links do rodapé | `--text-small` | Urbanist 300–400 | 15px | 16px | 16px | normal | 0.03em |
 | Menu mobile (tela cheia) | — | Urbanist 300 | 18px | — | — | normal | 0.06em |
@@ -60,6 +60,8 @@ Regras de composição que acompanham a escala:
 - **Títulos:** `text-wrap: balance`; limites de largura em `rem`/colunas, não em px fixos que quebrem a frase em 3 linhas curtas. Conferir sempre em 390, 1024, 1440 e 1920px.
 - **Parágrafos:** `text-wrap: pretty` (evita palavra sozinha na última linha).
 - **Breakpoint de entrelinha e espaçamentos:** 900px (só ajustes de entrelinha e layout; tamanhos são fluidos).
+
+Em 05/12/2026, a pedido do proprietário, o corpo passou a 18px no desktop (era 19px, teto 20px); o mobile segue em 17px.
 
 As tabelas antigas por elemento (cabeçalho, hero, barra de reserva) foram substituídas por esta escala; a barra de reserva não existe mais (ver `AGENTS.md` §10).
 

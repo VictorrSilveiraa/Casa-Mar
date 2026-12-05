@@ -16,6 +16,7 @@
   padding-block: clamp(4rem, 2.75rem + 3vw, 6rem);
   background: var(--color-olive-deep);
   color: var(--color-background);
+  --color-copy: var(--color-copy-inverse);
 }
 .section :focus-visible { outline-color: var(--color-background); }
 

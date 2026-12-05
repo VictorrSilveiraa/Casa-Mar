@@ -1,4 +1,4 @@
-.section { overflow: hidden; padding-block: clamp(4.5rem, 3rem + 3vw, 6rem); background: var(--color-olive-deep); color: var(--color-background); scroll-margin-top: var(--header-h); }
+.section { --color-copy: var(--color-copy-inverse); overflow: hidden; padding-block: clamp(4.5rem, 3rem + 3vw, 6rem); background: var(--color-olive-deep); color: var(--color-background); scroll-margin-top: var(--header-h); }
 .intro { width: min(calc(100% - 2 * var(--gutter)), var(--container)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
 .intro :global(h2) { max-width: 810px; color: var(--color-background); }
 .cta { min-height: 52px; padding: .75rem 1.25rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-background); background: var(--color-background); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; white-space: nowrap; }

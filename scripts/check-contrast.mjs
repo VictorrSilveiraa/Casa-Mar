@@ -5,6 +5,11 @@ const colors = {
   terracottaDeep: "#8A6240",
   ink: "#232824",
   white: "#FFFFFF",
+  // Body copy (05/12/2026): --color-copy, and --color-copy-inverse (off-white at 84%) already blended
+  // over the two dark surfaces it sits on.
+  copy: "#4D5349",
+  copyInverseOnOlive: "#DCDBD4",
+  copyInverseOnInk: "#D3D3CE",
   // Map palette (lib/map-style.ts): small labels must pass AA on every surface they sit on.
   mapLand: "#EEF2DC",
   mapResidential: "#E6EAD6",
@@ -34,6 +39,10 @@ const pairs = [
   ["oliveDeep", "background"],
   ["terracottaDeep", "background"],
   ["oliveDeep", "sand"],
+  ["copy", "background"],
+  ["copy", "sand"],
+  ["copyInverseOnOlive", "oliveDeep"],
+  ["copyInverseOnInk", "ink"],
   ["mapLabel", "mapPark"],
   ["mapLabelSoft", "mapLand"],
   ["mapLabelSoft", "mapResidential"],

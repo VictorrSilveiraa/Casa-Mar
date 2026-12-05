@@ -3,5 +3,5 @@
 .eyebrow::before { content: ""; flex: 0 0 2.5rem; height: 1px; background: currentColor; }
 .heading h2 { font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; margin: 2.25rem 0 0; font-optical-sizing: auto; }
 .noEyebrow h2 { margin-top: 0; }
-.description { max-width: var(--container-text); font-family: var(--font-sans); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); margin: 2.5rem 0 0; }
+.description { max-width: var(--container-text); font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); margin: 2.5rem 0 0; }
 @media (max-width: 900px) { .eyebrow::before { flex-basis: 2rem; } .heading h2 { margin-top: 1.75rem; } }

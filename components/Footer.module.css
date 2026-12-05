@@ -3,6 +3,7 @@
   padding-top: clamp(2rem, 2.5vw, 2.75rem);
   background: var(--color-ink);
   color: var(--color-background);
+  --color-copy: var(--color-copy-inverse);
 }
 
 .inner {
@@ -76,7 +77,7 @@
   max-width: 20ch;
   margin: 0;
   font-family: var(--font-sans);
-  font-size: var(--text-body);
+  color: var(--color-copy); font-size: var(--text-body);
   font-weight: 300;
   line-height: 1.55;
 }

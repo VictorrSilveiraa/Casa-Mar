@@ -60,7 +60,7 @@ O arquivo **`docs/REGRAS-TIPOGRAFIA.md` é a autoridade obrigatória** para todo
 - Newsreader 300: H1 e títulos H2. Newsreader 400: frases de destaque e fechos editoriais.
 - Urbanist 300: textos corridos e textos de apoio. Urbanist 400: navegação, rótulos e overlines. Urbanist 500: botões e links de ação.
 - Urbanist substituiu Jost em 25/11/2026 (mesmos papéis e pesos). Textos corridos e textos pequenos em caixa baixa (perguntas, links do rodapé, legendas) usam `--tracking-body` (0.025em ≈ 0,45 px); Newsreader nunca recebe espaçamento positivo.
-- **Escala fluida (25/11/2026):** tamanhos vêm só dos tokens `--text-*` (clamp entre 390px e 1440px, com teto). Referências desktop/mobile: h1 56/30 em MAIÚSCULAS (hero centralizado, 02/12/2026), h2 50/36 (máx. 50), h3 26/22, corpo 19/17, apoio 21/18, pergunta 20/17, botão 16/15, rótulo 13/12. Tabela completa em `docs/REGRAS-TIPOGRAFIA.md` §2. 900px segue como breakpoint de entrelinha e layout.
+- **Escala fluida (25/11/2026):** tamanhos vêm só dos tokens `--text-*` (clamp entre 390px e 1440px, com teto). Referências desktop/mobile: h1 56/30 em MAIÚSCULAS (hero centralizado, 02/12/2026), h2 50/36 (máx. 50), h3 26/22, corpo 18/17 (05/12/2026), apoio 21/18, pergunta 20/17, botão 16/15, rótulo 13/12. Tabela completa em `docs/REGRAS-TIPOGRAFIA.md` §2. 900px segue como breakpoint de entrelinha e layout.
 - Sem itálico, pesos 600 ou maiores, caixa alta fora da marca/overline/PT-EN/título do hero, letter-spacing positivo em Newsreader ou valores tipográficos avulsos.
 - Precarregar apenas Newsreader 300 e Urbanist 400. Reservar espaço para evitar salto de layout.
 
@@ -74,6 +74,7 @@ Contraste aproximado sobre `#F5F3EE`: grafite ≈ 13:1 (ok); oliva ≈ 4:1 (falh
 - **Oliva `#737A61`:** só texto grande (≥ 24 px, ou ≥ 18,66 px em negrito), linhas e detalhes. Para texto pequeno ou fundos escuros de seção, usar `--color-olive-deep`.
 - **Terracota `#B4895D`:** apenas elementos decorativos (linhas finas, marcadores). Nunca como texto nem como cor de CTA. Se precisar de texto terracota, usar `--color-terracotta-deep`.
 - Texto claro sobre fundo escuro: off-white sobre grafite ou `--color-olive-deep`.
+- **Texto corrido x títulos (05/12/2026, pedido do proprietário):** títulos ficam em grafite (ou off-white no escuro); parágrafos de corpo e apoio usam `--color-copy` (`#4D5349`, ≈ 7:1 sobre off-white). Seções escuras redefinem `--color-copy` para `--color-copy-inverse` (off-white a 84%); sobre foto, branco a 86%. Pares verificados em `npm run contrast`.
 - As variantes `-deep` são derivadas da paleta e foram calculadas de forma aproximada. **Verifique todos os pares com um script de contraste** e ajuste a variante se algum falhar AA.
 - Header transparente sobre o hero: texto branco com scrim superior suave e localizado. Se a foto escolhida não garantir 4,5:1, usar texto grafite ou aumentar levemente o scrim.
 

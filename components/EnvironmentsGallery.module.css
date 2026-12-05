@@ -7,7 +7,7 @@
  * two on tablets and phones.
  * Each photo reveals with the site fade (data-reveal), 70ms apart within a row; a filter change remounts the grid.
  */
-.section { padding-block: var(--section-y); background: var(--color-ink); color: var(--color-background); scroll-margin-top: var(--header-h); }
+.section { --color-copy: var(--color-copy-inverse); padding-block: var(--section-y); background: var(--color-ink); color: var(--color-background); scroll-margin-top: var(--header-h); }
 .section :focus-visible { outline-color: var(--color-background); }
 .inner { width: min(calc(100% - 2 * var(--gutter)), 1680px); margin-inline: auto; }
 

@@ -6,6 +6,10 @@
   --color-terracotta: #B4895D;
   --color-terracotta-deep: #8A6240;
   --color-ink: #232824;
+  /* Body copy sits one step below the titles (05/12/2026): titles stay in ink, paragraphs in a softer
+   * olive-graphite. Dark sections swap --color-copy for the inverse tone. */
+  --color-copy: #4D5349;
+  --color-copy-inverse: rgb(245 243 238 / 0.84);
   --color-white: #FFFFFF;
   --color-line: rgb(35 40 36 / 0.14);
   --color-line-inverse: rgb(245 243 238 / 0.22);
@@ -26,7 +30,7 @@
    *   h3 / highlight   22      26       28
    *   question         17      20       21
    *   lead             18      21       22
-   *   body             17      19       20
+   *   body             17      18       18   (18px on desktop, 05/12/2026)
    *   action/nav       15      16       16
    *   label/eyebrow    12      13       13
    */
@@ -35,7 +39,7 @@
   --text-h3: clamp(1.375rem, 1.282rem + 0.381vw, 1.75rem);
   --text-question: clamp(1.0625rem, 0.993rem + 0.286vw, 1.3125rem);
   --text-lead: clamp(1.125rem, 1.055rem + 0.286vw, 1.375rem);
-  --text-body: clamp(1.0625rem, 1.016rem + 0.19vw, 1.25rem);
+  --text-body: clamp(1.0625rem, 1.0393rem + 0.0952vw, 1.125rem);
   --text-action: clamp(0.9375rem, 0.914rem + 0.095vw, 1rem);
   --text-small: clamp(0.9375rem, 0.914rem + 0.095vw, 1rem);
   --text-label: clamp(0.75rem, 0.727rem + 0.095vw, 0.8125rem);

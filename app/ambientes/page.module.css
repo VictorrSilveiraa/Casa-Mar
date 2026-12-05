@@ -7,7 +7,7 @@
 .container { width: min(calc(100% - 2 * var(--gutter)), var(--container)); margin-inline: auto; }
 .section { padding-block: var(--section-y); scroll-margin-top: var(--header-h); }
 .paragraphs { max-width: var(--container-text); }
-.paragraphs p { margin: 0 0 1.25rem; font-family: var(--font-sans); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); }
+.paragraphs p { margin: 0 0 1.25rem; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); }
 .paragraphs p:last-child { margin-bottom: 0; }
 
 /* ---- 1 · the idea and the index ---- */
@@ -48,7 +48,7 @@
 .figure { aspect-ratio: 3 / 2; overflow: hidden; }
 
 /* Bleed: the photo edge to edge, the overline and the title over its lower part. */
-.bleed { position: relative; isolation: isolate; height: clamp(34rem, 92svh, 62rem); display: flex; align-items: flex-end; overflow: hidden; background: var(--color-ink); color: var(--color-white); }
+.bleed { --color-copy: rgb(255 255 255 / 0.86); position: relative; isolation: isolate; height: clamp(34rem, 92svh, 62rem); display: flex; align-items: flex-end; overflow: hidden; background: var(--color-ink); color: var(--color-white); }
 .bleedImage { position: absolute; inset: 0; z-index: -2; }
 .bleedScrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(14 18 15 / .68) 0%, rgb(14 18 15 / .34) 34%, rgb(14 18 15 / 0) 60%), linear-gradient(to bottom, rgb(14 18 15 / .28) 0%, rgb(14 18 15 / 0) 20%); }
 .bleedCopy { padding-bottom: clamp(3.5rem, 10svh, 7rem); }
@@ -62,7 +62,7 @@
 .finalCopy { max-width: 46rem; margin-inline: auto; padding-inline: var(--gutter); }
 .finalEyebrow { margin-bottom: 1.5rem; color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-eyebrow); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); }
 .finalCopy h2 { margin: 0 0 1.75rem; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
-.finalCopy p:not(.finalEyebrow) { max-width: 34rem; margin: 0 auto; font-family: var(--font-sans); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); }
+.finalCopy p:not(.finalEyebrow) { max-width: 34rem; margin: 0 auto; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); }
 .finalActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
 .primary, .secondary { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.6rem; font-size: var(--text-action); line-height: normal; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; }
 .primary { --fill: var(--color-olive-deep); background: var(--color-ink); color: var(--color-background); font-family: var(--font-sans-medium); font-weight: 500; }
