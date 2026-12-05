@@ -91,7 +91,7 @@ export function SuitesGallery() {
               tabIndex={index === category ? 0 : -1}
               onClick={() => choose(index)}
             >
-              {entry.label}<span className={styles.tabCount} aria-hidden="true">{String(entry.items.length).padStart(2, "0")}</span>
+              {entry.label}
             </button>
           ))}
         </div>

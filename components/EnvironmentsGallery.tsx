@@ -26,7 +26,7 @@ export function EnvironmentsGallery() {
   const grid = useRef<HTMLDivElement>(null);
 
   const entries = useMemo(() => (filter < 0 ? everything : everything.filter((entry) => entry.category === filter)), [filter]);
-  const filters = [{ id: "todos", label: copy.all, count: everything.length, value: -1 }, ...categories.map((category, index) => ({ id: category.id, label: category.label, count: category.items.length, value: index }))];
+  const filters = [{ id: "todos", label: copy.all, value: -1 }, ...categories.map((category, index) => ({ id: category.id, label: category.label, value: index }))];
 
   return (
     <section id="galeria" className={styles.section} aria-labelledby="galeria-title">
@@ -43,7 +43,7 @@ export function EnvironmentsGallery() {
                 data-choice
                 onClick={() => setFilter(entry.value)}
               >
-                {entry.label}<span className={styles.count} aria-hidden="true">{String(entry.count).padStart(2, "0")}</span>
+                {entry.label}
               </button>
             ))}
           </div>

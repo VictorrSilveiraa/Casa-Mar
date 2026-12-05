@@ -15,9 +15,8 @@
 .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem 4rem; }
 .title { max-width: 14ch; margin: 0; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
 .filters { display: flex; flex-wrap: wrap; gap: .25rem clamp(.25rem, 1vw, .75rem); margin-right: -.875rem; }
-.filter { min-height: 44px; display: inline-flex; align-items: baseline; gap: .5rem; padding: .5rem .875rem; border: 0; background: none; color: var(--color-background); font-family: var(--font-sans-medium); font-size: var(--text-label); font-weight: 500; line-height: normal; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+.filter { min-height: 44px; display: inline-flex; align-items: center; padding: .5rem .875rem; border: 0; background: none; color: var(--color-background); font-family: var(--font-sans-medium); font-size: var(--text-label); font-weight: 500; line-height: normal; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
 .filter[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .6em; }
-.count { font-family: var(--font-sans-ui); font-weight: 400; letter-spacing: var(--tracking-body); font-variant-numeric: tabular-nums; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---- justified rows ---- */

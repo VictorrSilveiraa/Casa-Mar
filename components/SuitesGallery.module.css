@@ -23,12 +23,11 @@
 .head { display: flex; flex-direction: column; align-items: center; gap: clamp(1.75rem, 2.6vw, 2.5rem); padding-inline: var(--gutter); text-align: center; }
 .title { margin: 0; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
 
-.tabs { --tab: 0; --tabs: 2; position: relative; display: grid; grid-template-columns: repeat(var(--tabs), minmax(0, 1fr)); width: min(100%, 23rem); padding: 4px; border: 1px solid var(--color-line-inverse); }
+.tabs { --tab: 0; --tabs: 2; position: relative; display: inline-grid; grid-template-columns: repeat(var(--tabs), minmax(0, 1fr)); max-width: 100%; padding: 4px; border: 1px solid var(--color-line-inverse); }
 .tabFill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--tabs)); background: var(--color-background); transform: translateX(calc(var(--tab) * 100%)); transition: transform var(--dur) var(--ease-out-strong); }
-.tab { position: relative; z-index: 1; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: .625rem; padding: .5rem 1rem; border: 0; background: none; color: var(--color-background); font-family: var(--font-sans-medium); font-size: var(--text-action); font-weight: 500; line-height: normal; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; --choice-dim: .8; --choice-color-dur: var(--dur); }
+.tab { position: relative; z-index: 1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: .5rem clamp(1.125rem, 2vw, 1.5rem); border: 0; background: none; color: var(--color-background); font-family: var(--font-sans-medium); font-size: var(--text-action); font-weight: 500; line-height: normal; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; --choice-dim: .8; --choice-color-dur: var(--dur); }
 /* data-choice: unchosen at .8 (keeps 4.5:1 on olive-deep), full on hover; the chosen one turns ink as the fill arrives. */
 .tab[aria-selected="true"] { color: var(--color-ink); }
-.tabCount { font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; letter-spacing: var(--tracking-body); font-variant-numeric: tabular-nums; opacity: .62; }
 
 /* ---- stage ---- */
 .gallery { position: relative; margin-top: clamp(2.5rem, 4vw, 3.75rem); }
