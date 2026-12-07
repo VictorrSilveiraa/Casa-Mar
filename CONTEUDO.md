@@ -20,9 +20,9 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 - **Barra:** MENU (vira FECHAR com o painel aberto) · logo (volta ao início) · Reservar → link único de reserva (`lib/contact.ts`)
 - **Painel — sobretítulo:** PRAIA DE ARPOEIRAS · ACARAÚ, CE
-- **Links principais (Newsreader 300):** A Casa → `#a-casa` · Suítes → `/suites` (página própria, 03/12/2026) · Ambientes → `/ambientes` (página própria, 04/12/2026) · Experiências → `#experiencias` · Localização → `#localizacao`
+- **Links principais (Newsreader 300):** Quem somos → `/quem-somos` (página própria, 07/12/2026; substitui "A Casa") · Suítes → `/suites` (página própria, 03/12/2026) · Ambientes → `/ambientes` (página própria, 04/12/2026) · Experiências → `#experiencias` · Localização → `#localizacao`
 - **Links menores:** Diferenciais → `#diferenciais` · Hospitalidade → `#hospitalidade` · Perguntas frequentes → `#informacoes` · Reservar → link único de reserva
-- **Fotos:** A casa (fachada ao entardecer) → `#a-casa` · Ambientes (piscina à noite) → `/ambientes`
+- **Fotos:** Quem somos (fachada ao entardecer) → `/quem-somos` · Ambientes (piscina à noite) → `/ambientes`
 - **Assinatura (só desktop):** CASA PRAIAMAR · O privilégio de viver sem pressa.
 
 ## 1. Hero — `#topo` / `#reservas`
@@ -53,7 +53,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
   Um lugar para reunir quem importa, prolongar as conversas, aproveitar os dias de sol e descobrir o prazer de não ter pressa.
 
   Aqui, cada detalhe convida você a aproveitar o melhor da vida à beira-mar.
-- **CTA (link editorial):** Conheça nossa casa → `#ambientes`
+- **CTA (link editorial):** Conheça nossa casa → página `/quem-somos` (07/12/2026; antes rolava até `#ambientes`)
 
 ## 3. Diferenciais
 
@@ -170,7 +170,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 - **Frase institucional:** O privilégio de viver sem pressa.
 - **Localização:** Praia de Arpoeiras — Acaraú, Ceará
-- **Links:** Início (`#topo`) · A Casa · Ambientes · Acomodações · Localização · Reservas (`#reservas`)
+- **Links:** Início (`#topo`) · Quem somos (`/quem-somos`) · Ambientes · Acomodações · Localização · Reservas (`#reservas`)
 - **Instagram:** exibir somente quando `instagramHandle` estiver configurado.
 - **Copyright:** © [ano atual, automático] Casa Praiamar
 - Sem e-mail, telefone, CNPJ ou endereço completo. Links de Política de Privacidade só quando existir página real.
@@ -237,3 +237,32 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 - **Fotos dos capítulos (05/12/2026):** foto de abertura grande e, ao lado do texto, duas fotos horizontais, uma sob a outra (nada vertical, no desktop e no celular). Piscina: abre com `piscina (1)`; Rooftop: `rooftop (3)` de ponta a ponta; Vista mar: `vista mar (1)` de ponta a ponta. Destaques sem linhas divisórias.
 - **Galeria:** *Os ambientes, de perto.* (sempre em uma linha) · filtros **Todos · Piscina · Cozinha gourmet · Rooftop · Deck · Vista mar** (sem contagem) · 34 fotos em linhas justificadas (cada foto inteira, sem corte), sem legendas; clique abre a tela cheia (setas, miniaturas, Esc fecha). Fora da página por repetirem quase a mesma cena: `cozinha gurmet (2)`, `cozinha gurmet (5)` e `deck (3)`.
 - **Convite:** CASA PRAIAMAR · *Sua estadia começa por aqui.* · Fale com nossa equipe para consultar datas e condições. · Consultar estadia (link único de reserva) · Conheça nossas suítes → `/suites` · Voltar para a casa
+
+## Página Quem somos — `/quem-somos`
+
+> Criada em 07/12/2026 a pedido do proprietário: a história da casa, aberta pelo link "Conheça nossa casa" da essência (e por "Quem somos" no menu e no rodapé). Textos em `lib/content.ts` (`aboutPage`); fotos do proprietário (originais intactos na raiz, cópias em `assets/quem-somos` via `scripts/prepare-about-photos.mjs`). **A ideia vem do proprietário** (sofisticar uma praia de grande potencial para o kitesurf, exclusividade e elegância nos mínimos detalhes, algo genuinamente cearense); **a redação é nova e aguarda revisão.** Não há datas, nomes, números, prêmios nem distâncias que o proprietário não tenha informado; só os fatos já confirmados (seis suítes, até 24 hóspedes, equipe, kite point a 10 m).
+
+- **Banner:** a casa e a piscina ao anoitecer (`Quem somos.jpg`; recorte vertical no mobile), mais baixo que a tela.
+  - H1 (MAIÚSCULAS): Quem somos
+  - Indicação de scroll: botão redondo com mouse, "Rolar para a próxima seção" → `#apresentacao`
+- **Origem** (`#apresentacao`): *Arpoeiras merecia um lugar à sua altura.* (foto vertical de `LARI-02114`)
+  - A Casa Praiamar nasceu de uma convicção: a Praia de Arpoeiras, em Acaraú, no litoral do Ceará, reúne tudo para ser um grande destino, e faltava um lugar à altura dela.
+  - Quisemos criar esse lugar. Uma casa de praia que une exclusividade e elegância nos mínimos detalhes, sem perder a simplicidade de quem vive de frente para o mar.
+  - Assinatura: PRAIA DE ARPOEIRAS · ACARAÚ, CEARÁ
+- **01 / 03 O destino** (`#destino`; foto de ponta a ponta de `vista mar (6)`, título sobre ela) — *Onde o vento desenha o horizonte.*
+  - Em Arpoeiras, a brisa é constante e o mar se abre largo. É esse cenário que faz da praia um território de grande potencial para o turismo e um convite natural ao kitesurf.
+  - Quem a descobre entende logo. Para quem pratica o esporte, é um paraíso a ser desbravado; para quem busca descanso, um horizonte onde olhar sem pressa.
+  - Destaques: Brisa constante · Mar aberto · Kite point a 10 m · fotos `LARI-02137` e `LARI-02306`
+- **Frase sobre foto** (`LARI-01862`): Vir pelo vento. Ficar pela calma.
+- **02 / 03 A casa** (`#a-casa-por-dentro`; fundo areia, foto larga de `LARI-02131`) — *Uma elegância que não precisa se anunciar.*
+  - Cada ambiente da Praiamar foi pensado com cuidado e contenção: madeira, fibra natural, cerâmica e pedra, luz quente, espaços abertos para o jardim e para o mar.
+  - Nada em excesso, nada por acaso. A exclusividade está no cuidado com cada detalhe; o luxo, na calma de estar em casa, de frente para o mar.
+  - Destaques: Seis suítes climatizadas · Piscina, deck e rooftop · Frente ao mar · fotos `LARI-01623` e `cozinha gurmet (3)`
+- **03 / 03 Nossa identidade** (`#identidade`; uma foto vertical, `deck (6)`) — *Do Ceará, sem tradução.*
+  - A Praiamar fala a língua do lugar onde nasceu. Está na rede armada sob o pergolado, nas peças de barro, nas luminárias de fibra, no mar que começa onde termina o jardim.
+  - É uma hospitalidade genuinamente cearense: calorosa sem ser formal, atenta sem ser invasiva, feita para que cada hóspede se sinta, desde a chegada, parte da casa.
+  - Fecho (Newsreader 400): Sofisticar uma praia sem tirar dela o que a faz especial.
+- **O que nos guia** (`#principios`; fundo oliva escuro, quatro colunas numeradas): Frente ao mar · Elegância discreta · Hospitalidade · Para quem importa (textos em `aboutPage.values`).
+- **Localização** (`#localizacao`): a mesma seção da página inicial (mapa, pontos próximos, Como chegar), na parte de baixo, como pedido.
+- **Convite** (fundo areia): CASA PRAIAMAR · *Sua estadia começa por aqui.* · Fale com nossa equipe para consultar datas e condições. · Consultar estadia (link único de reserva) · Conheça os ambientes → `/ambientes` · Voltar para a casa
+- **Foto deixada de fora:** `LARI-02238` (capim desfocado em primeiro plano e a mesma fachada de `LARI-02131`).

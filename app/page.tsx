@@ -22,10 +22,6 @@ const jsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Acaraú", addressRegion: "CE", addressCountry: "BR" },
 };
 
-function TextLink({ href, children, external = false }: { href: string; children: React.ReactNode; external?: boolean }) {
-  return <a className={styles.textLink} data-fill href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{children}</a>;
-}
-
 export default function Home() {
   // Hero photo per screen, preloaded with high priority (moved here from the layout on 03/12/2026 so other pages skip it).
   preload(imageUrl("heroMobile", 1200, "avif"), { as: "image", imageSrcSet: imageSrcSet("heroMobile", "avif"), imageSizes: "100vw", type: "image/avif", media: "(max-width: 767px)", fetchPriority: "high" });
@@ -41,7 +37,7 @@ export default function Home() {
           <div className={styles.essenceCopy} data-essence-copy>
             <SectionHeading id="essence-title" title={content.essence.title} />
             <div className={styles.paragraphs} data-reveal="fade" style={{ "--reveal-delay": "200ms" } as React.CSSProperties}>{content.essence.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
-            <div data-reveal="fade" style={{ "--reveal-delay": "320ms" } as React.CSSProperties}><TextLink href="#ambientes">{content.essence.action}</TextLink></div>
+            <div data-reveal="fade" style={{ "--reveal-delay": "320ms" } as React.CSSProperties}><Link href={content.essence.href} className={styles.textLink} data-fill>{content.essence.action}</Link></div>
           </div>
           <div className={styles.essenceImage} data-essence-image data-reveal="image"><ResponsiveImage image="garden" sizes="(max-width: 767px) 100vw, 48vw" /></div>
         </div>

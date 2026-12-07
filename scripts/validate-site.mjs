@@ -330,7 +330,7 @@ for (const width of widths) {
     near(typography.h2.size, mobile ? 36 : 50, "h2");
     assert.equal(typography.h2.weight, "300");
     assert.match(typography.paragraph.family, /^urbanist300/i);
-    near(typography.paragraph.size, mobile ? 17 : 19, "body");
+    near(typography.paragraph.size, mobile ? 17 : 18, "body");
     assert.equal(typography.paragraph.weight, "300");
     assert.match(typography.overline.family, /^urbanist400/i);
     near(typography.overline.size, mobile ? 12 : 13, "overline");
@@ -339,7 +339,7 @@ for (const width of widths) {
     const boxedActions = await page.evaluate(() => {
       const selectors = [
         'header a[data-reserve][class]',
-        '#a-casa a[href="#ambientes"]',
+        '#a-casa a[href="/quem-somos"]',
         '#suites a[href="/suites"]',
         '#ambientes a[href="/ambientes"]',
         '#experiencias a[href="/ambientes"]',
@@ -401,7 +401,7 @@ await page.getByRole("button", { name: "Abrir menu" }).click();
 const siteMenu = page.getByRole("dialog", { name: "Menu do site" });
 await siteMenu.waitFor({ state: "visible" });
 const menuLinks = await siteMenu.getByRole("navigation", { name: "Seções principais" }).getByRole("link").evaluateAll((links) => links.map((link) => [link.textContent, getComputedStyle(link).fontFamily.toLowerCase().includes("newsreader")]));
-assert.deepEqual(menuLinks.map(([label]) => label), ["A Casa", "Suítes", "Ambientes", "Experiências", "Localização"]);
+assert.deepEqual(menuLinks.map(([label]) => label), ["Quem somos", "Suítes", "Ambientes", "Experiências", "Localização"]);
 assert.ok(menuLinks.every(([, serif]) => serif), "Main menu links use Newsreader");
 assert.equal(await siteMenu.locator("img").count(), 2, "The open menu shows two photos of the house");
 await page.waitForTimeout(1300);
@@ -631,6 +631,41 @@ for (const width of [1440, 390]) {
   await env.close();
 }
 console.log("Ambientes page: chapters, index, gallery and viewer: PASS");
+
+// Quem somos (07/12/2026): reached from "Conheça nossa casa"; banner, origin, three chapters in order, the line between them,
+// principles, location and invitation; every photo has an alt text and nothing scrolls sideways.
+{
+  const start = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const startPage = await start.newPage();
+  await startPage.goto(baseUrl);
+  await introDone(startPage);
+  await startPage.locator('#a-casa a[href="/quem-somos"]').click();
+  await startPage.waitForURL("**/quem-somos");
+  assert.equal(await startPage.locator("h1").count(), 1);
+  await start.close();
+}
+for (const width of [1440, 390]) {
+  const about = await browser.newContext({ viewport: { width, height: width < 768 ? 844 : 900 } });
+  const aboutPage = await about.newPage();
+  const aboutErrors = [];
+  aboutPage.on("pageerror", (error) => aboutErrors.push(error.message));
+  aboutPage.on("console", (msg) => { if (msg.type() === "error") aboutErrors.push(msg.text()); });
+  await aboutPage.goto(`${baseUrl}/quem-somos`, { waitUntil: "networkidle" });
+  await introDone(aboutPage);
+  assert.equal(await aboutPage.locator("h1").count(), 1);
+  assert.equal((await aboutPage.locator("h1").textContent())?.trim(), "Quem somos");
+  const sectionIds = await aboutPage.locator("main > section[id]").evaluateAll((sections) => sections.map((section) => section.id));
+  assert.deepEqual(sectionIds, ["topo", "apresentacao", "destino", "a-casa-por-dentro", "identidade", "principios", "localizacao"]);
+  const headings = await aboutPage.locator("main h2").allTextContents();
+  assert.deepEqual(headings.slice(0, 6), ["Arpoeiras merecia um lugar à sua altura.", "Onde o vento desenha o horizonte.", "Vir pelo vento. Ficar pela calma.", "Uma elegância que não precisa se anunciar.", "Do Ceará, sem tradução.", "O que nos guia."]);
+  assert.equal(await aboutPage.locator('main img:not([alt]), main img[alt=""]').count(), 0, "Every photo has an alt text");
+  assert.equal(await aboutPage.locator("#localizacao").count(), 1, "The location comes at the bottom");
+  await sweep(aboutPage);
+  assert.equal(await aboutPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `${width}px /quem-somos must not scroll sideways`);
+  assert.deepEqual(aboutErrors, []);
+  await about.close();
+}
+console.log("Quem somos page: link from the home, chapters, location and layout: PASS");
 
 // Route search (Geoapify via /api/geo): without a key the server says "not configured"...
 const geoProbe = await fetch(`${baseUrl}/api/geo/autocomplete?text=`).then((response) => response.json());

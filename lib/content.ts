@@ -4,7 +4,7 @@ export const content = {
     description: "Casa de praia para grupos na Praia de Arpoeiras, Acaraú (CE): seis suítes climatizadas, até 24 hóspedes e equipe incluída. Consulte a disponibilidade.",
   },
   navigation: [
-    { label: "A Casa", href: "/#a-casa" },
+    { label: "Quem somos", href: "/quem-somos" },
     { label: "Suítes", href: "/suites" },
     { label: "Ambientes", href: "/ambientes" },
     { label: "Localização", href: "/#localizacao" },
@@ -19,7 +19,7 @@ export const content = {
     eyebrow: "PRAIA DE ARPOEIRAS · ACARAÚ, CE",
     primaryLabel: "Seções principais",
     primary: [
-      { label: "A Casa", href: "/#a-casa" },
+      { label: "Quem somos", href: "/quem-somos" },
       { label: "Suítes", href: "/suites" },
       { label: "Ambientes", href: "/ambientes" },
       { label: "Experiências", href: "/#experiencias" },
@@ -33,7 +33,7 @@ export const content = {
     ],
     reserve: "Reservar",
     features: [
-      { image: "featuresPortrait", label: "A casa", href: "/#a-casa" },
+      { image: "featuresPortrait", label: "Quem somos", href: "/quem-somos" },
       { image: "environmentPool", label: "Ambientes", href: "/ambientes" },
     ],
     brand: "CASA PRAIAMAR",
@@ -53,6 +53,8 @@ export const content = {
       "Aqui, cada detalhe convida você a aproveitar o melhor da vida à beira-mar.",
     ],
     action: "Conheça nossa casa",
+    /** 07/12/2026: leads to the Quem somos page (it used to scroll to #ambientes). */
+    href: "/quem-somos",
   },
   suites: {
     title: "Nossas suítes",
@@ -354,6 +356,91 @@ export const content = {
       back: "Voltar para a casa",
     },
   },
+  /**
+   * Página Quem somos (07/12/2026, pedido do proprietário): a história da casa. A ideia é do proprietário: sofisticar uma praia de
+   * grande potencial (Arpoeiras, pelo kitesurf), com exclusividade e elegância nos mínimos detalhes, e uma casa genuinamente cearense.
+   * Texto novo, escrito a partir dessa ideia e das fotos reais; sem datas, nomes, números ou prêmios que o proprietário não informou.
+   * Só os fatos já confirmados da casa aparecem (seis suítes, até 24 hóspedes, equipe incluída, kite point a 10 m).
+   */
+  aboutPage: {
+    metadata: {
+      title: "Quem somos | Casa Praiamar, Praia de Arpoeiras (CE)",
+      description: "A história da Casa Praiamar: uma casa de praia sofisticada na Praia de Arpoeiras, em Acaraú (CE), nascida do encanto pelo mar, pelo kitesurf e pela cultura cearense.",
+    },
+    hero: { titleLines: ["Quem somos"], scroll: "Rolar para a próxima seção" },
+    intro: {
+      title: "Arpoeiras merecia um lugar à sua altura.",
+      paragraphs: [
+        "A Casa Praiamar nasceu de uma convicção: a Praia de Arpoeiras, em Acaraú, no litoral do Ceará, reúne tudo para ser um grande destino, e faltava um lugar à altura dela.",
+        "Quisemos criar esse lugar. Uma casa de praia que une exclusividade e elegância nos mínimos detalhes, sem perder a simplicidade de quem vive de frente para o mar.",
+      ],
+      place: "Praia de Arpoeiras · Acaraú, Ceará",
+      image: "aboutOrigin",
+    },
+    /**
+     * layout "bleed": photo edge to edge with the title over it; "framed": wide photo inside the margins; "portrait": text beside one tall photo.
+     * images: the photos beside the text (two landscape, 3:2, one under the other; the portrait chapter has one).
+     */
+    chapters: [
+      {
+        id: "destino",
+        label: "O destino",
+        title: "Onde o vento desenha o horizonte.",
+        paragraphs: [
+          "Em Arpoeiras, a brisa é constante e o mar se abre largo. É esse cenário que faz da praia um território de grande potencial para o turismo e um convite natural ao kitesurf.",
+          "Quem a descobre entende logo. Para quem pratica o esporte, é um paraíso a ser desbravado; para quem busca descanso, um horizonte onde olhar sem pressa.",
+        ],
+        details: ["Brisa constante", "Mar aberto", "Kite point a 10 m"],
+        layout: "bleed",
+        cover: "aboutKite",
+        images: ["aboutDeckSea", "aboutSeaPalms"],
+      },
+      {
+        id: "a-casa-por-dentro",
+        label: "A casa",
+        title: "Uma elegância que não precisa se anunciar.",
+        paragraphs: [
+          "Cada ambiente da Praiamar foi pensado com cuidado e contenção: madeira, fibra natural, cerâmica e pedra, luz quente, espaços abertos para o jardim e para o mar.",
+          "Nada em excesso, nada por acaso. A exclusividade está no cuidado com cada detalhe; o luxo, na calma de estar em casa, de frente para o mar.",
+        ],
+        details: ["Seis suítes climatizadas", "Piscina, deck e rooftop", "Frente ao mar"],
+        layout: "framed",
+        cover: "aboutFacade",
+        images: ["aboutPergola", "cozinha3"],
+      },
+      {
+        id: "identidade",
+        label: "Nossa identidade",
+        title: "Do Ceará, sem tradução.",
+        paragraphs: [
+          "A Praiamar fala a língua do lugar onde nasceu. Está na rede armada sob o pergolado, nas peças de barro, nas luminárias de fibra, no mar que começa onde termina o jardim.",
+          "É uma hospitalidade genuinamente cearense: calorosa sem ser formal, atenta sem ser invasiva, feita para que cada hóspede se sinta, desde a chegada, parte da casa.",
+        ],
+        highlight: "Sofisticar uma praia sem tirar dela o que a faz especial.",
+        layout: "portrait",
+        images: ["deck6"],
+      },
+    ],
+    /** One photo, one line, between the chapters. */
+    statement: { image: "aboutStatement", title: "Vir pelo vento. Ficar pela calma." },
+    values: {
+      title: "O que nos guia.",
+      items: [
+        { term: "Frente ao mar", text: "A praia começa onde o jardim termina, e é ela que dá o ritmo dos dias." },
+        { term: "Elegância discreta", text: "Materiais naturais, luz quente e acabamento cuidadoso: sofisticação que se sente, sem se exibir." },
+        { term: "Hospitalidade", text: "Cozinheira, camareira e segurança noturna incluídas, para que o grupo só precise aproveitar." },
+        { term: "Para quem importa", text: "Seis suítes climatizadas e espaço para até 24 hóspedes reunirem família e amigos." },
+      ],
+    },
+    final: {
+      eyebrow: "CASA PRAIAMAR",
+      title: "Sua estadia começa por aqui.",
+      text: "Fale com nossa equipe para consultar datas e condições.",
+      action: "Consultar estadia",
+      environments: "Conheça os ambientes",
+      back: "Voltar para a casa",
+    },
+  },
   final: {
     eyebrow: "SEU PRÓXIMO REFÚGIO À BEIRA-MAR",
     title: "Os melhores momentos merecem um lugar especial.",
@@ -371,7 +458,7 @@ export const content = {
     reserveLink: "Reservas",
     links: [
       { label: "Início", href: "/#topo" },
-      { label: "A Casa", href: "/#a-casa" },
+      { label: "Quem somos", href: "/quem-somos" },
       { label: "Suítes", href: "/suites" },
       { label: "Ambientes", href: "/ambientes" },
       { label: "Localização", href: "/#localizacao" },

@@ -49,6 +49,7 @@ Em caso de conflito entre regras, vale esta ordem:
 
 - **Suítes (confirmado pelo proprietário em 03/12/2026):** as seis suítes são iguais (padronizadas), com cama de casal, ar-condicionado, frigobar, Wi-Fi, Smart TV e vista para o mar. Página própria em `/suites` (`app/suites/page.tsx`, textos em `lib/content.ts` → `suitesPage`).
 - **Ambientes (pedido do proprietário em 04/12/2026):** a cozinha gourmet é climatizada; o antigo "Terraço" passa a se chamar **Rooftop** (com vista para o mar e o pôr do sol); a casa tem também **deck** coberto com pergolado e jardim **frente ao mar** ("Vista mar"). Página própria em `/ambientes` (`app/ambientes/page.tsx`, textos em `lib/content.ts` → `environmentsPage`, fotos numeradas em `assets/ambientes` via `scripts/prepare-environment-photos.mjs`).
+- **Quem somos (pedido do proprietário em 07/12/2026):** página própria em `/quem-somos` (`app/quem-somos/page.tsx`, textos em `lib/content.ts` → `aboutPage`, fotos em `assets/quem-somos` via `scripts/prepare-about-photos.mjs`), aberta pelo link "Conheça nossa casa" e por "Quem somos" no menu e no rodapé. A história parte da ideia do proprietário (sofisticar Arpoeiras, kitesurf, exclusividade e elegância nos detalhes, algo genuinamente cearense); a redação aguarda revisão. Sem datas, nomes, prêmios ou números não informados.
 
 Também não afirmar: varanda, banheira, equipe 24 horas, alimentação incluída, capacidade por suíte.
 

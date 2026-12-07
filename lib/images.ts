@@ -77,6 +77,20 @@ export const images = {
   vistaMar6: { source: "assets/ambientes/casa-praiamar-vista-mar-6.jpg", slug: "ambiente-vista-mar-6", width: 2400, height: 1600, alt: "Praia diante da casa, com ondas sobre a areia, pedras à esquerda e kitesurfistas no mar", desktop: "50% 60%", mobile: "55% 60%" },
   vistaMar7: { source: "assets/ambientes/casa-praiamar-vista-mar-7.jpg", slug: "ambiente-vista-mar-7", width: 2400, height: 1600, alt: "Gramado com espreguiçadeiras e mesa entre coqueiros, com a casa ao entardecer", desktop: "45% 60%", mobile: "40% 60%" },
   vistaMar8: { source: "assets/ambientes/casa-praiamar-vista-mar-8.jpg", slug: "ambiente-vista-mar-8", width: 2400, height: 1600, alt: "Jardim com espreguiçadeiras diante do mar, entre coqueiros, com kites no céu", desktop: "50% 58%", mobile: "45% 58%" },
+  /*
+   * Quem somos (07/12/2026): fotos do proprietário ("Quem somos.jpg", "LARI-*.jpg", "vista mar (6).jpg") intactas na raiz;
+   * cópias em assets/quem-somos (scripts/prepare-about-photos.mjs). Fora da página: LARI-02238 (capim desfocado em primeiro
+   * plano e a mesma fachada de LARI-02131). Também usadas aqui, já existentes: deck6 e cozinha3.
+   */
+  aboutBanner: { source: "assets/quem-somos/casa-praiamar-quem-somos-banner-hd.jpg", slug: "quem-somos-banner", width: 3200, height: 2133, hd: true, alt: "Casa Praiamar ao anoitecer, com a ala das suítes acesa, a piscina iluminada e espreguiçadeiras de fibra sob o pergolado", desktop: "50% 55%", mobile: "50% 55%" },
+  aboutBannerMobile: { source: "assets/quem-somos/casa-praiamar-quem-somos-banner-mobile-hd.jpg", slug: "quem-somos-banner-mobile", width: 1440, height: 1920, hd: true, alt: "Casa Praiamar ao anoitecer, com a ala das suítes acesa, a piscina iluminada e espreguiçadeiras de fibra sob o pergolado", desktop: "50% 60%", mobile: "50% 60%" },
+  aboutOrigin: { source: "assets/quem-somos/casa-praiamar-quem-somos-origem.jpg", slug: "quem-somos-origem", width: 1800, height: 2400, alt: "Espreguiçadeira trançada no gramado diante do mar, entre coqueiros, com um kite no céu e a cerca de corda ao fundo", desktop: "50% 62%", mobile: "50% 62%" },
+  aboutKite: { source: "assets/quem-somos/casa-praiamar-quem-somos-kitesurf-hd.jpg", slug: "quem-somos-kitesurf", width: 3200, height: 2133, hd: true, alt: "Praia de Arpoeiras com ondas sobre a areia, pedras à esquerda e kitesurfistas no mar ao fim da tarde", desktop: "50% 62%", mobile: "68% 62%" },
+  aboutDeckSea: { source: "assets/quem-somos/casa-praiamar-quem-somos-deck-mar.jpg", slug: "quem-somos-deck-mar", width: 2400, height: 1600, alt: "Pequeno deck de madeira com guarda-corpo de corda diante do mar, ao lado de um coqueiro, com kites no horizonte", desktop: "50% 62%", mobile: "50% 62%" },
+  aboutSeaPalms: { source: "assets/quem-somos/casa-praiamar-quem-somos-coqueiros-mar.jpg", slug: "quem-somos-coqueiros-mar", width: 2400, height: 1600, alt: "Coqueiros ao vento diante do mar de Arpoeiras, com kites no céu e espreguiçadeiras trançadas no jardim", desktop: "50% 58%", mobile: "50% 58%" },
+  aboutStatement: { source: "assets/quem-somos/casa-praiamar-quem-somos-frase-hd.jpg", slug: "quem-somos-frase", width: 3200, height: 2400, hd: true, alt: "Kite alaranjado no céu sobre o rooftop e a cozinha gourmet, com a piscina em primeiro plano e coqueiros ao vento", desktop: "50% 50%", mobile: "38% 50%" },
+  aboutFacade: { source: "assets/quem-somos/casa-praiamar-quem-somos-fachada-hd.jpg", slug: "quem-somos-fachada", width: 3200, height: 2134, hd: true, alt: "Fachada da Casa Praiamar vista do gramado, com quatro espreguiçadeiras trançadas em primeiro plano e o rooftop no alto", desktop: "50% 58%", mobile: "50% 58%" },
+  aboutPergola: { source: "assets/quem-somos/casa-praiamar-quem-somos-pergolado.jpg", slug: "quem-somos-pergolado", width: 2400, height: 1600, alt: "Deck sob o pergolado de madeira, com rede vermelha, sofá terracota, peças de barro, mesa de jantar e o mar ao fundo", desktop: "50% 55%", mobile: "42% 55%" },
 } as const;
 
 export const imageWidths = (width: number) => [...new Set([640, 960, 1440, 1920, width].filter((size) => size <= width))].sort((a, b) => a - b);
