@@ -369,10 +369,10 @@ export const content = {
     },
     hero: { titleLines: ["Quem somos"], scroll: "Rolar para a próxima seção" },
     intro: {
-      title: "Arpoeiras merecia um lugar à sua altura.",
+      title: "Arpoeiras já tinha tudo. Faltava a casa.",
       paragraphs: [
-        "A Casa Praiamar nasceu de uma convicção: a Praia de Arpoeiras, em Acaraú, no litoral do Ceará, reúne tudo para ser um grande destino, e faltava um lugar à altura dela.",
-        "Quisemos criar esse lugar. Uma casa de praia que une exclusividade e elegância nos mínimos detalhes, sem perder a simplicidade de quem vive de frente para o mar.",
+        "O vento, o mar aberto, a luz de fim de tarde sobre a água. Arpoeiras, em Acaraú, sempre teve o que um grande destino exige. Faltava um lugar para ficar que estivesse à mesma altura. A Casa Praiamar é essa resposta: uma casa diante do mar, pensada com precisão e vivida sem pressa.",
+        "Aqui, o requinte mora nos detalhes que ninguém precisa apontar. O resto é simples, como deve ser à beira-mar.",
       ],
       place: "Praia de Arpoeiras · Acaraú, Ceará",
       image: "aboutOrigin",
@@ -385,10 +385,10 @@ export const content = {
       {
         id: "destino",
         label: "O destino",
-        title: "Onde o vento desenha o horizonte.",
+        title: "O vento chega primeiro.",
         paragraphs: [
-          "Em Arpoeiras, a brisa é constante e o mar se abre largo. É esse cenário que faz da praia um território de grande potencial para o turismo e um convite natural ao kitesurf.",
-          "Quem a descobre entende logo. Para quem pratica o esporte, é um paraíso a ser desbravado; para quem busca descanso, um horizonte onde olhar sem pressa.",
+          "Em Arpoeiras, o vento é rotina: uma brisa constante sobre um mar que se abre até onde a vista alcança. É o cenário em que o kitesurf se explica sozinho, com velas coloridas riscando o céu da tarde.",
+          "Quem vem pelo esporte encontra o kite point a 10 metros da casa. Quem vem para descansar encontra o mesmo horizonte, visto da rede.",
         ],
         details: ["Brisa constante", "Mar aberto", "Kite point a 10 m"],
         layout: "bleed",
@@ -398,12 +398,12 @@ export const content = {
       {
         id: "a-casa-por-dentro",
         label: "A casa",
-        title: "Uma elegância que não precisa se anunciar.",
+        title: "Luxo que fala baixo.",
         paragraphs: [
-          "Cada ambiente da Praiamar foi pensado com cuidado e contenção: madeira, fibra natural, cerâmica e pedra, luz quente, espaços abertos para o jardim e para o mar.",
-          "Nada em excesso, nada por acaso. A exclusividade está no cuidado com cada detalhe; o luxo, na calma de estar em casa, de frente para o mar.",
+          "A Praiamar se constrói com poucos materiais e muito critério: madeira, fibra natural, cerâmica e pedra, sob uma luz quente que acompanha o fim do dia. Os ambientes se abrem para o jardim e para o mar, e a casa respira junto com eles.",
+          "Não há excesso nem ostentação. Há o conforto de quem teve tudo pensado antes da chegada.",
+          "São seis suítes climatizadas, piscina, deck, rooftop e cozinha gourmet, numa casa de frente para o mar.",
         ],
-        details: ["Seis suítes climatizadas", "Piscina, deck e rooftop", "Frente ao mar"],
         layout: "framed",
         cover: "aboutFacade",
         images: ["aboutPergola", "cozinha3"],
@@ -411,25 +411,25 @@ export const content = {
       {
         id: "identidade",
         label: "Nossa identidade",
-        title: "Do Ceará, sem tradução.",
+        title: "Cearense até o último detalhe.",
         paragraphs: [
-          "A Praiamar fala a língua do lugar onde nasceu. Está na rede armada sob o pergolado, nas peças de barro, nas luminárias de fibra, no mar que começa onde termina o jardim.",
-          "É uma hospitalidade genuinamente cearense: calorosa sem ser formal, atenta sem ser invasiva, feita para que cada hóspede se sinta, desde a chegada, parte da casa.",
+          "A Praiamar não imita outro lugar. Fala o sotaque do seu: a rede armada sob o pergolado, o barro das peças, a fibra das luminárias, o mar logo depois do jardim.",
+          "A hospitalidade vem na mesma língua: calorosa, sem formalismo; atenta, sem invadir. Você chega e já é da casa.",
         ],
-        highlight: "Sofisticar uma praia sem tirar dela o que a faz especial.",
+        highlight: "Refinar sem domesticar: a praia continua sendo praia.",
         layout: "portrait",
         images: ["deck6"],
       },
     ],
     /** One photo, one line, between the chapters. */
-    statement: { image: "aboutStatement", title: "Vir pelo vento. Ficar pela calma." },
+    statement: { image: "aboutStatement", title: "Lá fora, o vento. Aqui, a calma." },
     values: {
-      title: "O que nos guia.",
+      title: "Em que acreditamos.",
       items: [
-        { term: "Frente ao mar", text: "A praia começa onde o jardim termina, e é ela que dá o ritmo dos dias." },
-        { term: "Elegância discreta", text: "Materiais naturais, luz quente e acabamento cuidadoso: sofisticação que se sente, sem se exibir." },
-        { term: "Hospitalidade", text: "Cozinheira, camareira e segurança noturna incluídas, para que o grupo só precise aproveitar." },
-        { term: "Para quem importa", text: "Seis suítes climatizadas e espaço para até 24 hóspedes reunirem família e amigos." },
+        { term: "O mar dita o ritmo", text: "Os dias seguem o vento e a luz. A casa só acompanha." },
+        { term: "Beleza discreta", text: "Materiais naturais, luz quente e acabamento impecável. Uma sofisticação que se percebe sem se exibir." },
+        { term: "Serviço que não aparece", text: "Cozinheira, camareira e segurança noturna incluídas. O grupo cuida de aproveitar; a casa cuida do resto." },
+        { term: "Espaço para ficar junto", text: "Seis suítes climatizadas e lugar para até 24 hóspedes, feitas para famílias e amigos que preferem a mesma mesa." },
       ],
     },
     final: {

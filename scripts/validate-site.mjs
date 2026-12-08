@@ -657,7 +657,7 @@ for (const width of [1440, 390]) {
   const sectionIds = await aboutPage.locator("main > section[id]").evaluateAll((sections) => sections.map((section) => section.id));
   assert.deepEqual(sectionIds, ["topo", "apresentacao", "destino", "a-casa-por-dentro", "identidade", "principios", "localizacao"]);
   const headings = await aboutPage.locator("main h2").allTextContents();
-  assert.deepEqual(headings.slice(0, 6), ["Arpoeiras merecia um lugar à sua altura.", "Onde o vento desenha o horizonte.", "Vir pelo vento. Ficar pela calma.", "Uma elegância que não precisa se anunciar.", "Do Ceará, sem tradução.", "O que nos guia."]);
+  assert.deepEqual(headings.slice(0, 6), ["Arpoeiras já tinha tudo. Faltava a casa.", "O vento chega primeiro.", "Lá fora, o vento. Aqui, a calma.", "Luxo que fala baixo.", "Cearense até o último detalhe.", "Em que acreditamos."]);
   assert.equal(await aboutPage.locator('main img:not([alt]), main img[alt=""]').count(), 0, "Every photo has an alt text");
   assert.equal(await aboutPage.locator("#localizacao").count(), 1, "The location comes at the bottom");
   await sweep(aboutPage);
