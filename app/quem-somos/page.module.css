@@ -56,7 +56,8 @@
 .bleedCopy { padding-bottom: clamp(3.5rem, 10svh, 7rem); }
 .bleedCopy .overline { color: var(--color-white); text-shadow: 0 1px 14px rgb(14 18 15 / .4); }
 .bleedCopy .overlineNumber { color: inherit; }
-.bleedCopy .title { max-width: 16ch; margin: 0; text-shadow: 0 2px 30px rgb(14 18 15 / .35); }
+/* The title takes the hero's voice (07/12/2026, owner): capitals, --text-display (60px cap), centred across the photo. */
+.bleedCopy .title { max-width: none; margin: 0 auto; font-size: var(--text-display); letter-spacing: 0; text-align: center; text-transform: uppercase; text-wrap: balance; text-shadow: 0 2px 30px rgb(14 18 15 / .35); }
 .bleed :focus-visible { outline-color: var(--color-white); }
 
 /* Portrait: the text on the left, one tall photo on the right. */
@@ -71,7 +72,7 @@
 .statement { --color-copy: rgb(255 255 255 / 0.86); position: relative; isolation: isolate; height: clamp(34rem, 88svh, 58rem); display: grid; align-items: end; justify-items: center; overflow: hidden; background: var(--color-ink); color: var(--color-white); }
 .statementImage { position: absolute; inset: 0; z-index: -2; }
 .statementScrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(14 18 15 / .72) 0%, rgb(14 18 15 / .46) 42%, rgb(14 18 15 / 0) 72%); }
-.statementTitle { max-width: 15ch; margin: 0 var(--gutter) clamp(4rem, 11svh, 7.5rem); font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-align: center; text-wrap: balance; text-shadow: 0 2px 30px rgb(14 18 15 / .35); font-optical-sizing: auto; }
+.statementTitle { max-width: 20ch; margin: 0 var(--gutter) clamp(4rem, 11svh, 7.5rem); font-family: var(--font-display); font-size: var(--text-display); font-weight: 300; line-height: var(--leading-heading); letter-spacing: 0; text-transform: uppercase; text-align: center; text-wrap: balance; text-shadow: 0 2px 30px rgb(14 18 15 / .35); font-optical-sizing: auto; }
 
 /* ---- 4 · what guides us (dark ground: the copy swaps to its inverse tone) ---- */
 .values { --color-copy: var(--color-copy-inverse); background: var(--color-olive-deep); color: var(--color-background); }
