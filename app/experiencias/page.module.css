@@ -16,6 +16,8 @@
 .introCopy { max-width: 70rem; margin-inline: auto; padding-inline: var(--gutter); text-align: center; }
 /* The title takes the hero's voice (08/12/2026, owner): capitals, --text-display, no tracking (as on Quem somos). */
 .introTitle { margin: 0; font-family: var(--font-display); font-size: var(--text-display); font-weight: 300; line-height: var(--leading-heading); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; font-optical-sizing: auto; }
+/* Desktop: 50px (the --text-h2 size, 08/12/2026, owner); phones keep the hero size. */
+@media (min-width: 901px) { .introTitle { font-size: var(--text-h2); } }
 .introParagraphs { max-width: 54rem; margin: 2.5rem auto 0; }
 .introParagraphs p { margin: 0 0 1.25rem; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); text-wrap: pretty; }
 .introParagraphs p:last-child { margin-bottom: 0; }

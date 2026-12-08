@@ -277,7 +277,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 > Criada em 08/12/2026 a pedido do proprietário: o que é viver a estadia, contado pelos ambientes reais. Aberta por "Conheça nossas experiências" (seção `#experiencias` da home), por "Experiências" no menu e no rodapé. Textos em `lib/content.ts` (`experiencesPage`); só fotos já existentes. **Redação nova, aguarda revisão.** Só fatos confirmados; sem roteiros, passeios, serviços extras ou cardápio. A seção do mar e do kitesurf (e a dos arredores) fica para uma segunda etapa.
 
 - **Banner:** rooftop ao pôr do sol com kites (`rooftop (3)`; `rooftop (2)` vertical no mobile). H1 (MAIÚSCULAS): Experiências · scroll → `#apresentacao`
-- **Abertura** (`#apresentacao`, centralizada, texto largo): *O LUXO DE NÃO TER NADA MARCADO.* (MAIÚSCULAS, na voz do hero; sem sobretítulo, 08/12/2026)
+- **Abertura** (`#apresentacao`, centralizada, texto largo): *O LUXO DE NÃO TER NADA MARCADO.* (MAIÚSCULAS, na voz do hero; 50px no desktop; sem sobretítulo, 08/12/2026)
   - Na Casa Praiamar, a experiência não vem em roteiro. Vem do mar logo depois do jardim, da brisa que não para e da mesa que reúne todo mundo no fim do dia.
   - Cada um encontra o seu ritmo. A casa acompanha.
 - **Um dia na casa** (`#um-dia`): *Um dia na casa.* · Da primeira luz à última conversa, os espaços da Praiamar acompanham o dia.
