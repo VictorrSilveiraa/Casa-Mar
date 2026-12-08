@@ -20,7 +20,8 @@
 .menu[data-state="leaving"] .panel { clip-path: inset(0 100% 100% 0); opacity: 0; transition: clip-path 720ms var(--settle) 340ms, opacity 380ms ease-in 680ms; }
 
 /* ---- left column ---- */
-.body { display: flex; flex-direction: column; min-height: 0; padding: calc(var(--header-h) + clamp(1.5rem, 5vh, 3.75rem)) 0 clamp(1.5rem, 4vh, 2.75rem); overflow-y: auto; scrollbar-color: rgb(35 40 36 / .28) transparent; }
+.body { display: flex; flex-direction: column; min-height: 0; padding: calc(var(--header-h) + clamp(1.5rem, 5vh, 3.75rem)) 0 clamp(1.5rem, 4vh, 2.75rem); overflow-y: auto; scrollbar-width: none; }
+.body::-webkit-scrollbar { display: none; }
 .primary { display: grid; justify-items: start; }
 .primary a { display: block; padding-block: .08em; color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: 1.1; letter-spacing: -.02em; text-decoration: none; font-optical-sizing: auto; transition: color 320ms var(--ease-out); }
 .secondary { display: grid; justify-items: start; margin-top: clamp(1.75rem, 4vh, 2.75rem); }
