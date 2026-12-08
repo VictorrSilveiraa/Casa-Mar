@@ -31,16 +31,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: copy.metadata.title, description: copy.metadata.description, images: [imageUrl("rooftop3", 1440, "webp")] },
 };
 
-/** The overline of each part: a label, then a hairline drawn from the left. */
-function Overline({ children, className = "" }: { children: string; className?: string }) {
-  return <p className={`${styles.overline} ${className}`} data-reveal="rule">{children}</p>;
-}
-
 /**
  * Experiências (08/12/2026). What it is like to stay, told through the real spaces of the house:
  * banner → the idea (centred, one line and two short paragraphs) → a day in the house (four moments, each with its photo)
  * → at the table (the gourmet kitchen and the included cook; text beside two photos) → together (six equal suites, 24 guests,
- * the team; olive ground, then one wide photo) → the invitation.
+ * the team; olive ground, then one wide photo) → the invitation (off-white). No overlines (08/12/2026, owner).
  * Motion uses the site's reveal primitives (app/motion.css); hover and press states the interaction primitives (app/interaction.css).
  */
 export default function ExperiencesPage() {
@@ -53,11 +48,10 @@ export default function ExperiencesPage() {
     <main id="conteudo">
       <Hero image="rooftop3" mobileImage="rooftop2" eyebrow={null} titleLines={copy.hero.titleLines} scroll={{ label: copy.hero.scroll, href: "#apresentacao" }} variant="banner" />
 
-      {/* 1 · The idea: one centred line and two short paragraphs */}
+      {/* 1 · The idea: the title in capitals (the hero's voice) and two short paragraphs, centred and wide */}
       <section id="apresentacao" className={`${styles.section} ${styles.intro}`} aria-labelledby="intro-title">
         <div className={styles.introCopy}>
-          <Overline className={styles.overlineCentred}>{copy.intro.label}</Overline>
-          <h2 id="intro-title" className={styles.introTitle} data-reveal="lines" style={delay(120)}>{copy.intro.title}</h2>
+          <h2 id="intro-title" className={styles.introTitle} data-reveal="lines" style={delay(80)}>{copy.intro.title}</h2>
           <div className={styles.introParagraphs} data-reveal="fade" style={delay(320)}>{copy.intro.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
         </div>
       </section>
@@ -91,7 +85,6 @@ export default function ExperiencesPage() {
       <section id="a-mesa" className={`${styles.section} ${styles.table}`} aria-labelledby="table-title">
         <div className={`${styles.container} ${styles.tableGrid}`}>
           <div className={styles.tableText}>
-            <Overline>{copy.table.label}</Overline>
             <h2 id="table-title" className={styles.title} data-reveal="lines" style={delay(120)}>{copy.table.title}</h2>
             <div className={styles.paragraphs} data-reveal="fade" style={delay(300)}>{copy.table.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
             <ul className={styles.details} aria-label={`Destaques: ${copy.table.label}`}>
@@ -112,7 +105,6 @@ export default function ExperiencesPage() {
       {/* 4 · Together: olive ground, the text beside the two numbers, then one wide photo */}
       <section id="estar-juntos" className={`${styles.section} ${styles.together}`} aria-labelledby="together-title">
         <div className={styles.container}>
-          <Overline>{copy.together.label}</Overline>
           <div className={styles.togetherGrid}>
             <h2 id="together-title" className={styles.title} data-reveal="lines" style={delay(120)}>{copy.together.title}</h2>
             <div>

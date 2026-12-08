@@ -445,8 +445,8 @@ export const content = {
       description: "Dias sem pressa na Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): manhãs no deck, tardes na piscina, o pôr do sol no rooftop e a mesa reunida na cozinha gourmet.",
     },
     hero: { titleLines: ["Experiências"], scroll: "Rolar para a próxima seção" },
+    /** 08/12/2026 (proprietário): sem sobretítulo; título em MAIÚSCULAS, na voz do hero. */
     intro: {
-      label: "Viver sem pressa",
       title: "O luxo de não ter nada marcado.",
       paragraphs: [
         "Na Casa Praiamar, a experiência não vem em roteiro. Vem do mar logo depois do jardim, da brisa que não para e da mesa que reúne todo mundo no fim do dia.",
@@ -479,8 +479,8 @@ export const content = {
         {
           time: "Noite",
           title: "A casa se acende.",
-          text: "A piscina iluminada, as portas da cozinha abertas para o jardim e uma conversa que não tem hora para acabar.",
-          image: "piscina6",
+          text: "Sob o pergolado, as luminárias de fibra se acendem, a rede balança devagar e a conversa não tem hora para acabar.",
+          image: "experienceNight",
         },
       ],
     },

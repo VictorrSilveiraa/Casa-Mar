@@ -10,7 +10,9 @@ html { scrollbar-gutter: stable; }
 html.js:not([data-intro="done"]) { overflow: hidden; }
 
 /* Lines: headings split into masked lines by lib/motion.ts */
-.m-line { display: block; overflow: clip; padding-bottom: .1em; margin-bottom: -.1em; }
+/* The mask reaches a little above and below the line box (without moving the layout), so accents on capitals (Ã, Ê)
+   and descenders stay whole. */
+.m-line { display: block; overflow: clip; padding-block: .18em .1em; margin-block: -.18em -.1em; }
 .m-line-inner { display: block; }
 html.js [data-reveal="lines"]:not([data-split]) { opacity: 0; }
 html.js [data-reveal="lines"] .m-line-inner {

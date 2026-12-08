@@ -91,6 +91,8 @@ export const images = {
   aboutStatement: { source: "assets/quem-somos/casa-praiamar-quem-somos-frase-hd.jpg", slug: "quem-somos-frase", width: 3200, height: 2400, hd: true, alt: "Kite alaranjado no céu sobre o rooftop e a cozinha gourmet, com a piscina em primeiro plano e coqueiros ao vento", desktop: "50% 50%", mobile: "38% 50%" },
   aboutFacade: { source: "assets/quem-somos/casa-praiamar-quem-somos-fachada-hd.jpg", slug: "quem-somos-fachada", width: 3200, height: 2134, hd: true, alt: "Fachada da Casa Praiamar vista do gramado, com quatro espreguiçadeiras trançadas em primeiro plano e o rooftop no alto", desktop: "50% 58%", mobile: "50% 58%" },
   aboutPergola: { source: "assets/quem-somos/casa-praiamar-quem-somos-pergolado.jpg", slug: "quem-somos-pergolado", width: 2400, height: 1600, alt: "Deck sob o pergolado de madeira, com rede vermelha, sofá terracota, peças de barro, mesa de jantar e o mar ao fundo", desktop: "50% 55%", mobile: "42% 55%" },
+  // Experiências (08/12/2026): "noite.jpg" intacto na raiz; cópia de 2400 px em assets/experiencias (scripts/prepare-experience-photos.mjs).
+  experienceNight: { source: "assets/experiencias/casa-praiamar-experiencias-noite.jpg", slug: "experiencias-noite", width: 2400, height: 1600, alt: "Deck à noite sob o pergolado, com rede vermelha, luminárias de fibra acesas, peças de barro e o céu azul do anoitecer ao fundo", desktop: "50% 55%", mobile: "45% 55%" },
 } as const;
 
 export const imageWidths = (width: number) => [...new Set([640, 960, 1440, 1920, width].filter((size) => size <= width))].sort((a, b) => a - b);
