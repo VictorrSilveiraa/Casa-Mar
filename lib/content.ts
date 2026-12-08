@@ -17,14 +17,18 @@ export const content = {
     openLabel: "Abrir menu",
     closeLabel: "Fechar menu",
     panelLabel: "Menu do site",
-    eyebrow: "PRAIA DE ARPOEIRAS · ACARAÚ, CE",
     primaryLabel: "Seções principais",
+    /** Ordem (08/12/2026): começa em Home, conta a casa (quem somos, suítes, ambientes, experiências),
+     *  segue para o mar (kitesurfing), situa (localização) e fecha em contato. Kitesurfing ainda não tem página. */
     primary: [
+      { label: "Home", href: "/" },
       { label: "Quem somos", href: "/quem-somos" },
       { label: "Suítes", href: "/suites" },
       { label: "Ambientes", href: "/ambientes" },
       { label: "Experiências", href: "/experiencias" },
+      { label: "Kitesurfing", href: "/#kitesurfing" },
       { label: "Localização", href: "/#localizacao" },
+      { label: "Contato", href: "#rodape" },
     ],
     secondaryLabel: "Mais",
     secondary: [

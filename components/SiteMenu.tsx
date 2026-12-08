@@ -23,14 +23,13 @@ type Props = { state: MenuState; onClose: () => void; onNavigate: () => void; re
 const order = (index: number, total: number) => ({ "--i": index, "--r": total - 1 - index }) as CSSProperties;
 
 export function SiteMenu({ state, onClose, onNavigate, ref }: Props) {
-  const total = copy.primary.length + copy.secondary.length + 3;
+  const total = copy.primary.length + copy.secondary.length + 2;
   let index = 0;
   return (
     <div className={styles.menu} data-state={state} id="site-menu">
       <div className={styles.backdrop} aria-hidden="true" onClick={onClose} />
       <div ref={ref} className={styles.panel} role="dialog" aria-modal="true" aria-label={copy.panelLabel}>
         <div className={styles.body}>
-          <p className={`${styles.eyebrow} ${styles.item}`} data-menu-item style={order(index++, total)}>{copy.eyebrow}</p>
           <nav className={styles.primary} aria-label={copy.primaryLabel} data-quiet>
             {copy.primary.map((item) => (
               <Link key={item.href} href={item.href} onClick={onNavigate} className={styles.item} data-menu-item style={order(index++, total)}>{item.label}</Link>
