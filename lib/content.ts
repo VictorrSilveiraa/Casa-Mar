@@ -227,11 +227,8 @@ export const content = {
       ],
     },
     final: {
-      eyebrow: "CASA PRAIAMAR",
       title: "Sua estadia começa por aqui.",
-      text: "Fale com nossa equipe para consultar datas e condições.",
       action: "Consultar estadia",
-      back: "Voltar para a casa",
     },
   },
   /**
@@ -348,12 +345,9 @@ export const content = {
       ],
     },
     final: {
-      eyebrow: "CASA PRAIAMAR",
       title: "Sua estadia começa por aqui.",
-      text: "Fale com nossa equipe para consultar datas e condições.",
       action: "Consultar estadia",
       suites: "Conheça nossas suítes",
-      back: "Voltar para a casa",
     },
   },
   /**
@@ -433,12 +427,9 @@ export const content = {
       ],
     },
     final: {
-      eyebrow: "CASA PRAIAMAR",
       title: "Sua estadia começa por aqui.",
-      text: "Fale com nossa equipe para consultar datas e condições.",
       action: "Consultar estadia",
       environments: "Conheça os ambientes",
-      back: "Voltar para a casa",
     },
   },
   final: {

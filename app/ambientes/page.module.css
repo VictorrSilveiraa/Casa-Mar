@@ -63,7 +63,7 @@
 .finalEyebrow { margin-bottom: 1.5rem; color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-eyebrow); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); }
 .finalCopy h2 { margin: 0 0 1.75rem; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
 .finalCopy p:not(.finalEyebrow) { max-width: 34rem; margin: 0 auto; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); }
-.finalActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+.finalActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-top: 0; }
 .primary, .secondary { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.6rem; font-size: var(--text-action); line-height: normal; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; }
 .primary { --fill: var(--color-olive-deep); background: var(--color-ink); color: var(--color-background); font-family: var(--font-sans-medium); font-weight: 500; }
 .secondary { border: 1px solid var(--color-ink); color: var(--color-ink); font-family: var(--font-sans); font-weight: 300; }

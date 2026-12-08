@@ -117,13 +117,10 @@ export default function SuitesPage() {
       {/* 6 · Invitation */}
       <section className={`${styles.section} ${styles.final}`} aria-labelledby="final-title">
         <div className={styles.finalCopy}>
-          <p className={styles.finalEyebrow} data-reveal="fade">{copy.final.eyebrow}</p>
           <h2 id="final-title" data-reveal="lines" style={delay(80)}>{copy.final.title}</h2>
           <div data-reveal="fade" style={delay(300)}>
-            <p>{copy.final.text}</p>
             <div className={styles.finalActions}>
               <ReserveLink className={styles.primary} source="suites" fill>{copy.final.action}</ReserveLink>
-              <Link className={styles.back} href="/" data-underline data-nudge="next">{copy.final.back}<span aria-hidden="true" data-icon>→</span></Link>
             </div>
           </div>
         </div>
