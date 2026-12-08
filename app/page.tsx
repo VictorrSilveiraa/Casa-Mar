@@ -102,7 +102,7 @@ export default function Home() {
       <section className={styles.final} aria-labelledby="final-title" data-reveal="settle">
         <ResponsiveImage image="finalGarden" sizes="100vw" className={styles.finalImage} />
         <div className={styles.finalScrim} aria-hidden="true" />
-        <div className={styles.finalCopy}><p className={styles.finalEyebrow} data-reveal="fade">{content.final.eyebrow}</p><h2 id="final-title" data-reveal="lines" style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>{content.final.title}</h2><div data-reveal="fade" style={{ "--reveal-delay": "300ms" } as React.CSSProperties}>{content.final.paragraphs.map((text) => <p key={text}>{text}</p>)}<ReserveLink source="final" fill>{content.final.action}</ReserveLink></div></div>
+        <div className={styles.finalCopy}><h2 id="final-title" data-reveal="lines" style={{ "--reveal-delay": "80ms" } as React.CSSProperties}>{content.final.title}</h2><div data-reveal="fade" style={{ "--reveal-delay": "300ms" } as React.CSSProperties}>{content.final.paragraphs.map((text) => <p key={text}>{text}</p>)}<ReserveLink source="final" fill>{content.final.action}</ReserveLink></div></div>
       </section>
     </main>
     <Footer />

@@ -1,3 +1,8 @@
+/*
+ * Rodapé (08/12/2026): identidade à esquerda, dois grupos de links e o contato à direita,
+ * uma base fina de assinatura e a marca PRAIAMAR em letras grandes, com respiro entre as letras.
+ * Até 900px os grupos viram gavetas (details/summary), fechadas, uma aberta por vez.
+ */
 .footer {
   overflow: hidden;
   padding-top: clamp(2rem, 2.5vw, 2.75rem);
@@ -13,14 +18,13 @@
 
 .info {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, .85fr) minmax(16rem, .85fr);
-  gap: clamp(3rem, 7vw, 8rem);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.6fr) minmax(15rem, 1fr);
+  gap: clamp(2.5rem, 6vw, 7rem);
   align-items: start;
+  padding-bottom: clamp(2rem, 3vw, 3rem);
 }
 
-.identity {
-  max-width: 27rem;
-}
+.identity { max-width: 27rem; }
 
 .brand {
   display: inline-flex;
@@ -34,7 +38,7 @@
 }
 
 .statement {
-  max-width: 18ch;
+  max-width: 14ch;
   margin: 1.35rem 0 0;
   font-family: var(--font-display-regular);
   font-size: var(--text-h3);
@@ -43,24 +47,44 @@
   letter-spacing: -.005em;
 }
 
-.label {
-  margin: .7rem 0 1.25rem;
+/* ---- grupos: duas colunas de links lado a lado, o contato ao lado ---- */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.group { min-width: 0; }
+
+.summary {
+  display: flex;
+  min-height: var(--target-min);
+  align-items: center;
+  justify-content: space-between;
+  margin: .7rem 0 .75rem;
   font-family: var(--font-sans-ui);
   font-size: var(--text-label);
   font-weight: 400;
   line-height: normal;
   letter-spacing: .16em;
   text-transform: uppercase;
+  list-style: none;
+  cursor: default;
+  pointer-events: none;
+}
+.summary::-webkit-details-marker { display: none; }
+.mark { display: none; }
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  --underline-y: .7rem;
 }
 
-.navigation {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(6rem, 1fr));
-  column-gap: 1.75rem;
-}
-
-.navigation a {
+.list a {
   display: flex;
+  width: fit-content;
   min-height: var(--target-min);
   align-items: center;
   font-family: var(--font-sans-ui);
@@ -70,14 +94,12 @@
   text-decoration: none;
 }
 
-.navigation { --underline-y: .7rem; }
-.navigation a { width: fit-content; } /* the drawn underline follows the word, not the grid cell */
-
 .location {
   max-width: 20ch;
   margin: 0;
   font-family: var(--font-sans);
-  color: var(--color-copy); font-size: var(--text-body);
+  color: var(--color-copy);
+  font-size: var(--text-body);
   font-weight: 300;
   line-height: 1.55;
 }
@@ -98,10 +120,28 @@
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
+  --fill: var(--color-background);
+  --fill-ink: var(--color-ink);
 }
 
-.action { --fill: var(--color-background); --fill-ink: var(--color-ink); }
+/* ---- base de assinatura ---- */
+.base {
+  display: flex;
+  min-height: var(--target-min);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  border-top: 1px solid var(--color-line-inverse);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-label);
+  font-weight: 400;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.base p { margin: 0; color: var(--color-copy); }
+.base a { display: inline-flex; min-height: var(--target-min); align-items: center; text-decoration: none; --underline-y: .75rem; }
 
+/* ---- marca grande ---- */
 .wordmarkFrame {
   width: 100%;
   margin-top: clamp(.75rem, 1.5vw, 1.25rem);
@@ -117,11 +157,11 @@
   background-clip: text;
   color: transparent;
   font-family: var(--font-display);
-  font-size: min(16.6vw, 20rem);
+  font-size: min(15.6vw, 19rem);
   font-weight: 300;
   font-optical-sizing: auto;
   line-height: .9;
-  letter-spacing: -.035em;
+  letter-spacing: 0;
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
@@ -140,36 +180,78 @@
   transform: translateY(.06em);
 }
 
-.footer :focus-visible {
-  outline-color: var(--color-background);
-}
+.footer :focus-visible { outline-color: var(--color-background); }
 
+/* ---- celular e tablet: gavetas ---- */
 @media (max-width: 900px) {
-  .footer {
-    padding-top: 3.5rem;
-  }
+  .footer { padding-top: 3rem; }
 
   .info {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 0;
+    padding-bottom: 1.25rem;
   }
 
-  .identity {
-    max-width: none;
+  .identity { max-width: none; margin-bottom: 2rem; }
+  .statement { max-width: 18ch; }
+
+  .groups {
+    display: block;
+    border-top: 1px solid var(--color-line-inverse);
   }
 
-  .navigation {
-    max-width: 20rem;
+  .group { border-bottom: 1px solid var(--color-line-inverse); }
+  .contact { border-top: 0; }
+
+  .summary {
+    min-height: 56px;
+    margin: 0;
+    cursor: pointer;
+    pointer-events: auto;
   }
+
+  .mark {
+    position: relative;
+    display: block;
+    width: .75rem;
+    height: .75rem;
+    flex: none;
+  }
+  .mark::before,
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .mark::after { transform: rotate(90deg); }
+  .group[open] .mark::after { transform: rotate(0deg); }
+
+  .list { padding-bottom: .75rem; }
+  .contactBody { padding-bottom: 1.75rem; }
+  .action { width: 100%; margin-top: 1.25rem; }
+  .location { max-width: none; }
+
+  .base { flex-wrap: wrap; row-gap: 0; }
 
   .wordmarkFrame {
     margin-top: 1.25rem;
     padding: .5rem .5rem 0;
   }
 
-  .wordmark {
-    font-size: 16.6vw;
-    letter-spacing: -.03em;
+  .wordmark { font-size: 15.6vw; }
+
+  /* Abertura suave da gaveta onde o navegador permite (Chrome 131+); nos outros, abre direto. */
+  @supports (interpolate-size: allow-keywords) {
+    .group { interpolate-size: allow-keywords; }
+    .group::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--dur) var(--ease-out), content-visibility var(--dur) allow-discrete;
+    }
+    .group[open]::details-content { block-size: auto; }
   }
 }
 
@@ -181,4 +263,7 @@
     transform: translateY(.06em);
     transition: none;
   }
+
+  .mark::before, .mark::after { transition: none; }
+  .group::details-content { transition: none; }
 }

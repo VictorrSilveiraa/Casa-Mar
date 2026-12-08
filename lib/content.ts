@@ -519,27 +519,46 @@ export const content = {
     },
   },
   final: {
-    eyebrow: "SEU PRÓXIMO REFÚGIO À BEIRA-MAR",
     title: "Os melhores momentos merecem um lugar especial.",
     paragraphs: ["Sua próxima boa lembrança pode começar aqui."],
     action: "Consulte sua estadia",
   },
+  /** Rodapé (08/12/2026): identidade, grupos de links (gaveta no celular), contato, base de assinatura e marca grande. */
   footer: {
     brand: "CASA PRAIAMAR",
     statement: "O privilégio de viver sem pressa.",
-    navigationLabel: "Navegue",
-    destinationLabel: "Onde estamos",
-    location: "Praia de Arpoeiras — Acaraú, Ceará",
-    action: "Consultar estadia",
     wordmark: "PRAIAMAR",
-    reserveLink: "Reservas",
-    links: [
-      { label: "Início", href: "/#topo" },
-      { label: "Quem somos", href: "/quem-somos" },
-      { label: "Suítes", href: "/suites" },
-      { label: "Ambientes", href: "/ambientes" },
-      { label: "Experiências", href: "/experiencias" },
-      { label: "Localização", href: "/#localizacao" },
+    groups: [
+      {
+        id: "casa",
+        label: "A casa",
+        links: [
+          { label: "Quem somos", href: "/quem-somos" },
+          { label: "Suítes", href: "/suites" },
+          { label: "Ambientes", href: "/ambientes" },
+          { label: "Experiências", href: "/experiencias" },
+        ],
+      },
+      {
+        id: "explore",
+        label: "Explore",
+        links: [
+          { label: "Kitesurfing", href: "/#kitesurfing" },
+          { label: "Localização", href: "/#localizacao" },
+          { label: "Diferenciais", href: "/#diferenciais" },
+          { label: "Perguntas frequentes", href: "/#informacoes" },
+        ],
+      },
     ],
+    contact: {
+      id: "contato",
+      label: "Contato",
+      location: "Praia de Arpoeiras — Acaraú, Ceará",
+      action: "Consultar estadia",
+    },
+    base: {
+      place: "Frente ao mar · Acaraú, Ceará",
+      top: "Voltar ao topo",
+    },
   },
 } as const;

@@ -244,17 +244,17 @@ for (const width of widths) {
     const wordmark = footer.querySelector("[data-footer-wordmark]");
     const wordmarkFrame = wordmark?.parentElement;
     const info = footer.querySelector("[data-footer-info]");
-    if (!wordmark || !wordmarkFrame || !info) throw new Error("Footer layout elements were not found.");
+    const base = footer.querySelector("[data-footer-base]");
+    if (!wordmark || !wordmarkFrame || !info || !base) throw new Error("Footer layout elements were not found.");
     const wordmarkRect = wordmark.getBoundingClientRect();
     const wordmarkFrameRect = wordmarkFrame.getBoundingClientRect();
-    const infoRect = info.getBoundingClientRect();
     const wordmarkStyle = getComputedStyle(wordmark);
     const wordmarkFrameStyle = getComputedStyle(wordmarkFrame);
     const footerStyle = getComputedStyle(footer);
     return {
       hasCopyright: footer.textContent?.includes("©") ?? false,
       wordmarkContained: wordmarkRect.left >= -1 && wordmarkRect.right <= window.innerWidth + 1,
-      wordmarkFrameGap: wordmarkFrameRect.top - infoRect.bottom,
+      wordmarkFrameGap: wordmarkFrameRect.top - base.getBoundingClientRect().bottom,
       wordmarkFamily: wordmarkStyle.fontFamily,
       wordmarkWeight: wordmarkStyle.fontWeight,
       wordmarkGradient: wordmarkStyle.backgroundImage,

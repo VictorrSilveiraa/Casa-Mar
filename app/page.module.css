@@ -65,10 +65,8 @@
     rgb(0 0 0 / .44);
 }
 .finalCopy { position: relative; z-index: 1; max-width: 56rem; padding: 4rem var(--gutter); }
-.finalEyebrow { font-family: var(--font-sans-ui); font-size: var(--text-eyebrow); font-weight: 400; letter-spacing: var(--tracking-eyebrow); margin-bottom: 1.3rem; }
-.finalCopy h2 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; margin-bottom: 2rem; font-optical-sizing: auto; }
-.finalCopy p:not(.finalEyebrow) { max-width: 32rem; margin: 0 auto; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); }
-.finalCopy p:not(.finalEyebrow) + p { margin-top: 1.25rem; }
+.finalCopy h2 { font-family: var(--font-display); font-weight: 300; font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; margin-bottom: 2rem; font-optical-sizing: auto; }
+.finalCopy p { max-width: 32rem; margin: 0 auto; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); }
 .finalCopy a { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; margin-top: 2.2rem; padding: .8rem 1.25rem; background: var(--color-background); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; }
 
 .finalCopy :focus-visible { outline-color: var(--color-background); }
