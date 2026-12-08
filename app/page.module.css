@@ -99,8 +99,9 @@
   .hospitalityImage { height: 88vw; max-height: 600px; }
   .hospitalityCopy .paragraphs { margin-top: 2.5rem; padding-top: 2rem; }
   .lifestyle { min-height: 620px; height: 78svh; max-height: 760px; }
-  .lifestyleTitle { max-width: 11ch; }
-  .lifestyleAction { margin-top: 2rem; }
+  /* Celular: duas linhas ("EXPERIÊNCIAS PARA / VIVER SEM PRESSA."), um pouco menor para caber sem cortar a partir de 360 px. */
+  .lifestyleTitle { max-width: none; font-size: calc(var(--text-display) * .92); }
+  .lifestyleAction { margin-top: 2rem; padding-inline: 1rem; letter-spacing: .08em; white-space: nowrap; }
   .faqGrid { gap: 3rem; }
   .final { height: 78svh; min-height: 620px; }
   .finalScrim {

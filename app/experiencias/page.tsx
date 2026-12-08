@@ -46,7 +46,7 @@ export default function ExperiencesPage() {
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <Header />
     <main id="conteudo">
-      <Hero image="rooftop3" mobileImage="rooftop2" eyebrow={null} titleLines={copy.hero.titleLines} scroll={{ label: copy.hero.scroll, href: "#apresentacao" }} variant="banner" />
+      <Hero image="experiencesBanner" mobileImage="experiencesBannerMobile" eyebrow={null} titleLines={copy.hero.titleLines} scroll={{ label: copy.hero.scroll, href: "#apresentacao" }} variant="banner" />
 
       {/* 1 · The idea: the title in capitals (the hero's voice) and two short paragraphs, centred and wide */}
       <section id="apresentacao" className={`${styles.section} ${styles.intro}`} aria-labelledby="intro-title">

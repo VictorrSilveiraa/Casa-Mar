@@ -20,3 +20,11 @@ for (const [file, name, side] of copies) {
   await sharp(resolve(root, file)).rotate().resize({ width: side, height: side, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 90, mozjpeg: true }).toFile(target);
   console.log(target);
 }
+
+// Banner (08/12/2026): "BANNER EXPERIENCIAS.jpg", the courtyard at dusk. Desktop 3:2 at 3200 px ("hd"); phones get a 3:4 crop
+// (the house, the pergola and the edge of the pool) so the title never sits on a stretched or squeezed frame.
+const banner = "BANNER EXPERIENCIAS.jpg";
+const photo = () => sharp(resolve(root, banner)).rotate();
+await photo().resize({ width: 3200, withoutEnlargement: true }).jpeg({ quality: 92, mozjpeg: true }).toFile(resolve(output, "casa-praiamar-experiencias-banner-hd.jpg"));
+await photo().extract({ left: 1700, top: 0, width: 2973, height: 3964 }).resize({ width: 1440, height: 1920 }).jpeg({ quality: 92, mozjpeg: true }).toFile(resolve(output, "casa-praiamar-experiencias-banner-mobile-hd.jpg"));
+console.log("banner ok");
