@@ -95,7 +95,6 @@ export const content = {
   },
   lifestyle: {
     title: "Experiências para viver sem pressa.",
-    description: "Entre o mar, a piscina e os espaços da casa, cada momento convida a desacelerar e aproveitar a companhia de quem importa.",
     action: "Conheça nossas experiências",
   },
   location: {

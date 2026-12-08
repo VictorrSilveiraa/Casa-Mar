@@ -45,12 +45,11 @@
 
 .lifestyle { --color-copy: rgb(245 243 238 / 0.86); position: relative; min-height: 680px; height: 82svh; max-height: 900px; overflow: hidden; background: var(--color-ink); color: var(--color-background); }
 .lifestyleImage, .lifestyleScrim { position: absolute; inset: 0; }
-.lifestyleScrim { z-index: 1; background: linear-gradient(90deg, rgb(9 13 10 / .82) 0%, rgb(9 13 10 / .62) 34%, rgb(9 13 10 / .2) 68%, rgb(9 13 10 / .16) 100%), linear-gradient(0deg, rgb(9 13 10 / .28), transparent 45%); }
-.lifestyleInner { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
-.lifestyleCopy { max-width: 650px; }
-.lifestyleCopy :global(h2) { max-width: 650px; color: var(--color-background); }
-.lifestyleDescription { max-width: 46ch; margin: 2rem 0 0; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); }
-.lifestyleAction { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; margin-top: 2.25rem; padding: .75rem 1.25rem; border: 1px solid var(--color-background); background: var(--color-background); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; }
+/* Experiências (08/12/2026, owner): foto do banner da página, título central em caixa alta (voz do hero) e só o botão. */
+.lifestyleScrim { z-index: 1; background: radial-gradient(ellipse 60% 46% at 50% 50%, rgb(9 13 10 / .34), rgb(9 13 10 / 0) 100%), linear-gradient(to bottom, rgb(9 13 10 / .36) 0%, rgb(9 13 10 / .2) 50%, rgb(9 13 10 / .5) 100%); }
+.lifestyleInner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.lifestyleTitle { max-width: 22ch; margin: 0; color: var(--color-white); font-family: var(--font-display); font-size: var(--text-display); font-weight: 300; line-height: var(--leading-heading); letter-spacing: 0; text-align: center; text-transform: uppercase; text-wrap: balance; text-shadow: 0 2px 30px rgb(14 18 15 / .35); font-optical-sizing: auto; }
+.lifestyleAction { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; margin-top: clamp(2.25rem, 5vh, 3.25rem); padding: .75rem 1.25rem; border: 1px solid var(--color-background); background: var(--color-background); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; }
 
 .lifestyle :focus-visible { outline-color: var(--color-background); }
 
@@ -100,11 +99,8 @@
   .hospitalityImage { height: 88vw; max-height: 600px; }
   .hospitalityCopy .paragraphs { margin-top: 2.5rem; padding-top: 2rem; }
   .lifestyle { min-height: 620px; height: 78svh; max-height: 760px; }
-  .lifestyleScrim { background: linear-gradient(0deg, rgb(9 13 10 / .86) 0%, rgb(9 13 10 / .58) 48%, rgb(9 13 10 / .16) 82%, rgb(9 13 10 / .1) 100%); }
-  .lifestyleInner { align-items: flex-end; }
-  .lifestyleCopy { width: 100%; padding-bottom: clamp(4rem, 12vw, 6rem); }
-  .lifestyleDescription { margin-top: 1.5rem; }
-  .lifestyleAction { width: 100%; margin-top: 2rem; }
+  .lifestyleTitle { max-width: 11ch; }
+  .lifestyleAction { margin-top: 2rem; }
   .faqGrid { gap: 3rem; }
   .final { height: 78svh; min-height: 620px; }
   .finalScrim {

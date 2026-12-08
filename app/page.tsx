@@ -85,14 +85,11 @@ export default function Home() {
       </section>
 
       <section id="experiencias" className={styles.lifestyle} aria-labelledby="lifestyle-title">
-        <div className={styles.lifestyleImage} data-reveal="window"><ResponsiveImage image="dusk" sizes="100vw" /></div>
+        <div className={styles.lifestyleImage} data-reveal="window"><ResponsiveImage image="rooftop3" mobileImage="rooftop2" sizes="100vw" /></div>
         <div className={styles.lifestyleScrim} aria-hidden="true" />
         <div className={`${styles.container} ${styles.lifestyleInner}`}>
-          <div className={styles.lifestyleCopy}>
-            <SectionHeading id="lifestyle-title" title={content.lifestyle.title} />
-            <p className={styles.lifestyleDescription} data-reveal="fade" style={{ "--reveal-delay": "250ms" } as React.CSSProperties}>{content.lifestyle.description}</p>
-            <div data-reveal="fade" style={{ "--reveal-delay": "360ms" } as React.CSSProperties}><Link href="/experiencias" className={styles.lifestyleAction} data-fill>{content.lifestyle.action}</Link></div>
-          </div>
+          <h2 id="lifestyle-title" className={styles.lifestyleTitle} data-reveal="lines">{content.lifestyle.title}</h2>
+          <div data-reveal="fade" style={{ "--reveal-delay": "520ms" } as React.CSSProperties}><Link href="/experiencias" className={styles.lifestyleAction} data-fill>{content.lifestyle.action}</Link></div>
         </div>
       </section>
 
