@@ -3,20 +3,42 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { content } from "@/lib/content";
+import { brandAssets } from "@/lib/brand";
+import { routeLinks } from "@/lib/location";
+import { siteConfig } from "@/lib/site.config";
+import { trackEvent } from "@/lib/analytics";
+import { LocationGlyph } from "./LocationIcons";
 import { ReserveLink } from "./ReserveLink";
 import styles from "./Footer.module.css";
 
 const copy = content.footer;
+const symbol = brandAssets.footer.symbol;
 const STACK_QUERY = "(max-width: 900px)";
+const instagramHandle: string = siteConfig.instagramHandle;
+const instagram = instagramHandle
+  ? `https://www.instagram.com/${instagramHandle.replace(/^@/, "")}`
+  : "";
 
+/**
+ * Rodapé (08/12/2026). Três comportamentos, todos ligados aqui:
+ * 1. Gavetas: no celular os grupos fecham (um aberto por vez); na tela larga ficam abertos e sem clique.
+ * 2. Revelação por baixo: quando o rodapé cabe na tela, ele fica preso ao pé da janela, atrás do <main>,
+ *    e a página sobe descobrindo-o (body[data-footer-under]). --reveal (0 → 1) guia a profundidade.
+ * 3. Entrada: na primeira vez que o rodapé aparece, os blocos sobem em sequência e as letras de PRAIAMAR nascem da base.
+ */
 export function Footer() {
   const footerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const footer = footerRef.current;
     if (!footer) return;
+    const body = document.body;
+    const main = footer.previousElementSibling instanceof HTMLElement && footer.previousElementSibling.tagName === "MAIN"
+      ? footer.previousElementSibling
+      : null;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // Desktop: todos os grupos abertos e sem gaveta. Celular: gavetas fechadas, uma por vez.
+    // 1. Gavetas
     const drawers = Array.from(footer.querySelectorAll<HTMLDetailsElement>("details[data-drawer]"));
     const stack = window.matchMedia(STACK_QUERY);
     const syncDrawers = () => {
@@ -26,7 +48,6 @@ export function Footer() {
           drawer.setAttribute("name", "footer-drawer");
           drawer.open = false;
           summary?.removeAttribute("tabindex");
-          summary?.removeAttribute("aria-hidden");
         } else {
           drawer.removeAttribute("name");
           drawer.open = true;
@@ -36,20 +57,49 @@ export function Footer() {
     };
     syncDrawers();
     stack.addEventListener("change", syncDrawers);
-    // Em tela larga a gaveta não fecha: o clique no título é ignorado.
     const keepOpen = (event: Event) => { if (!stack.matches) event.preventDefault(); };
     drawers.forEach((drawer) => drawer.querySelector("summary")?.addEventListener("click", keepOpen));
 
+    // 2. Revelação por baixo (só se o rodapé inteiro cabe na janela; senão segue o fluxo normal)
+    let under = false;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      if (!main) return;
+      const height = footer.offsetHeight;
+      const distance = window.innerHeight - main.getBoundingClientRect().bottom;
+      const progress = Math.min(1, Math.max(0, distance / height));
+      footer.style.setProperty("--reveal", progress.toFixed(3));
+      if (progress > 0.3 && footer.dataset.visible !== "true") footer.dataset.visible = "true";
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    const syncUnder = () => {
+      const fits = Boolean(main) && footer.offsetHeight <= window.innerHeight;
+      if (fits !== under) {
+        under = fits;
+        footer.dataset.under = fits ? "on" : "off";
+        if (fits) body.dataset.footerUnder = "on";
+        else delete body.dataset.footerUnder;
+      }
+      onScroll();
+    };
+    syncUnder();
+    const resize = new ResizeObserver(syncUnder);
+    resize.observe(footer);
+    window.addEventListener("resize", syncUnder);
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    // 3. Entrada (o fluxo normal, sem revelação por baixo, também a dispara)
     let observer: IntersectionObserver | undefined;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!reduce.matches) {
       footer.dataset.motion = "ready";
       observer = new IntersectionObserver(
         ([entry]) => {
           if (!entry.isIntersecting) return;
-          footer.dataset.visible = "true";
-          observer?.disconnect();
+          if (!under) footer.dataset.visible = "true";
+          if (footer.dataset.visible === "true") observer?.disconnect();
         },
-        { threshold: 0.08 },
+        { threshold: [0.15, 0.4] },
       );
       observer.observe(footer);
     }
@@ -57,22 +107,33 @@ export function Footer() {
     return () => {
       stack.removeEventListener("change", syncDrawers);
       drawers.forEach((drawer) => drawer.querySelector("summary")?.removeEventListener("click", keepOpen));
+      resize.disconnect();
+      window.removeEventListener("resize", syncUnder);
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
       observer?.disconnect();
+      delete body.dataset.footerUnder;
     };
   }, []);
 
   return (
     <footer id="rodape" className={styles.footer} ref={footerRef}>
-      <div className={styles.inner}>
-        <div className={styles.info} data-footer-info>
-          <div className={styles.identity}>
-            <Link className={styles.brand} href="/#topo">{copy.brand}</Link>
+      <div className={styles.stage}>
+        <div className={styles.inner}>
+          <div className={styles.identity} data-footer-item style={{ "--i": 0 } as React.CSSProperties}>
+            <Link className={styles.symbol} href="/#topo" aria-label={copy.symbolLabel}>
+              <picture>
+                <source srcSet={symbol.avif} type="image/avif" />
+                <source srcSet={symbol.webp} type="image/webp" />
+                <img src={symbol.webp} alt="" width={symbol.crop.width} height={symbol.crop.height} loading="lazy" decoding="async" />
+              </picture>
+            </Link>
             <p className={styles.statement}>{copy.statement}</p>
           </div>
 
           <nav className={styles.groups} aria-label="Navegação do rodapé">
-            {copy.groups.map((group) => (
-              <details key={group.id} className={styles.group} data-drawer open>
+            {copy.groups.map((group, index) => (
+              <details key={group.id} className={styles.group} data-drawer data-footer-item style={{ "--i": index + 1 } as React.CSSProperties} open>
                 <summary className={styles.summary}>
                   <span>{group.label}</span>
                   <span className={styles.mark} aria-hidden="true" />
@@ -86,13 +147,31 @@ export function Footer() {
             ))}
           </nav>
 
-          <details className={`${styles.group} ${styles.contact}`} data-drawer open>
+          <details className={`${styles.group} ${styles.contact}`} data-drawer data-footer-item style={{ "--i": 3 } as React.CSSProperties} open>
             <summary className={styles.summary}>
               <span>{copy.contact.label}</span>
               <span className={styles.mark} aria-hidden="true" />
             </summary>
             <div className={styles.contactBody}>
-              <p className={styles.location}>{copy.contact.location}</p>
+              <p className={styles.place}>
+                {copy.contact.place.map((line) => <span key={line}>{line}</span>)}
+              </p>
+              <ul className={styles.list} data-quiet>
+                <li>
+                  <a href={routeLinks.googleMaps} target="_blank" rel="noopener noreferrer" data-underline data-nudge="diagonal" onClick={() => trackEvent("route_click", { app: "google_maps", source: "footer" })}>
+                    {copy.contact.directions}
+                    <span className={styles.arrow} data-icon><LocationGlyph name="arrow" /></span>
+                  </a>
+                </li>
+                {instagram && (
+                  <li>
+                    <a href={instagram} target="_blank" rel="noopener noreferrer" data-underline data-nudge="diagonal">
+                      {copy.contact.instagram}
+                      <span className={styles.arrow} data-icon><LocationGlyph name="arrow" /></span>
+                    </a>
+                  </li>
+                )}
+              </ul>
               <ReserveLink className={styles.action} source="footer" fill="invert">
                 {copy.contact.action}
               </ReserveLink>
@@ -100,19 +179,17 @@ export function Footer() {
           </details>
         </div>
 
-        <div className={styles.base} data-footer-base>
-          <p>{copy.base.place}</p>
-          <Link href="/#topo" data-underline>
-            {copy.base.top}
-          </Link>
+        <div className={styles.wordmarkFrame} aria-hidden="true">
+          <p className={styles.wordmark}>
+            <span className={styles.letters}>
+              {Array.from(copy.wordmark).map((letter, index) => (
+                <span key={index} className={styles.letter} style={{ "--i": index } as React.CSSProperties}>{letter}</span>
+              ))}
+            </span>
+          </p>
         </div>
       </div>
-
-      <div className={styles.wordmarkFrame}>
-        <Link className={styles.wordmark} href="/#topo" aria-label="Casa Praiamar — voltar ao início" data-footer-wordmark>
-          {copy.wordmark}
-        </Link>
-      </div>
+      <div className={styles.shade} aria-hidden="true" />
     </footer>
   );
 }

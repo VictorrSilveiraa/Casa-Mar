@@ -13,6 +13,15 @@ export const brandAssets = {
       webp: "/brand/praiamar-solid.webp",
     },
   },
+  /** Footer mark (08/12/2026): only the symbol (sun, house, waves); the name already closes the footer in large letters. */
+  footer: {
+    symbol: {
+      source: "assets/brand/praiamar-white-original.png",
+      crop: { left: 105, top: 456, width: 162, height: 168 },
+      avif: "/brand/praiamar-symbol.avif",
+      webp: "/brand/praiamar-symbol.webp",
+    },
+  },
   /** Sunrise loader parts, cut in horizontal bands from the official white logo (gaps between bands are empty). */
   loader: {
     source: "assets/brand/praiamar-white-original.png",

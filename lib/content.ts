@@ -523,9 +523,13 @@ export const content = {
     paragraphs: ["Sua próxima boa lembrança pode começar aqui."],
     action: "Consulte sua estadia",
   },
-  /** Rodapé (08/12/2026): identidade, grupos de links (gaveta no celular), contato, base de assinatura e marca grande. */
+  /**
+   * Rodapé (08/12/2026, refeito a pedido do proprietário): símbolo da marca e a frase à esquerda, dois grupos
+   * de links e o contato à direita, e o nome PRAIAMAR de ponta a ponta. Sem barra de assinatura.
+   * No celular os grupos viram gavetas. Como chegar usa a posição confirmada (lib/location.ts).
+   */
   footer: {
-    brand: "CASA PRAIAMAR",
+    symbolLabel: "Casa Praiamar — voltar ao início",
     statement: "O privilégio de viver sem pressa.",
     wordmark: "PRAIAMAR",
     groups: [
@@ -543,9 +547,9 @@ export const content = {
         id: "explore",
         label: "Explore",
         links: [
+          { label: "Diferenciais", href: "/#diferenciais" },
           { label: "Kitesurfing", href: "/#kitesurfing" },
           { label: "Localização", href: "/#localizacao" },
-          { label: "Diferenciais", href: "/#diferenciais" },
           { label: "Perguntas frequentes", href: "/#informacoes" },
         ],
       },
@@ -553,12 +557,10 @@ export const content = {
     contact: {
       id: "contato",
       label: "Contato",
-      location: "Praia de Arpoeiras — Acaraú, Ceará",
+      place: ["Praia de Arpoeiras", "Acaraú, Ceará"],
+      directions: "Como chegar",
+      instagram: "Instagram",
       action: "Consultar estadia",
-    },
-    base: {
-      place: "Frente ao mar · Acaraú, Ceará",
-      top: "Voltar ao topo",
     },
   },
 } as const;

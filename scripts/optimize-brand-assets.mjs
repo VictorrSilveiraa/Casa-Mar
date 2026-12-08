@@ -15,6 +15,13 @@ for (const [name, asset] of Object.entries(brandAssets.header)) {
   console.log(`praiamar-${name}: AVIF and WebP`);
 }
 
+for (const [name, asset] of Object.entries(brandAssets.footer)) {
+  const pipeline = sharp(resolve(root, asset.source)).extract(asset.crop).resize({ width: 192 });
+  await pipeline.clone().avif({ quality: 62, effort: 5 }).toFile(resolve(output, `praiamar-${name}.avif`));
+  await pipeline.clone().webp({ quality: 86, effort: 5 }).toFile(resolve(output, `praiamar-${name}.webp`));
+  console.log(`praiamar-${name}: AVIF and WebP`);
+}
+
 // Loader art is inlined as data URIs in a CSS module: it paints with the first frame (CSS is render-blocking)
 // without a network request and without adding weight to the JavaScript bundle.
 const loader = brandAssets.loader;

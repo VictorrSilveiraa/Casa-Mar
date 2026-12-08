@@ -61,7 +61,7 @@
 .finalImage, .finalScrim { position: absolute; inset: 0; }
 .finalScrim {
   background:
-    linear-gradient(to top, var(--color-ink) 0%, rgb(35 40 36 / .94) 6%, rgb(35 40 36 / .68) 15%, rgb(35 40 36 / .24) 27%, transparent 42%),
+    linear-gradient(to top, rgb(35 40 36 / .5) 0%, rgb(35 40 36 / .18) 14%, transparent 30%),
     rgb(0 0 0 / .44);
 }
 .finalCopy { position: relative; z-index: 1; max-width: 56rem; padding: 4rem var(--gutter); }
@@ -104,7 +104,7 @@
   .final { height: 78svh; min-height: 620px; }
   .finalScrim {
     background:
-      linear-gradient(to top, var(--color-ink) 0%, rgb(35 40 36 / .94) 8%, rgb(35 40 36 / .68) 20%, rgb(35 40 36 / .24) 35%, transparent 52%),
+      linear-gradient(to top, rgb(35 40 36 / .5) 0%, rgb(35 40 36 / .18) 14%, transparent 30%),
       rgb(0 0 0 / .46);
   }
 }

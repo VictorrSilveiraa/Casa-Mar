@@ -61,6 +61,8 @@ Regras de composição que acompanham a escala:
 - **Parágrafos:** `text-wrap: pretty` (evita palavra sozinha na última linha).
 - **Breakpoint de entrelinha e espaçamentos:** 900px (só ajustes de entrelinha e layout; tamanhos são fluidos).
 
+Em 08/12/2026, a pedido do proprietário, o rodapé usa: frase de assinatura no papel Display L (Newsreader 300, `--text-h2`); títulos dos grupos (A casa, Explore, Contato) em Urbanist **500**, `--text-label`, MAIÚSCULAS com espaçamento **0.1em** (mais juntos e com mais peso que o overline); e o nome PRAIAMAR em Newsreader 300 com tamanho calculado pela largura da tela (marca, fora da escala).
+
 Em 05/12/2026, a pedido do proprietário, o corpo passou a 18px no desktop (era 19px, teto 20px); o mobile segue em 17px.
 
 As tabelas antigas por elemento (cabeçalho, hero, barra de reserva) foram substituídas por esta escala; a barra de reserva não existe mais (ver `AGENTS.md` §10).
