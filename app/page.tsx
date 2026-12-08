@@ -91,7 +91,7 @@ export default function Home() {
           <div className={styles.lifestyleCopy}>
             <SectionHeading id="lifestyle-title" title={content.lifestyle.title} />
             <p className={styles.lifestyleDescription} data-reveal="fade" style={{ "--reveal-delay": "250ms" } as React.CSSProperties}>{content.lifestyle.description}</p>
-            <div data-reveal="fade" style={{ "--reveal-delay": "360ms" } as React.CSSProperties}><Link href="/ambientes" className={styles.lifestyleAction} data-fill>{content.lifestyle.action}</Link></div>
+            <div data-reveal="fade" style={{ "--reveal-delay": "360ms" } as React.CSSProperties}><Link href="/experiencias" className={styles.lifestyleAction} data-fill>{content.lifestyle.action}</Link></div>
           </div>
         </div>
       </section>

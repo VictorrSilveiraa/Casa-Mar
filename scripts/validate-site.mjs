@@ -162,7 +162,7 @@ for (const width of widths) {
   assert.equal(await page.locator("#experiencias").count(), 1);
   assert.equal(await page.locator("#experiencias img:not(dialog img)").count(), 1);
   assert.equal(await page.locator("#experiencias h2").textContent(), "Experiências para viver sem pressa.");
-  assert.equal(await page.locator('#experiencias a[href="/ambientes"]').textContent(), "Conheça nossas experiências");
+  assert.equal(await page.locator('#experiencias a[href="/experiencias"]').textContent(), "Conheça nossas experiências");
   assert.equal(await page.getByText("A ARTE DE VIVER SEM PRESSA", { exact: true }).count(), 0);
   // Location (26/11/2026): title without eyebrow, nearby points, OpenFreeMap map centred on the house, and the "Como chegar" dialog.
   assert.equal(await page.locator('#localizacao [class*="eyebrow"]').count(), 0, "Location has no eyebrow (owner, 26/11/2026)");
@@ -342,7 +342,7 @@ for (const width of widths) {
         '#a-casa a[href="/quem-somos"]',
         '#suites a[href="/suites"]',
         '#ambientes a[href="/ambientes"]',
-        '#experiencias a[href="/ambientes"]',
+        '#experiencias a[href="/experiencias"]',
         '#localizacao button[aria-haspopup="dialog"]',
         '#informacoes a[data-reserve]',
         'main section:last-of-type a[data-reserve]',
@@ -666,6 +666,39 @@ for (const width of [1440, 390]) {
   await about.close();
 }
 console.log("Quem somos page: link from the home, chapters, location and layout: PASS");
+
+// Experiências (08/12/2026): reached from "Conheça nossas experiências"; banner, the idea, a day in four moments, at the table,
+// together and the invitation; every photo has an alt text and nothing scrolls sideways.
+{
+  const start = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const startPage = await start.newPage();
+  await startPage.goto(baseUrl);
+  await introDone(startPage);
+  await startPage.locator('#experiencias a[href="/experiencias"]').click();
+  await startPage.waitForURL("**/experiencias");
+  assert.equal(await startPage.locator("h1").count(), 1);
+  await start.close();
+}
+for (const width of [1440, 390]) {
+  const exp = await browser.newContext({ viewport: { width, height: width < 768 ? 844 : 900 } });
+  const expPage = await exp.newPage();
+  const expErrors = [];
+  expPage.on("pageerror", (error) => expErrors.push(error.message));
+  expPage.on("console", (msg) => { if (msg.type() === "error") expErrors.push(msg.text()); });
+  await expPage.goto(`${baseUrl}/experiencias`, { waitUntil: "networkidle" });
+  await introDone(expPage);
+  assert.equal((await expPage.locator("h1").textContent())?.trim(), "Experiências");
+  const sectionIds = await expPage.locator("main > section[id]").evaluateAll((sections) => sections.map((section) => section.id));
+  assert.deepEqual(sectionIds, ["topo", "apresentacao", "um-dia", "a-mesa", "estar-juntos"]);
+  assert.equal(await expPage.locator("#um-dia li h3").count(), 4, "A day in four moments");
+  assert.equal(await expPage.locator('main img:not([alt]), main img[alt=""]').count(), 0, "Every photo has an alt text");
+  assert.equal(await expPage.locator("main section:last-of-type a[data-reserve]").count(), 1, "The page closes with the invitation");
+  await sweep(expPage);
+  assert.equal(await expPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `${width}px /experiencias must not scroll sideways`);
+  assert.deepEqual(expErrors, []);
+  await exp.close();
+}
+console.log("Experiências page: link from the home, four parts and layout: PASS");
 
 // Route search (Geoapify via /api/geo): without a key the server says "not configured"...
 const geoProbe = await fetch(`${baseUrl}/api/geo/autocomplete?text=`).then((response) => response.json());

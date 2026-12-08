@@ -7,6 +7,7 @@ export const content = {
     { label: "Quem somos", href: "/quem-somos" },
     { label: "Suítes", href: "/suites" },
     { label: "Ambientes", href: "/ambientes" },
+    { label: "Experiências", href: "/experiencias" },
     { label: "Localização", href: "/#localizacao" },
   ],
   /** Site menu (02/12/2026): MENU at the left of the header, logo in the centre, panel that opens from the corner. */
@@ -22,7 +23,7 @@ export const content = {
       { label: "Quem somos", href: "/quem-somos" },
       { label: "Suítes", href: "/suites" },
       { label: "Ambientes", href: "/ambientes" },
-      { label: "Experiências", href: "/#experiencias" },
+      { label: "Experiências", href: "/experiencias" },
       { label: "Localização", href: "/#localizacao" },
     ],
     secondaryLabel: "Mais",
@@ -432,6 +433,88 @@ export const content = {
       environments: "Conheça os ambientes",
     },
   },
+  /**
+   * Página de experiências (08/12/2026, pedido do proprietário): o que a casa oferece para viver, não uma lista de serviços.
+   * Quatro partes (abertura, um dia na casa, à mesa, estar juntos) e o convite final. Só fatos confirmados: ambientes reais,
+   * equipe incluída, seis suítes iguais, até 24 hóspedes; alimentos e bebidas não incluídos. Sem roteiros, passeios ou serviços
+   * que o proprietário não informou. A seção do mar e do kitesurf fica para depois (pedido do proprietário).
+   */
+  experiencesPage: {
+    metadata: {
+      title: "Experiências | Casa Praiamar, Praia de Arpoeiras (CE)",
+      description: "Dias sem pressa na Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): manhãs no deck, tardes na piscina, o pôr do sol no rooftop e a mesa reunida na cozinha gourmet.",
+    },
+    hero: { titleLines: ["Experiências"], scroll: "Rolar para a próxima seção" },
+    intro: {
+      label: "Viver sem pressa",
+      title: "O luxo de não ter nada marcado.",
+      paragraphs: [
+        "Na Casa Praiamar, a experiência não vem em roteiro. Vem do mar logo depois do jardim, da brisa que não para e da mesa que reúne todo mundo no fim do dia.",
+        "Cada um encontra o seu ritmo. A casa acompanha.",
+      ],
+    },
+    /** Um dia na casa: quatro momentos, cada um com uma foto real do ambiente em que acontece. */
+    day: {
+      title: "Um dia na casa.",
+      description: "Da primeira luz à última conversa, os espaços da Praiamar acompanham o dia.",
+      moments: [
+        {
+          time: "Manhã",
+          title: "O dia começa devagar.",
+          text: "Sob o pergolado do deck, a rede e os sofás esperam os primeiros a acordar, com o mar logo depois do jardim.",
+          image: "aboutPergola",
+        },
+        {
+          time: "Tarde",
+          title: "Sol, água e sombra.",
+          text: "A piscina entre o jardim e as suítes, as espreguiçadeiras no gramado frente ao mar e os kites cruzando o horizonte de Arpoeiras.",
+          image: "piscina3",
+        },
+        {
+          time: "Fim de tarde",
+          title: "O pôr do sol, do alto.",
+          text: "No rooftop, o grupo se reúne para ver o dia terminar sobre o mar. Ninguém precisa combinar: todo mundo sobe.",
+          image: "rooftop4",
+        },
+        {
+          time: "Noite",
+          title: "A casa se acende.",
+          text: "A piscina iluminada, as portas da cozinha abertas para o jardim e uma conversa que não tem hora para acabar.",
+          image: "piscina6",
+        },
+      ],
+    },
+    table: {
+      label: "À mesa",
+      title: "A cozinha é o centro da casa.",
+      paragraphs: [
+        "Climatizada e aberta para o jardim, a cozinha gourmet é onde o grupo se encontra: na mesa longa de madeira, sob as luminárias de fibra natural, ou na sala integrada, sem se afastar de quem cozinha.",
+        "A cozinheira está incluída na hospedagem. Vocês escolhem o que vai à mesa; ela cuida do preparo.",
+        "Quando o dia pede ar livre, a mesa e a churrasqueira do deck esperam sob o pergolado.",
+      ],
+      details: ["Cozinha gourmet climatizada", "Cozinheira incluída", "Churrasqueira no deck"],
+      note: "Alimentos e bebidas não estão incluídos na hospedagem.",
+      images: ["cozinha9", "deck2"],
+    },
+    together: {
+      label: "Estar juntos",
+      title: "Espaço para todos, um canto para cada um.",
+      paragraphs: [
+        "Seis suítes iguais, climatizadas e com vista para o mar: ninguém fica com o quarto pior, e todos têm para onde se recolher.",
+        "Os ambientes sociais se abrem para o jardim, e o grupo fica junto sem ficar apertado. Enquanto isso, a equipe cuida da casa: cozinheira, camareira e segurança noturna.",
+      ],
+      facts: [
+        { value: "24", label: "Hóspedes na casa" },
+        { value: "06", label: "Suítes iguais" },
+      ],
+      image: "vistaMar7",
+    },
+    final: {
+      title: "Sua estadia começa por aqui.",
+      action: "Consultar estadia",
+      environments: "Conheça os ambientes",
+    },
+  },
   final: {
     eyebrow: "SEU PRÓXIMO REFÚGIO À BEIRA-MAR",
     title: "Os melhores momentos merecem um lugar especial.",
@@ -452,6 +535,7 @@ export const content = {
       { label: "Quem somos", href: "/quem-somos" },
       { label: "Suítes", href: "/suites" },
       { label: "Ambientes", href: "/ambientes" },
+      { label: "Experiências", href: "/experiencias" },
       { label: "Localização", href: "/#localizacao" },
     ],
   },

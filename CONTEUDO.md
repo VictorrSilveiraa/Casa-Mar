@@ -20,7 +20,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 - **Barra:** MENU (vira FECHAR com o painel aberto) · logo (volta ao início) · Reservar → link único de reserva (`lib/contact.ts`)
 - **Painel — sobretítulo:** PRAIA DE ARPOEIRAS · ACARAÚ, CE
-- **Links principais (Newsreader 300):** Quem somos → `/quem-somos` (página própria, 07/12/2026; substitui "A Casa") · Suítes → `/suites` (página própria, 03/12/2026) · Ambientes → `/ambientes` (página própria, 04/12/2026) · Experiências → `#experiencias` · Localização → `#localizacao`
+- **Links principais (Newsreader 300):** Quem somos → `/quem-somos` (página própria, 07/12/2026; substitui "A Casa") · Suítes → `/suites` (página própria, 03/12/2026) · Ambientes → `/ambientes` (página própria, 04/12/2026) · Experiências → `/experiencias` (página própria, 08/12/2026) · Localização → `#localizacao`
 - **Links menores:** Diferenciais → `#diferenciais` · Hospitalidade → `#hospitalidade` · Perguntas frequentes → `#informacoes` · Reservar → link único de reserva
 - **Fotos:** Quem somos (fachada ao entardecer) → `/quem-somos` · Ambientes (piscina à noite) → `/ambientes`
 - **Assinatura (só desktop):** CASA PRAIAMAR · O privilégio de viver sem pressa.
@@ -271,3 +271,28 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 - **Localização** (`#localizacao`): a mesma seção da página inicial (mapa, pontos próximos, Como chegar), na parte de baixo, como pedido.
 - **Convite** (fundo areia): CASA PRAIAMAR · *Sua estadia começa por aqui.* · Fale com nossa equipe para consultar datas e condições. · Consultar estadia (link único de reserva) · Conheça os ambientes → `/ambientes` · Voltar para a casa
 - **Foto deixada de fora:** `LARI-02238` (capim desfocado em primeiro plano e a mesma fachada de `LARI-02131`).
+
+## Página Experiências — `/experiencias`
+
+> Criada em 08/12/2026 a pedido do proprietário: o que é viver a estadia, contado pelos ambientes reais. Aberta por "Conheça nossas experiências" (seção `#experiencias` da home), por "Experiências" no menu e no rodapé. Textos em `lib/content.ts` (`experiencesPage`); só fotos já existentes. **Redação nova, aguarda revisão.** Só fatos confirmados; sem roteiros, passeios, serviços extras ou cardápio. A seção do mar e do kitesurf (e a dos arredores) fica para uma segunda etapa.
+
+- **Banner:** rooftop ao pôr do sol com kites (`rooftop (3)`; `rooftop (2)` vertical no mobile). H1 (MAIÚSCULAS): Experiências · scroll → `#apresentacao`
+- **Abertura** (`#apresentacao`, centralizada): VIVER SEM PRESSA · *O luxo de não ter nada marcado.*
+  - Na Casa Praiamar, a experiência não vem em roteiro. Vem do mar logo depois do jardim, da brisa que não para e da mesa que reúne todo mundo no fim do dia.
+  - Cada um encontra o seu ritmo. A casa acompanha.
+- **Um dia na casa** (`#um-dia`): *Um dia na casa.* · Da primeira luz à última conversa, os espaços da Praiamar acompanham o dia.
+  - 01 Manhã — *O dia começa devagar.* Sob o pergolado do deck, a rede e os sofás esperam os primeiros a acordar, com o mar logo depois do jardim. (`LARI-01623`)
+  - 02 Tarde — *Sol, água e sombra.* A piscina entre o jardim e as suítes, as espreguiçadeiras no gramado frente ao mar e os kites cruzando o horizonte de Arpoeiras. (`piscina (3)`)
+  - 03 Fim de tarde — *O pôr do sol, do alto.* No rooftop, o grupo se reúne para ver o dia terminar sobre o mar. Ninguém precisa combinar: todo mundo sobe. (`rooftop (4)`)
+  - 04 Noite — *A casa se acende.* A piscina iluminada, as portas da cozinha abertas para o jardim e uma conversa que não tem hora para acabar. (`piscina (6)`)
+- **À mesa** (`#a-mesa`): *A cozinha é o centro da casa.* (fotos `cozinha gurmet (9)` e `deck (2)`)
+  - Climatizada e aberta para o jardim, a cozinha gourmet é onde o grupo se encontra: na mesa longa de madeira, sob as luminárias de fibra natural, ou na sala integrada, sem se afastar de quem cozinha.
+  - A cozinheira está incluída na hospedagem. Vocês escolhem o que vai à mesa; ela cuida do preparo.
+  - Quando o dia pede ar livre, a mesa e a churrasqueira do deck esperam sob o pergolado.
+  - Destaques: Cozinha gourmet climatizada · Cozinheira incluída · Churrasqueira no deck
+  - Nota: Alimentos e bebidas não estão incluídos na hospedagem.
+- **Estar juntos** (`#estar-juntos`, fundo oliva): *Espaço para todos, um canto para cada um.* (foto larga `vista mar (7)`)
+  - Seis suítes iguais, climatizadas e com vista para o mar: ninguém fica com o quarto pior, e todos têm para onde se recolher.
+  - Os ambientes sociais se abrem para o jardim, e o grupo fica junto sem ficar apertado. Enquanto isso, a equipe cuida da casa: cozinheira, camareira e segurança noturna.
+  - Números: 24 Hóspedes na casa · 06 Suítes iguais
+- **Convite:** *Sua estadia começa por aqui.* · Consultar estadia (link único de reserva) · Conheça os ambientes → `/ambientes`

@@ -1,0 +1,101 @@
+/*
+ * Experiências (08/12/2026). Grounds, top to bottom: photo banner · off-white (the idea) · sand (a day in the house) ·
+ * off-white (at the table) · olive-deep (together, then one wide photo) · sand invitation · ink footer.
+ * Type only from the tokens (docs/REGRAS-TIPOGRAFIA.md); terracotta only as the small detail marker.
+ * Breakpoints: 900px (typographic and layout), 480px (small phones).
+ */
+.container { width: min(calc(100% - 2 * var(--gutter)), var(--container)); margin-inline: auto; }
+.section { padding-block: var(--section-y); scroll-margin-top: var(--header-h); }
+.paragraphs { max-width: var(--container-text); }
+.paragraphs p { margin: 0 0 1.25rem; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); text-wrap: pretty; }
+.paragraphs p:last-child { margin-bottom: 0; }
+.title { margin: 0 0 2.25rem; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
+
+/* Overline: LABEL ————, the hairline drawn from the left by the rule reveal. */
+.overline { display: flex; align-items: center; gap: 1rem; margin: 0 0 clamp(1.75rem, 3vw, 2.5rem); color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+.overline::after { content: ""; flex: 1 1 auto; min-width: 2rem; height: 1px; background: currentColor; opacity: .4; }
+/* Centred: a short hairline on each side of the label. */
+.overlineCentred { justify-content: center; }
+.overlineCentred::before { content: ""; flex: 0 0 clamp(2rem, 5vw, 3.5rem); height: 1px; background: currentColor; opacity: .4; }
+.overlineCentred::after { flex: 0 0 clamp(2rem, 5vw, 3.5rem); min-width: 0; }
+
+/* ---- 1 · the idea ---- */
+.introCopy { max-width: 46rem; margin-inline: auto; padding-inline: var(--gutter); text-align: center; }
+.introTitle { margin: 0; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
+.introParagraphs { max-width: 36rem; margin: 2.25rem auto 0; }
+.introParagraphs p { margin: 0 0 1.25rem; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); text-wrap: pretty; }
+.introParagraphs p:last-child { margin-bottom: 0; }
+
+/* ---- 2 · a day in the house ---- */
+.day { background: var(--color-sand); }
+.dayHeading { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 7rem); align-items: end; margin-bottom: clamp(3.5rem, 6vw, 6rem); }
+.dayDescription { max-width: 26rem; margin: 0; justify-self: end; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); text-wrap: pretty; }
+/* Two columns; the second one set lower so the four moments read as a sequence, not a grid of cards. */
+.moments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 6vw, 7rem); row-gap: clamp(4rem, 7vw, 7rem); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 901px) {
+  .moment:nth-child(even) { margin-top: clamp(6rem, 12vw, 12rem); }
+  .moment:nth-child(odd):not(:first-child) { margin-top: calc(-1 * clamp(6rem, 12vw, 12rem)); }
+}
+.momentImage { aspect-ratio: 3 / 2; overflow: hidden; }
+.momentTime { display: flex; align-items: center; gap: 1rem; margin: clamp(1.5rem, 2.4vw, 2.25rem) 0 0; color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.momentTime::after { content: ""; order: 1; flex: 1 1 auto; height: 1px; background: currentColor; opacity: .4; }
+.momentTime span:last-child { order: 2; }
+.momentIndex { color: var(--color-ink); }
+.momentTitle { margin: 1.25rem 0 0; font-family: var(--font-display-regular); font-size: var(--text-h3); font-weight: 400; line-height: var(--leading-highlight); letter-spacing: -.005em; text-wrap: balance; font-optical-sizing: auto; }
+.momentText { max-width: 30rem; margin: .875rem 0 0; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); text-wrap: pretty; }
+
+/* ---- 3 · at the table ---- */
+.tableGrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 8vw, 9rem); align-items: start; }
+/* The text stays in view while the photos beside it pass. */
+.tableText { position: sticky; top: calc(var(--header-h) + 2.5rem); max-width: 31rem; }
+/* Details: three short lines, a small terracotta square before each (decorative marker). */
+.details { display: grid; gap: .875rem; margin: clamp(2rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; }
+.details li { display: flex; align-items: center; gap: 1rem; font-family: var(--font-sans-ui); font-size: var(--text-small); font-weight: 400; line-height: normal; letter-spacing: .03em; }
+.details li::before { content: ""; flex: 0 0 auto; width: .375rem; height: .375rem; background: var(--color-terracotta); }
+/* What is not included, said plainly under a hairline. */
+.note { margin: clamp(2rem, 3vw, 2.5rem) 0 0; padding-top: 1.25rem; border-top: 1px solid var(--color-line); color: var(--color-copy); font-family: var(--font-sans); font-size: var(--text-small); font-weight: 300; line-height: var(--leading-body); letter-spacing: var(--tracking-body); }
+.figures { display: grid; gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+.figure { aspect-ratio: 3 / 2; overflow: hidden; }
+
+/* ---- 4 · together (dark ground: the copy swaps to its inverse tone) ---- */
+.together { --color-copy: var(--color-copy-inverse); background: var(--color-olive-deep); color: var(--color-background); }
+.together .overline { color: var(--color-background); }
+.together :focus-visible { outline-color: var(--color-white); }
+.togetherGrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(3rem, 8vw, 9rem); align-items: start; }
+.togetherGrid .title { max-width: 30rem; margin: 0; }
+/* Facts: one continuous hairline over both, a fine vertical rule between them (same as the suites page). */
+.facts { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 30rem; margin: clamp(2.75rem, 4vw, 3.75rem) 0 0; }
+.facts::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--color-background); opacity: .4; }
+.fact { display: flex; flex-direction: column; padding: clamp(1.5rem, 2.2vw, 2rem) clamp(1rem, 2.5vw, 2rem) 0 0; }
+.fact + .fact { padding-left: clamp(1.25rem, 3vw, 2.5rem); border-left: 1px solid var(--color-line-inverse); }
+.fact dd { order: -1; margin: 0; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; font-variant-numeric: lining-nums; font-optical-sizing: auto; }
+.fact dt { margin-top: .75rem; color: var(--color-copy); font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+.togetherImage { aspect-ratio: 16 / 7; margin-top: clamp(4rem, 7vw, 7rem); overflow: hidden; }
+
+/* ---- 5 · invitation ---- */
+.final { background: var(--color-sand); text-align: center; }
+.finalCopy { max-width: 46rem; margin-inline: auto; padding-inline: var(--gutter); }
+.finalCopy h2 { margin: 0 0 1.75rem; font-family: var(--font-display); font-size: var(--text-h2); font-weight: 300; line-height: var(--leading-heading); letter-spacing: -.02em; text-wrap: balance; font-optical-sizing: auto; }
+.finalActions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; }
+.primary, .secondary { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.6rem; font-size: var(--text-action); line-height: normal; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; }
+.primary { --fill: var(--color-olive-deep); background: var(--color-ink); color: var(--color-background); font-family: var(--font-sans-medium); font-weight: 500; }
+.secondary { border: 1px solid var(--color-ink); color: var(--color-ink); font-family: var(--font-sans); font-weight: 300; }
+
+/* ---- phones and tablets ---- */
+@media (max-width: 900px) {
+  .introParagraphs { margin-top: 1.75rem; }
+  .dayHeading { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+  .dayDescription { justify-self: start; }
+  .moments { grid-template-columns: 1fr; row-gap: 3.5rem; }
+  .momentText { max-width: none; }
+  .tableGrid { grid-template-columns: 1fr; gap: 3rem; }
+  .tableText { position: static; max-width: none; }
+  .title { margin-bottom: 1.75rem; }
+  .figures { gap: 1.25rem; }
+  .togetherGrid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .togetherImage { aspect-ratio: 4 / 3; margin-top: 3.5rem; }
+}
+@media (max-width: 480px) {
+  .finalActions { flex-direction: column; align-items: stretch; }
+  .primary, .secondary { width: 100%; }
+}
