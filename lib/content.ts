@@ -145,7 +145,7 @@ export const content = {
   /**
    * Perguntas frequentes (09/12/2026, pedido do proprietário): título e ação no alto; à esquerda três fotos que se
    * alternam a cada 3 s (pausáveis) e uma frase curta; à direita as perguntas. Fotos só da casa, por chave de lib/images.ts.
-   * A frase (quote) é nova e aguarda revisão do proprietário.
+   * A frase (quote) foi aprovada pelo proprietário em 09/12/2026.
    */
   faq: {
     title: "Tudo o que você precisa saber antes de chegar.",
