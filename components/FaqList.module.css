@@ -1,19 +1,35 @@
-.list { border-top: 1px solid var(--color-line); }
-.list details { border-bottom: 1px solid var(--color-line); }
-.list summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 75px; padding: 1rem 0; cursor: pointer; list-style: none; font-family: var(--font-sans-ui); font-size: var(--text-question); font-weight: 400; line-height: 1.4; letter-spacing: var(--tracking-body); }
+/* FAQ list (09/12/2026): hairline per question drawn by data-reveal="rule" on ::after; round arrow button. */
+.list details:first-child summary { padding-top: 0; min-height: 4.5rem; }
+.list details { position: relative; }
+.list details::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: var(--color-line); pointer-events: none; }
+.list summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 5.5rem; padding: 1.25rem 0; cursor: pointer; list-style: none; font-family: var(--font-sans-ui); font-size: var(--text-question); font-weight: 400; line-height: 1.4; letter-spacing: var(--tracking-body); }
 .list summary::-webkit-details-marker { display: none; }
 .list summary::marker { content: ""; }
-.list p { max-width: 460px; margin: 0 2rem 0 0; padding-bottom: 1.6rem; /* padding, not margin: a margin would escape the animated box and pop in at the end */ font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); }
-.icon { flex: 0 0 18px; width: 18px; height: 18px; position: relative; }
-.icon::before, .icon::after { content: ""; position: absolute; background: var(--color-olive-deep); }
-.icon::before { width: 16px; height: 1px; top: 8px; left: 1px; }
-.icon::after { width: 1px; height: 16px; top: 1px; left: 8px; transition: transform var(--dur-fast); }
-details[open] .icon::after { transform: rotate(90deg); }
+.question { display: block; }
+
+.list p { max-width: 34rem; margin: 0 4.5rem 0 0; padding-bottom: 1.75rem; /* padding, not margin: a margin would escape the animated box and pop in at the end */ font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); letter-spacing: var(--tracking-body); text-wrap: pretty; opacity: 0; translate: 0 -.5rem; transition: opacity 260ms var(--ease-out-strong), translate 300ms var(--ease-out-strong); }
+.list details[open] p { opacity: 1; translate: none; transition-duration: 520ms, 520ms; transition-delay: 90ms; }
+
+/* Round arrow (exception to square corners, owner's request 09/12/2026). Down = closed, up = open. */
+.icon { --fill: var(--color-ink); --fill-ink: var(--color-background); flex: 0 0 auto; display: grid; place-items: center; width: 2.875rem; height: 2.875rem; border: 1px solid rgb(35 40 36 / .42); border-radius: 50%; color: var(--color-ink); }
+.icon svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: rotate 480ms var(--ease-out-strong); }
+.list details[open] .icon svg { rotate: 180deg; }
 
 /* Answers open smoothly where the browser can animate to height:auto; elsewhere they open instantly (spec §7). */
 @supports (interpolate-size: allow-keywords) {
   .list { interpolate-size: allow-keywords; }
-  .list details::details-content { height: 0; overflow: clip; transition: height 300ms var(--ease-out-strong), content-visibility 300ms allow-discrete; }
+  .list details::details-content { height: 0; overflow: clip; transition: height 420ms var(--ease-out-strong), content-visibility 420ms allow-discrete; }
   .list details[open]::details-content { height: auto; }
 }
-@media (prefers-reduced-motion: reduce) { .list details::details-content { transition: none; } }
+
+@media (max-width: 767px) {
+  .list summary { min-height: 4.5rem; gap: 1rem; padding: 1rem 0; }
+  .icon { width: 2.5rem; height: 2.5rem; }
+  .icon svg { width: 1rem; height: 1rem; }
+  .list p { margin-right: 0; padding-bottom: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list details::details-content, .list p, .icon svg { transition: none; }
+  .list p { translate: none; }
+}

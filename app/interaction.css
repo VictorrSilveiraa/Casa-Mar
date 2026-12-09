@@ -9,6 +9,7 @@
  *   data-nudge           the element's [data-icon] moves: next | previous | diagonal | turn | expand
  *   data-choice          option in a selector (tab, toggle, thumbnail): dimmed → full on hover → marked when chosen
  *   data-quiet           list of choices: the item under the cursor stays, the others step back
+ *   data-fill-host       a larger clickable area (FAQ row) whose hover/focus fills the [data-fill] inside it
  *
  * Timing: enter in --ui-in, leave in --ui-out (exits are faster), press in --ui-press, always --ui-ease.
  * Hover and keyboard-focus states only where a fine pointer can hover; press feedback on every device.
@@ -36,6 +37,7 @@
   pointer-events: none;
 }
 [data-fill]:not(:disabled):active { scale: var(--press-scale, var(--ui-press-scale)); }
+[data-fill-host]:active [data-fill] { scale: var(--ui-press-scale-icon); }
 
 /* ---- data-underline: text links ---- */
 :where([data-underline]:not([data-underline="static"])) { position: relative; }
@@ -84,6 +86,8 @@
   [data-fill]:not(:disabled):is(:hover, :focus-visible)::before { clip-path: inset(0); transition-duration: var(--ui-in); }
   [data-fill="invert"]:not(:disabled):is(:hover, :focus-visible) { color: var(--fill-ink); border-color: var(--fill); }
   [data-fill]:not(:disabled):is(:hover, :focus-visible) { transition-duration: var(--ui-in), var(--ui-in), var(--ui-press); }
+  [data-fill-host]:is(:hover, :focus-visible) [data-fill]::before { clip-path: inset(0); transition-duration: var(--ui-in); }
+  [data-fill-host]:is(:hover, :focus-visible) [data-fill="invert"] { color: var(--fill-ink); border-color: var(--fill); transition-duration: var(--ui-in), var(--ui-in), var(--ui-press); }
 
   [data-underline]:not([data-underline="static"]):is(:hover, :focus-visible)::after {
     transform: scaleX(1);

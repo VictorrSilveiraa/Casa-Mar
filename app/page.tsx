@@ -8,6 +8,7 @@ import { Hero } from "@/components/Hero";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { SectionHeading } from "@/components/SectionHeading";
 import { FaqList } from "@/components/FaqList";
+import { FaqGallery } from "@/components/FaqGallery";
 import { SuitesShowcase } from "@/components/SuitesShowcase";
 import { Footer } from "@/components/Footer";
 import { ReserveLink } from "@/components/ReserveLink";
@@ -96,7 +97,15 @@ export default function Home() {
       <LocationSection />
 
       <section id="informacoes" className={`${styles.section} ${styles.faq}`} aria-labelledby="faq-title">
-        <div className={`${styles.container} ${styles.faqGrid}`}><div><SectionHeading id="faq-title" title={content.faq.title} /><div data-reveal="fade" style={{ "--reveal-delay": "200ms" } as React.CSSProperties}><ReserveLink className={styles.textLink} source="faq" fill>{content.faq.action}</ReserveLink></div></div><FaqList /></div>
+        <div className={`${styles.container} ${styles.faqGrid}`}>
+          <SectionHeading id="faq-title" title={content.faq.title} className={styles.faqHeading} />
+          <div className={styles.faqAction} data-reveal="fade" style={{ "--reveal-delay": "240ms" } as React.CSSProperties}><ReserveLink className={styles.textLink} source="faq" fill>{content.faq.action}</ReserveLink></div>
+          <div className={styles.faqVisual}>
+            <FaqGallery />
+            <p className={styles.faqQuote} data-reveal="fade" style={{ "--reveal-delay": "420ms" } as React.CSSProperties}>{content.faq.quote}</p>
+          </div>
+          <div className={styles.faqList}><FaqList /></div>
+        </div>
       </section>
 
       <section className={styles.final} aria-labelledby="final-title" data-reveal="settle">

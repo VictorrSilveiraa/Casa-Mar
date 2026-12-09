@@ -54,6 +54,8 @@ Para todo botão com borda ou fundo: CTAs, "Reservar", setas quadradas, linhas d
 
 `ReserveLink` aceita `fill` (`true` ou `"invert"`) e `underline`.
 
+**`data-fill-host` (09/12/2026):** quando a área clicável é maior que a caixa (linha inteira da pergunta na FAQ), o pai recebe `data-fill-host` e a caixa interna `data-fill`/`data-fill="invert"`; o hover ou foco no pai preenche a caixa. Usado no círculo da seta da FAQ.
+
 ### 3.2 `data-underline` — link de texto
 
 - **Padrão:** um fio de 1 px desenha da esquerda para a direita no hover e sai pela direita. Altura do fio: `--underline-y` (padrão `.55rem` a partir da base da caixa). O link deve ter a largura do texto (`width: fit-content` quando está numa grade).
@@ -108,6 +110,8 @@ A foto cresce para `--ui-photo-zoom` (1,03) em `--dur-image`, e o sinal de açã
 | Créditos do mapa, "Powered by Geoapify", "Limpar rota" | `data-underline="static"` |
 | Abas Quarto/Banheiro (galeria e visualizador), miniaturas | `data-choice` |
 | Menu (links principais e secundários), FAQ | `data-quiet` |
+| Seta redonda das perguntas (FAQ) | `data-fill-host` na pergunta + `data-fill="invert"` no círculo |
+| Traços e pausa das fotos da FAQ | `data-choice` (traços) e `data-nudge="expand"` (pausa) |
 
 **Exceções documentadas:**
 - **Controles do mapa** (tela cheia, centralizar, zoom; `AGENTS.md` §13): redondos e brancos; no hover sobem 1 px com sombra mais funda; pressão `--ui-press-scale-icon`.

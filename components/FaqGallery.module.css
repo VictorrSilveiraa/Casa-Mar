@@ -1,0 +1,40 @@
+/*
+ * FAQ photos (09/12/2026). Each change: the new photo is unveiled from the right edge (clip-path) while it settles
+ * from a light zoom, and the photo underneath drifts a little to the left as it is covered. The active dash's line
+ * fills in 3 s and its animationend drives the next photo (FaqGallery.tsx), so pausing = pausing that animation.
+ * Only clip-path, transform and opacity animate.
+ */
+.gallery { position: relative; }
+
+.frame { position: relative; aspect-ratio: 4 / 3; background: var(--color-ink); }
+.track { position: absolute; inset: 0; overflow: hidden; }
+
+.slide { position: absolute; inset: 0; z-index: 0; overflow: hidden; clip-path: inset(0 0 0 100%); }
+.slide[data-state="leaving"] { z-index: 1; clip-path: inset(0); }
+.slide[data-state="active"] { z-index: 2; clip-path: inset(0); transition: clip-path 1100ms var(--ease-in-out-strong); }
+
+.drift { position: absolute; inset: 0; scale: 1.1; }
+.slide[data-state="active"] .drift { scale: 1; transition: scale 1800ms var(--ease-out-strong); }
+.slide[data-state="leaving"] .drift { scale: 1; translate: -6% 0; transition: translate 1100ms var(--ease-in-out-strong); }
+.drift > picture { position: absolute; inset: 0; }
+
+/* Dashes and pause sit on the photo, over a soft local shade so the white marks read on bright skies. */
+.controls { position: absolute; right: 0; bottom: 0; left: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 .5rem 0 .75rem; background: linear-gradient(to top, rgb(14 18 15 / .38), transparent); }
+.dashes { display: flex; }
+.dash { display: grid; place-items: center; width: 2.75rem; height: var(--target-min); padding: 0; border: 0; background: none; cursor: pointer; --choice-dim: .72; }
+.line { position: relative; width: 1.75rem; height: 1px; overflow: hidden; background: rgb(255 255 255 / .5); }
+.line::after { content: ""; position: absolute; inset: 0; background: var(--color-white); transform: scaleX(0); transform-origin: left center; }
+.dash[aria-current="true"] .line::after { animation: faq-progress 3000ms linear forwards; animation-play-state: paused; }
+.gallery[data-running] .dash[aria-current="true"] .line::after { animation-play-state: running; }
+@keyframes faq-progress { to { transform: scaleX(1); } }
+
+.pause { display: grid; place-items: center; width: var(--target-min); height: var(--target-min); padding: 0; border: 0; background: none; color: var(--color-white); cursor: pointer; }
+.pause svg { width: 1rem; height: 1rem; fill: currentColor; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.gallery :focus-visible { outline-color: var(--color-white); outline-offset: -4px; }
+
+/* Reduced motion: no autoplay (the line never runs, so animationend never fires); changes are instant. */
+@media (prefers-reduced-motion: reduce) {
+  .slide, .drift { transition: none !important; translate: none !important; scale: none !important; }
+  .dash[aria-current="true"] .line::after { animation: none; transform: scaleX(1); }
+}

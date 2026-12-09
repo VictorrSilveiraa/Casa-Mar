@@ -142,9 +142,22 @@ export const content = {
       close: "Fechar",
     },
   },
+  /**
+   * Perguntas frequentes (09/12/2026, pedido do proprietário): título e ação no alto; à esquerda três fotos que se
+   * alternam a cada 3 s (pausáveis) e uma frase curta; à direita as perguntas. Fotos só da casa, por chave de lib/images.ts.
+   * A frase (quote) é nova e aguarda revisão do proprietário.
+   */
   faq: {
     title: "Tudo o que você precisa saber antes de chegar.",
     action: "Falar com nossa equipe",
+    quote: "« Diante do mar, o tempo tem outro ritmo. »",
+    gallery: {
+      label: "Fotos da Casa Praiamar",
+      images: ["vistaMar8", "deck4", "rooftop3"] as const,
+      slide: (current: number, total: number) => `Foto ${current} de ${total}`,
+      pause: "Pausar fotos",
+      play: "Retomar fotos",
+    },
     items: [
       { question: "Qual é a capacidade da Casa Praiamar?", answer: "A casa tem capacidade máxima para 24 hóspedes e dispõe de seis suítes climatizadas." },
       { question: "A hospedagem inclui equipe?", answer: "Sim. Durante a estadia, estão incluídos os serviços de cozinheira, camareira e segurança noturna." },
