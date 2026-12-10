@@ -17,6 +17,8 @@ const bootScript = `(function(){var d=document.documentElement;d.classList.add("
 const urbanist300 = localFont({ src: "./fonts/urbanist-latin-300.woff2", weight: "300", display: "swap", preload: false, variable: "--urbanist-300" });
 const urbanist400 = localFont({ src: "./fonts/urbanist-latin-400.woff2", weight: "400", display: "swap", preload: true, variable: "--urbanist-400" });
 const urbanist500 = localFont({ src: "./fonts/urbanist-latin-500.woff2", weight: "500", display: "swap", preload: false, variable: "--urbanist-500" });
+/** Urbanist 600: só nos contatos da página /contato (pedido do proprietário, 10/12/2026). */
+const urbanist600 = localFont({ src: "./fonts/urbanist-latin-600.woff2", weight: "600", display: "swap", preload: false, variable: "--urbanist-600" });
 const newsreader300 = localFont({ src: "./fonts/newsreader-latin-300.woff2", weight: "300", display: "swap", preload: true, variable: "--newsreader-300" });
 const newsreader400 = localFont({ src: "./fonts/newsreader-latin-400.woff2", weight: "400", display: "swap", preload: false, variable: "--newsreader-400" });
 
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={`${urbanist300.variable} ${urbanist400.variable} ${urbanist500.variable} ${newsreader300.variable} ${newsreader400.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${urbanist300.variable} ${urbanist400.variable} ${urbanist500.variable} ${urbanist600.variable} ${newsreader300.variable} ${newsreader400.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>

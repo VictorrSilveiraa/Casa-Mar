@@ -11,7 +11,7 @@
   width: min(calc(100% - 2 * var(--gutter)), var(--container));
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas: "intro details" "social photo";
   column-gap: clamp(3rem, 7vw, 8rem);
   row-gap: clamp(2.5rem, 4vw, 3.5rem);
@@ -22,12 +22,12 @@
 .title { margin: 0; font-family: var(--font-display); font-size: var(--text-display); font-weight: 300; line-height: var(--leading-heading); letter-spacing: 0; text-transform: uppercase; text-wrap: balance; font-optical-sizing: auto; }
 .lead { max-width: 24rem; margin: clamp(1.5rem, 2.4vw, 2rem) 0 0; font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); text-wrap: pretty; }
 
-/* Four contacts, two by two, each under a hairline drawn from the left (rule reveal). */
+/* Four contacts, two by two. */
 .details { grid-area: details; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); row-gap: clamp(2rem, 3vw, 2.75rem); margin: 0; align-self: start; }
-.detail { position: relative; display: grid; align-content: start; gap: .875rem; padding-top: 1.25rem; }
-.detail::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--color-line); transform-origin: left; }
-.detail dt { color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-label); font-weight: 400; line-height: normal; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
-.detail dd { display: grid; justify-items: start; gap: .125rem; margin: 0; color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-lead); font-weight: 300; line-height: var(--leading-lead); letter-spacing: var(--tracking-body); }
+/* Contacts (10/12/2026, owner): no hairlines; the name in plain Urbanist, the value in Urbanist 600 at 19px (--text-contact). */
+.detail { display: grid; align-content: start; gap: .625rem; }
+.detail dt { color: var(--color-olive-deep); font-family: var(--font-sans-ui); font-size: var(--text-small); font-weight: 400; line-height: normal; letter-spacing: .03em; }
+.detail dd { display: grid; justify-items: start; gap: .125rem; margin: 0; color: var(--color-ink); font-family: var(--font-sans-semibold); font-size: var(--text-contact); font-weight: 600; line-height: var(--leading-lead); letter-spacing: var(--tracking-body); }
 .detail dd a { color: inherit; text-decoration: none; }
 .routes { display: flex; flex-wrap: wrap; column-gap: 1.5rem; row-gap: .25rem; }
 
@@ -39,16 +39,24 @@
 .photo { grid-area: photo; aspect-ratio: 16 / 9; overflow: hidden; }
 
 /* Google and Instagram, bottom left, level with the foot of the photo. */
-.social { grid-area: social; align-self: end; display: flex; flex-wrap: wrap; gap: .25rem clamp(1.5rem, 2.6vw, 2.5rem); margin: 0; padding: 0; list-style: none; font-family: var(--font-sans-ui); font-size: var(--text-small); font-weight: 400; line-height: normal; letter-spacing: .03em; }
+.social { grid-area: social; align-self: end; display: flex; flex-wrap: wrap; gap: .25rem clamp(1.5rem, 2.6vw, 2.5rem); margin: 0; padding: 0; list-style: none; font-family: var(--font-sans-semibold); font-size: var(--text-small); font-weight: 600; line-height: normal; letter-spacing: .03em; }
 
+/* Desktop: the title on one line (owner, 10/12/2026). */
+@media (min-width: 901px) {
+  .intro { max-width: none; }
+  /* Fit rule (REGRAS-TIPOGRAFIA): the token on wide screens; narrower laptops shrink it just enough to keep one line. */
+  .title { font-size: min(var(--text-display), 3.9vw); white-space: nowrap; }
+}
 @media (max-width: 1100px) {
-  .layout { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 3rem; }
+  .layout { column-gap: 3rem; }
+  .details { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
 }
 /* Tablets and phones: title, phrase, contacts, photo, links. */
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "details" "photo" "social"; row-gap: 3rem; }
   .intro { max-width: none; }
   .photo { aspect-ratio: 4 / 3; }
+  .details { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
   .social { align-self: start; margin-top: -1rem; }
 }
 @media (max-width: 560px) {

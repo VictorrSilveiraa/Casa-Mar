@@ -77,7 +77,7 @@ export default function ContactPage() {
 
           <dl className={styles.details} aria-label={copy.details.label}>
             {details.map((item, index) => (
-              <div key={item.label} className={styles.detail} data-reveal="rule" style={delay(160 + index * 110)}>
+              <div key={item.label} className={styles.detail}>
                 <dt data-reveal="fade" style={delay(260 + index * 110)}>{item.label}</dt>
                 <dd data-reveal="fade" style={delay(320 + index * 110)}>{item.value}</dd>
               </div>
