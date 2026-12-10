@@ -7,19 +7,34 @@
 .list summary::marker { content: ""; }
 .question { display: block; }
 
-.list p { max-width: 34rem; margin: 0 4.5rem 0 0; padding-bottom: 1.75rem; /* padding, not margin: a margin would escape the animated box and pop in at the end */ font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); letter-spacing: var(--tracking-body); text-wrap: pretty; opacity: 0; translate: 0 -.5rem; transition: opacity 260ms var(--ease-out-strong), translate 300ms var(--ease-out-strong); }
-.list details[open] p { opacity: 1; translate: none; transition-duration: 520ms, 520ms; transition-delay: 90ms; }
+/*
+ * Opening and closing (10/12/2026, owner): one question open at a time (name="faq").
+ *   Open  (~800 ms): the box grows (640 ms); the answer rises into a mask that opens downward (700 ms, +120 ms);
+ *                    an ink hairline draws under the item from the left (800 ms); the arrow turns up.
+ *   Close (~520 ms): the answer leaves first (220 ms, the mask closes upward), the box folds (460 ms, +60 ms) and the
+ *                    hairline withdraws to the right. Exits are faster than entrances.
+ * Only height (the details box), clip-path, translate, transform and opacity animate.
+ */
+.list p { max-width: 34rem; margin: 0 4.5rem 0 0; padding-bottom: 1.75rem; /* padding, not margin: a margin would escape the animated box and pop in at the end */ font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); letter-spacing: var(--tracking-body); text-wrap: pretty;
+  opacity: 0; translate: 0 .875rem; clip-path: inset(0 0 100% 0);
+  transition: opacity 200ms var(--ease-out-strong), translate 220ms var(--ease-in-out-strong), clip-path 220ms var(--ease-in-out-strong); }
+.list details[open] p { opacity: 1; translate: none; clip-path: inset(0 0 -1rem 0);
+  transition: opacity 560ms var(--ease-out-strong) 120ms, translate 700ms var(--ease-out-strong) 120ms, clip-path 700ms var(--ease-out-strong) 120ms; }
+
+/* Ink hairline over the grey one while the item is open. */
+.list details::before { content: ""; position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; height: 1px; background: var(--color-ink); transform: scaleX(0); transform-origin: right center; transition: transform 380ms var(--ease-in-out-strong); pointer-events: none; }
+.list details[open]::before { transform: scaleX(1); transform-origin: left center; transition: transform 800ms var(--ease-out-strong) 80ms; }
 
 /* Round arrow (exception to square corners, owner's request 09/12/2026). Down = closed, up = open. */
 .icon { --fill: var(--color-ink); --fill-ink: var(--color-background); flex: 0 0 auto; display: grid; place-items: center; width: 2.875rem; height: 2.875rem; border: 1px solid rgb(35 40 36 / .42); border-radius: 50%; color: var(--color-ink); }
-.icon svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: rotate 480ms var(--ease-out-strong); }
-.list details[open] .icon svg { rotate: 180deg; }
+.icon svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: rotate 420ms var(--ease-in-out-strong); }
+.list details[open] .icon svg { rotate: 180deg; transition: rotate 640ms var(--ease-out-strong); }
 
 /* Answers open smoothly where the browser can animate to height:auto; elsewhere they open instantly (spec §7). */
 @supports (interpolate-size: allow-keywords) {
   .list { interpolate-size: allow-keywords; }
-  .list details::details-content { height: 0; overflow: clip; transition: height 420ms var(--ease-out-strong), content-visibility 420ms allow-discrete; }
-  .list details[open]::details-content { height: auto; }
+  .list details::details-content { height: 0; overflow: clip; transition: height 460ms var(--ease-in-out-strong) 60ms, content-visibility 520ms allow-discrete; }
+  .list details[open]::details-content { height: auto; transition: height 640ms var(--ease-out-strong), content-visibility 640ms allow-discrete; }
 }
 
 @media (max-width: 767px) {
@@ -30,6 +45,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .list details::details-content, .list p, .icon svg { transition: none; }
-  .list p { translate: none; }
+  .list details::details-content, .list details[open]::details-content, .list details::before, .list details[open]::before, .icon svg, .list details[open] .icon svg { transition: none; }
+  .list p, .list details[open] p { translate: none; clip-path: none; transition: opacity 200ms linear; }
 }
