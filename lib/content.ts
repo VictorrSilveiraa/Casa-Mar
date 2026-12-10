@@ -545,7 +545,8 @@ export const content = {
     lead: "Fale com nossa equipe para consultar datas, condições e os detalhes da sua estadia.",
     details: {
       label: "Formas de contato",
-      phone: "Telefone",
+      phone: "Telefone e WhatsApp",
+      whatsapp: "Conversar no WhatsApp",
       instagram: "Instagram",
       address: "Endereço",
       directions: "Como chegar",

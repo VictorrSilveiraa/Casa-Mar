@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { content } from "@/lib/content";
-import { googleProfile, instagram, phoneLink } from "@/lib/contact";
+import { googleProfile, instagram, phoneLink, reservationLink } from "@/lib/contact";
 import { imageUrl, type ImageKey } from "@/lib/images";
 import { routeLinks } from "@/lib/location";
 import { siteConfig } from "@/lib/site.config";
@@ -49,7 +49,13 @@ function OutLink({ href, children, className }: { href: string; children: React.
  */
 export default function ContactPage() {
   const details = [
-    { label: copy.details.phone, value: <a href={phoneLink.href} data-underline>{phoneLink.display}</a> },
+    {
+      label: copy.details.phone,
+      value: <>
+        <a href={phoneLink.href} data-underline>{phoneLink.display}</a>
+        {reservationLink.external ? <span className={styles.routes}><OutLink href={reservationLink.href}>{copy.details.whatsapp}</OutLink></span> : null}
+      </>,
+    },
     ...(instagram ? [{ label: copy.details.instagram, value: <a href={instagram.href} target="_blank" rel="noopener noreferrer" data-underline>{instagram.handle}</a> }] : []),
     { label: copy.details.address, value: <><span>{siteConfig.address.street}</span><span>{siteConfig.address.locality}</span></> },
     {

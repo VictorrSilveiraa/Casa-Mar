@@ -1,6 +1,7 @@
 export const siteConfig = {
   name: "Casa Praiamar",
-  whatsappNumber: "",
+  /** WhatsApp da casa (confirmado pelo proprietário em 10/12/2026): o mesmo número do telefone, só dígitos com DDI. */
+  whatsappNumber: "5585985128209",
   /** Instagram da casa (confirmado pelo proprietário em 10/12/2026). */
   instagramHandle: "casa.praiamar",
   siteUrl: "",

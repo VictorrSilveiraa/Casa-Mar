@@ -303,7 +303,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 - **Metadados:** Contato | Casa Praiamar, Praia de Arpoeiras (CE) · Fale com a equipe da Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): telefone, Instagram, endereço, mapa e perguntas frequentes.
 - **Topo (sem banner de foto):** H1 (MAIÚSCULAS): Entre em contato · Fale com nossa equipe para consultar datas, condições e os detalhes da sua estadia.
-- **Contatos (grade 2 × 2):** Telefone — (85) 98512-8209 · Instagram — @casa.praiamar · Endereço — Av. Central da Praia de Arpoeiras, Acaraú, Ceará · Como chegar — Google Maps, Waze
+- **Contatos (grade 2 × 2):** Telefone e WhatsApp — (85) 98512-8209, Conversar no WhatsApp · Instagram — @casa.praiamar · Endereço — Av. Central da Praia de Arpoeiras, Acaraú, Ceará · Como chegar — Google Maps, Waze
 - **Foto:** deck sob o pergolado (`aboutPergola`)
 - **Links (embaixo, à esquerda):** Google → perfil informado pelo proprietário · Instagram → @casa.praiamar
 - **Depois:** o mapa (Onde você vai ficar) e as perguntas frequentes, iguais aos da home.
