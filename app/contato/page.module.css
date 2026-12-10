@@ -41,14 +41,17 @@
 /* Google and Instagram, bottom left, level with the foot of the photo. */
 .social { grid-area: social; align-self: end; display: flex; flex-wrap: wrap; gap: .25rem clamp(1.5rem, 2.6vw, 2.5rem); margin: 0; padding: 0; list-style: none; font-family: var(--font-sans-semibold); font-size: var(--text-small); font-weight: 600; line-height: normal; letter-spacing: .03em; }
 
-/* Desktop: the title on one line (owner, 10/12/2026). */
+/* Desktop: the title on one line at 50px (owner, 10/12/2026). */
 @media (min-width: 901px) {
   .intro { max-width: none; }
   /* Fit rule (REGRAS-TIPOGRAFIA): the token on wide screens; narrower laptops shrink it just enough to keep one line. */
-  .title { font-size: min(var(--text-display), 3.9vw); white-space: nowrap; }
+  .title { font-size: min(3.125rem, 3.9vw); white-space: nowrap; }
+  /* The phrase in two lines (owner, 10/12/2026): wide enough for two, balanced so they read even. */
+  .lead { max-width: 30rem; text-wrap: balance; }
 }
 @media (max-width: 1100px) {
-  .layout { column-gap: 3rem; }
+  /* The title side a little wider, so the phrase still fits in two lines on small laptops. */
+  .layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 3rem; }
   .details { grid-template-columns: minmax(0, 1fr); row-gap: 1.75rem; }
 }
 /* Tablets and phones: title, phrase, contacts, photo, links. */
