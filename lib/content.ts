@@ -28,7 +28,7 @@ export const content = {
       { label: "Experiências", href: "/experiencias" },
       { label: "Kitesurfing", href: "/#kitesurfing" },
       { label: "Localização", href: "/#localizacao" },
-      { label: "Contato", href: "#rodape" },
+      { label: "Contato", href: "/contato" },
     ],
     secondaryLabel: "Mais",
     secondary: [
@@ -531,6 +531,30 @@ export const content = {
       environments: "Conheça os ambientes",
     },
   },
+  /**
+   * Página de contato (10/12/2026, pedido do proprietário): no alto o título e uma frase à esquerda, os contatos em grade
+   * e uma foto à direita, e os links Google e Instagram embaixo à esquerda; depois o mapa e as perguntas frequentes.
+   * Telefone, endereço, Instagram e o perfil no Google vêm de lib/site.config.ts.
+   */
+  contactPage: {
+    metadata: {
+      title: "Contato | Casa Praiamar, Praia de Arpoeiras (CE)",
+      description: "Fale com a equipe da Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): telefone, Instagram, endereço, mapa e perguntas frequentes.",
+    },
+    title: "Entre em contato",
+    lead: "Fale com nossa equipe para consultar datas, condições e os detalhes da sua estadia.",
+    details: {
+      label: "Formas de contato",
+      phone: "Telefone",
+      instagram: "Instagram",
+      address: "Endereço",
+      directions: "Como chegar",
+      googleMaps: "Google Maps",
+      waze: "Waze",
+    },
+    social: { label: "Encontre a Casa Praiamar", google: "Google", instagram: "Instagram" },
+    image: "aboutPergola",
+  },
   final: {
     title: "Os melhores momentos merecem um lugar especial.",
     paragraphs: ["Sua próxima boa lembrança pode começar aqui."],
@@ -564,6 +588,7 @@ export const content = {
           { label: "Kitesurfing", href: "/#kitesurfing" },
           { label: "Localização", href: "/#localizacao" },
           { label: "Perguntas frequentes", href: "/#informacoes" },
+          { label: "Contato", href: "/contato" },
         ],
       },
     ],

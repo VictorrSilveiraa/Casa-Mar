@@ -20,7 +20,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 
 - **Barra:** MENU (vira FECHAR com o painel aberto) · logo (volta ao início) · Reservar → link único de reserva (`lib/contact.ts`)
 - **Painel — sobretítulo:** PRAIA DE ARPOEIRAS · ACARAÚ, CE
-- **Links principais (Newsreader 300):** Quem somos → `/quem-somos` (página própria, 07/12/2026; substitui "A Casa") · Suítes → `/suites` (página própria, 03/12/2026) · Ambientes → `/ambientes` (página própria, 04/12/2026) · Experiências → `/experiencias` (página própria, 08/12/2026) · Localização → `#localizacao`
+- **Links principais (Newsreader 300):** Quem somos → `/quem-somos` (página própria, 07/12/2026; substitui "A Casa") · Suítes → `/suites` (página própria, 03/12/2026) · Ambientes → `/ambientes` (página própria, 04/12/2026) · Experiências → `/experiencias` (página própria, 08/12/2026) · Localização → `#localizacao` · Contato → `/contato` (página própria, 10/12/2026)
 - **Links menores:** Diferenciais → `#diferenciais` · Hospitalidade → `#hospitalidade` · Perguntas frequentes → `#informacoes` · Reservar → link único de reserva
 - **Fotos:** Quem somos (fachada ao entardecer) → `/quem-somos` · Ambientes (piscina à noite) → `/ambientes`
 - **Assinatura (só desktop):** CASA PRAIAMAR · O privilégio de viver sem pressa.
@@ -173,7 +173,7 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
 - **Links:** Início (`#topo`) · Quem somos (`/quem-somos`) · Ambientes · Acomodações · Localização · Reservas (`#reservas`)
 - **Instagram:** exibir somente quando `instagramHandle` estiver configurado.
 - **Copyright:** © [ano atual, automático] Casa Praiamar
-- Sem e-mail, telefone, CNPJ ou endereço completo. Links de Política de Privacidade só quando existir página real.
+- Contato (10/12/2026): telefone (85) 98512-8209, Como chegar e Instagram @casa.praiamar. Sem e-mail ou CNPJ. Links de Política de Privacidade só quando existir página real.
 
 ## Botão fixo no mobile
 
@@ -296,3 +296,14 @@ Convenção: em números de destaque usar "06"; em texto corrido, "seis".
   - Os ambientes sociais se abrem para o jardim, e o grupo fica junto sem ficar apertado. Enquanto isso, a equipe cuida da casa: cozinheira, camareira e segurança noturna.
   - Números: 24 Hóspedes na casa · 06 Suítes iguais
 - **Convite** (fundo off-white): *Sua estadia começa por aqui.* · Consultar estadia (link único de reserva) · Conheça os ambientes → `/ambientes`
+
+## Página Contato — `/contato`
+
+> Criada em 10/12/2026 a pedido do proprietário, a partir de uma referência de página de contato. Aberta por "Contato" no menu e no rodapé. Dados em `lib/site.config.ts` (telefone, endereço, Instagram, perfil no Google); textos em `lib/content.ts` → `contactPage`.
+
+- **Metadados:** Contato | Casa Praiamar, Praia de Arpoeiras (CE) · Fale com a equipe da Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): telefone, Instagram, endereço, mapa e perguntas frequentes.
+- **Topo (sem banner de foto):** H1 (MAIÚSCULAS): Entre em contato · Fale com nossa equipe para consultar datas, condições e os detalhes da sua estadia.
+- **Contatos (grade 2 × 2):** Telefone — (85) 98512-8209 · Instagram — @casa.praiamar · Endereço — Av. Central da Praia de Arpoeiras, Acaraú, Ceará · Como chegar — Google Maps, Waze
+- **Foto:** deck sob o pergolado (`aboutPergola`)
+- **Links (embaixo, à esquerda):** Google → perfil informado pelo proprietário · Instagram → @casa.praiamar
+- **Depois:** o mapa (Onde você vai ficar) e as perguntas frequentes, iguais aos da home.

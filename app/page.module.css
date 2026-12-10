@@ -54,14 +54,6 @@
 .lifestyle :focus-visible { outline-color: var(--color-background); }
 
 
-/* FAQ (09/12/2026): title and action on top; photos + quote on the left, questions on the right. On the phone:
-   title, photos, quote, questions, action. */
-.faqGrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-areas: "head action" "visual list"; column-gap: clamp(3rem, 7vw, 8rem); row-gap: clamp(3.5rem, 6vw, 5.5rem); align-items: start; }
-.faqHeading { grid-area: head; max-width: 36rem; }
-.faqAction { grid-area: action; justify-self: end; align-self: end; }
-.faqVisual { grid-area: visual; display: grid; gap: clamp(2rem, 3vw, 2.75rem); }
-.faqQuote { max-width: 25ch; margin: 0; font-family: var(--font-display-regular); font-size: var(--text-h3); font-weight: 400; line-height: var(--leading-highlight); letter-spacing: -.005em; }
-.faqList { grid-area: list; }
 
 .final { --color-copy: rgb(255 255 255 / 0.86); position: relative; min-height: 680px; height: 82svh; display: grid; place-items: center; overflow: hidden; background: var(--color-ink); color: var(--color-white); text-align: center; }
 .finalImage, .finalScrim { position: absolute; inset: 0; }
@@ -85,7 +77,7 @@
 }
 @media (max-width: 767px) {
   .paragraphs p { margin-bottom: 1.125rem; }
-  .essenceGrid, .hospitalityGrid, .faqGrid, .environmentGrid { grid-template-columns: 1fr; }
+  .essenceGrid, .hospitalityGrid, .environmentGrid { grid-template-columns: 1fr; }
   .essenceGrid { grid-template-areas: "copy" "image"; }
   .essenceCopy { max-width: none; justify-self: stretch; padding: 0; }
   .essenceImage { height: 118vw; max-height: 620px; }
@@ -106,10 +98,6 @@
   /* Celular: duas linhas ("EXPERIÊNCIAS PARA / VIVER SEM PRESSA."), um pouco menor para caber sem cortar a partir de 360 px. */
   .lifestyleTitle { max-width: none; font-size: calc(var(--text-display) * .92); }
   .lifestyleAction { margin-top: 2rem; padding-inline: 1rem; letter-spacing: .08em; white-space: nowrap; }
-  .faqGrid { grid-template-areas: "head" "visual" "list" "action"; row-gap: 2.75rem; }
-  .faqAction { justify-self: stretch; }
-  .faqAction > a { width: 100%; }
-  .faqVisual { gap: 1.75rem; }
   .final { height: 78svh; min-height: 620px; }
   .finalScrim {
     background:

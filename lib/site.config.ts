@@ -1,8 +1,13 @@
 export const siteConfig = {
   name: "Casa Praiamar",
   whatsappNumber: "",
-  instagramHandle: "",
+  /** Instagram da casa (confirmado pelo proprietário em 10/12/2026). */
+  instagramHandle: "casa.praiamar",
   siteUrl: "",
   /** Exact position of the house (confirmed by the owner, 26/11/2026). Feeds the map and every route link. */
   coordinates: { latitude: -2.830807950800169, longitude: -40.0895461188842 },
+  /** Telefone, endereço e perfil no Google (informados pelo proprietário em 10/12/2026, página /contato). */
+  phone: { display: "(85) 98512-8209", e164: "+5585985128209" },
+  address: { street: "Av. Central da Praia de Arpoeiras", locality: "Acaraú, Ceará" },
+  googleProfileUrl: "https://share.google/fRLJz8rDYVFla7LPF",
 } as const;

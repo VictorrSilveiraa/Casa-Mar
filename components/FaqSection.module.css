@@ -1,0 +1,16 @@
+/* FAQ (09/12/2026): title and action on top; photos + quote on the left, questions on the right. On the phone:
+   title, photos, quote, questions, action. Breakpoints: 900px (one column), 767px (phone order). */
+.section { padding-block: var(--section-y); scroll-margin-top: var(--header-h); }
+.grid { width: min(calc(100% - 2 * var(--gutter)), var(--container)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-areas: "head action" "visual list"; column-gap: clamp(3rem, 7vw, 8rem); row-gap: clamp(3.5rem, 6vw, 5.5rem); align-items: start; }
+.heading { grid-area: head; max-width: 36rem; }
+.action { grid-area: action; justify-self: end; align-self: end; }
+.link { min-height: 52px; padding: .75rem 1.25rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid currentColor; background: transparent; font-family: var(--font-sans); font-size: var(--text-action); font-weight: 300; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; }
+.visual { grid-area: visual; display: grid; gap: clamp(2rem, 3vw, 2.75rem); }
+.quote { max-width: 25ch; margin: 0; font-family: var(--font-display-regular); font-size: var(--text-h3); font-weight: 400; line-height: var(--leading-highlight); letter-spacing: -.005em; }
+.list { grid-area: list; }
+@media (max-width: 767px) {
+  .grid { grid-template-columns: 1fr; grid-template-areas: "head" "visual" "list" "action"; row-gap: 2.75rem; }
+  .action { justify-self: stretch; }
+  .action > a { width: 100%; }
+  .visual { gap: 1.75rem; }
+}

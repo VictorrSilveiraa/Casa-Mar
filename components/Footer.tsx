@@ -5,7 +5,7 @@ import Link from "next/link";
 import { content } from "@/lib/content";
 import { brandAssets } from "@/lib/brand";
 import { routeLinks } from "@/lib/location";
-import { siteConfig } from "@/lib/site.config";
+import { instagram, phoneLink } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics";
 import { LocationGlyph } from "./LocationIcons";
 import { ReserveLink } from "./ReserveLink";
@@ -14,10 +14,6 @@ import styles from "./Footer.module.css";
 const copy = content.footer;
 const symbol = brandAssets.footer.symbol;
 const STACK_QUERY = "(max-width: 900px)";
-const instagramHandle: string = siteConfig.instagramHandle;
-const instagram = instagramHandle
-  ? `https://www.instagram.com/${instagramHandle.replace(/^@/, "")}`
-  : "";
 
 /**
  * Rodapé (08/12/2026). Três comportamentos, todos ligados aqui:
@@ -157,6 +153,7 @@ export function Footer() {
                 {copy.contact.place.map((line) => <span key={line}>{line}</span>)}
               </p>
               <ul className={styles.list} data-quiet>
+                <li><a href={phoneLink.href} data-underline onClick={() => trackEvent("phone_click", { source: "footer" })}>{phoneLink.display}</a></li>
                 <li>
                   <a href={routeLinks.googleMaps} target="_blank" rel="noopener noreferrer" data-underline data-nudge="diagonal" onClick={() => trackEvent("route_click", { app: "google_maps", source: "footer" })}>
                     {copy.contact.directions}
@@ -165,7 +162,7 @@ export function Footer() {
                 </li>
                 {instagram && (
                   <li>
-                    <a href={instagram} target="_blank" rel="noopener noreferrer" data-underline data-nudge="diagonal">
+                    <a href={instagram.href} target="_blank" rel="noopener noreferrer" data-underline data-nudge="diagonal">
                       {copy.contact.instagram}
                       <span className={styles.arrow} data-icon><LocationGlyph name="arrow" /></span>
                     </a>

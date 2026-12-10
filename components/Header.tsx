@@ -12,8 +12,9 @@ const copy = content.menu;
 /** Closing choreography length (SiteMenu.module.css): links leave, photos blur out, the panel folds into the corner. */
 const CLOSE_MS = 1080;
 
-export function Header() {
-  const [solid, setSolid] = useState(false);
+/** solid: pages without a photo banner (contato) keep the light bar from the start. */
+export function Header({ solid: alwaysSolid = false }: { solid?: boolean } = {}) {
+  const [solid, setSolid] = useState(alwaysSolid);
   const [menu, setMenu] = useState<MenuState>("closed");
   const [hidden, setHidden] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -23,11 +24,11 @@ export function Header() {
   const open = menu === "entering" || menu === "open";
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 48);
+    const onScroll = () => setSolid(alwaysSolid || window.scrollY > 48);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [alwaysSolid]);
 
   // Hide while reading downward past the hero; any upward scroll, focus inside, or the hero brings it back.
   useEffect(() => {
