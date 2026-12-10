@@ -153,7 +153,7 @@ export const content = {
     quote: "« Diante do mar, o tempo tem outro ritmo. »",
     gallery: {
       label: "Fotos da Casa Praiamar",
-      images: ["vistaMar8", "deck4", "rooftop3"] as const,
+      images: ["deck4", "vistaMar8", "rooftop3"] as const,
       slide: (current: number, total: number) => `Foto ${current} de ${total}`,
       pause: "Pausar fotos",
       play: "Retomar fotos",

@@ -1,29 +1,34 @@
 /* FAQ list (09/12/2026): hairline per question drawn by data-reveal="rule" on ::after; round arrow button. */
-.list details:first-child summary { padding-top: 0; min-height: 4.5rem; }
-.list details { position: relative; }
-.list details::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: var(--color-line); pointer-events: none; }
-.list summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 5.5rem; padding: 1.25rem 0; cursor: pointer; list-style: none; font-family: var(--font-sans-ui); font-size: var(--text-question); font-weight: 400; line-height: 1.4; letter-spacing: var(--tracking-body); }
-.list summary::-webkit-details-marker { display: none; }
-.list summary::marker { content: ""; }
+
+/* Real list and its invisible twin share one grid cell; the twin (rows + tallest answer) fixes the height, so opening
+   an answer never moves the page below (10/12/2026, owner). */
+.stack { position: relative; }
+.live { position: absolute; top: 0; right: 0; left: 0; } /* out of flow: only the twin gives the block its height */
+.twin { visibility: hidden; pointer-events: none; }
+.answers { display: grid; }
+.answers > * { grid-area: 1 / 1; }
+
+.item { position: relative; }
+.list > .item:first-child .row { padding-top: 0; min-height: 4.5rem; }
+.item::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: var(--color-line); pointer-events: none; }
+.twin .item::after { content: none; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 5.5rem; padding: 1.25rem 0; cursor: pointer; list-style: none; font-family: var(--font-sans-ui); font-size: var(--text-question); font-weight: 400; line-height: 1.4; letter-spacing: var(--tracking-body); }
+.row::-webkit-details-marker { display: none; }
+.row::marker { content: ""; }
 .question { display: block; }
 
 /*
  * Opening and closing (10/12/2026, owner): one question open at a time (name="faq").
  *   Open  (~800 ms): the box grows (640 ms); the answer rises into a mask that opens downward (700 ms, +120 ms);
- *                    an ink hairline draws under the item from the left (800 ms); the arrow turns up.
- *   Close (~520 ms): the answer leaves first (220 ms, the mask closes upward), the box folds (460 ms, +60 ms) and the
- *                    hairline withdraws to the right. Exits are faster than entrances.
+ *                    the arrow turns up.
+ *   Close (~520 ms): the answer leaves first (220 ms, the mask closes upward), then the box folds (460 ms, +60 ms).
  * Only height (the details box), clip-path, translate, transform and opacity animate.
  */
-.list p { max-width: 34rem; margin: 0 4.5rem 0 0; padding-bottom: 1.75rem; /* padding, not margin: a margin would escape the animated box and pop in at the end */ font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); letter-spacing: var(--tracking-body); text-wrap: pretty;
-  opacity: 0; translate: 0 .875rem; clip-path: inset(0 0 100% 0);
+.answer { max-width: 34rem; margin: 0 4.5rem 0 0; padding-bottom: 1.75rem; /* padding, not margin: a margin would escape the animated box and pop in at the end */ font-family: var(--font-sans); color: var(--color-copy); font-size: var(--text-body); font-weight: 300; line-height: var(--leading-body); letter-spacing: var(--tracking-body); text-wrap: pretty; }
+.list details .answer { opacity: 0; translate: 0 .875rem; clip-path: inset(0 0 100% 0);
   transition: opacity 200ms var(--ease-out-strong), translate 220ms var(--ease-in-out-strong), clip-path 220ms var(--ease-in-out-strong); }
-.list details[open] p { opacity: 1; translate: none; clip-path: inset(0 0 -1rem 0);
+.list details[open] .answer { opacity: 1; translate: none; clip-path: inset(0 0 -1rem 0);
   transition: opacity 560ms var(--ease-out-strong) 120ms, translate 700ms var(--ease-out-strong) 120ms, clip-path 700ms var(--ease-out-strong) 120ms; }
-
-/* Ink hairline over the grey one while the item is open. */
-.list details::before { content: ""; position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; height: 1px; background: var(--color-ink); transform: scaleX(0); transform-origin: right center; transition: transform 380ms var(--ease-in-out-strong); pointer-events: none; }
-.list details[open]::before { transform: scaleX(1); transform-origin: left center; transition: transform 800ms var(--ease-out-strong) 80ms; }
 
 /* Round arrow (exception to square corners, owner's request 09/12/2026). Down = closed, up = open. */
 .icon { --fill: var(--color-ink); --fill-ink: var(--color-background); flex: 0 0 auto; display: grid; place-items: center; width: 2.875rem; height: 2.875rem; border: 1px solid rgb(35 40 36 / .42); border-radius: 50%; color: var(--color-ink); }
@@ -37,14 +42,20 @@
   .list details[open]::details-content { height: auto; transition: height 640ms var(--ease-out-strong), content-visibility 640ms allow-discrete; }
 }
 
+/* Swap (FaqList.tsx): the open answer folds quickly first, then the chosen one opens. */
+@supports (interpolate-size: allow-keywords) {
+  .list details[data-swap]::details-content { transition: height 300ms var(--ease-in-out-strong), content-visibility 300ms allow-discrete; }
+}
+.list details[data-swap] .answer { transition-duration: 160ms; }
+
 @media (max-width: 767px) {
-  .list summary { min-height: 4.5rem; gap: 1rem; padding: 1rem 0; }
+  .row { min-height: 4.5rem; gap: 1rem; padding: 1rem 0; }
   .icon { width: 2.5rem; height: 2.5rem; }
   .icon svg { width: 1rem; height: 1rem; }
-  .list p { margin-right: 0; padding-bottom: 1.5rem; }
+  .answer { margin-right: 0; padding-bottom: 1.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .list details::details-content, .list details[open]::details-content, .list details::before, .list details[open]::before, .icon svg, .list details[open] .icon svg { transition: none; }
-  .list p, .list details[open] p { translate: none; clip-path: none; transition: opacity 200ms linear; }
+  .list details::details-content, .list details[open]::details-content, .icon svg, .list details[open] .icon svg { transition: none; }
+  .list details .answer, .list details[open] .answer { translate: none; clip-path: none; transition: opacity 200ms linear; }
 }
