@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type CSSProperties, type MouseEvent } from "react";
-import { content } from "@/lib/content";
+import { useI18n } from "./I18nProvider";
 import { trackEvent } from "@/lib/analytics";
 import styles from "./FaqList.module.css";
 
@@ -23,7 +23,7 @@ const ArrowIcon = () => <svg viewBox="0 0 24 24"><path d="M12 5v14M6.5 13.5 12 1
 const SWAP_MS = 300;
 
 export function FaqList() {
-  const { items } = content.faq;
+  const { items } = useI18n().copy.faq;
   const pending = useRef(false);
 
   const onRowClick = (event: MouseEvent<HTMLElement>) => {

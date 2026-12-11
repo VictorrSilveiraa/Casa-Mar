@@ -1,4 +1,6 @@
 import { siteConfig } from "./site.config";
+import { defaultLocale, type Locale } from "./i18n/config";
+import { localizeHref } from "./i18n/routes";
 
 /**
  * Single destination for every "Reservar" action on the site.
@@ -15,4 +17,16 @@ export const instagram = instagramHandle
   ? { handle: `@${instagramHandle.replace(/^@/, "")}`, href: `https://www.instagram.com/${instagramHandle.replace(/^@/, "")}` }
   : null;
 export const phoneLink = { display: siteConfig.phone.display, href: `tel:${siteConfig.phone.e164}` };
+/** Outside Portuguese the number shows with the country code (+55), the way a visitor from abroad dials it. */
+export const phoneFor = (locale: Locale) => ({ ...phoneLink, display: locale === defaultLocale ? siteConfig.phone.display : siteConfig.phone.international });
+
+/**
+ * The reservation link in one language (11/12/2026): the same WhatsApp conversation, opened with `message` already written
+ * when there is one (lib/content.ts → ui.whatsappMessage: empty in Portuguese, so the team sees the visitor's language
+ * from the first line in the others). Without a number, the FAQ of that language.
+ */
+export function reservationFor(locale: Locale, message: string) {
+  if (!reservationLink.external) return { href: localizeHref(locale, reservationLink.href), external: false };
+  return { href: message ? `${reservationLink.href}?text=${encodeURIComponent(message)}` : reservationLink.href, external: true };
+}
 export const googleProfile = siteConfig.googleProfileUrl;

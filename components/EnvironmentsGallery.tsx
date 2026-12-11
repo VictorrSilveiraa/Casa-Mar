@@ -1,18 +1,16 @@
 "use client";
 
 import { useMemo, useRef, useState, type CSSProperties } from "react";
-import { content } from "@/lib/content";
 import { images, type ImageKey } from "@/lib/images";
 import { ResponsiveImage } from "./ResponsiveImage";
+import { fill } from "@/lib/i18n/format";
+import { useI18n } from "./I18nProvider";
 import { SuitesViewer, type ViewerCategory } from "./SuitesViewer";
 import styles from "./EnvironmentsGallery.module.css";
 
-const copy = content.environmentsPage.gallery;
-const categories = copy.categories as unknown as readonly ViewerCategory[];
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
 type Entry = { image: ImageKey; category: number; index: number };
-const everything: Entry[] = categories.flatMap((category, categoryIndex) => category.items.map((item, index) => ({ image: item.image, category: categoryIndex, index })));
 
 /**
  * Environments gallery (/ambientes, 04/12/2026). Every chosen photo, in each space's sequence, on ink.
@@ -21,11 +19,14 @@ const everything: Entry[] = categories.flatMap((category, categoryIndex) => cate
  * A click opens the full-screen viewer shared with the suites page (SuitesViewer), on that space's photos.
  */
 export function EnvironmentsGallery() {
+  const { copy: { environmentsGallery: copy, ui } } = useI18n();
+  const categories = copy.categories as unknown as readonly ViewerCategory[];
+  const everything = useMemo<Entry[]>(() => categories.flatMap((category, categoryIndex) => category.items.map((item, index) => ({ image: item.image, category: categoryIndex, index }))), [categories]);
   const [filter, setFilter] = useState(-1);
   const [viewer, setViewer] = useState<{ open: boolean; category: number; index: number }>({ open: false, category: 0, index: 0 });
   const grid = useRef<HTMLDivElement>(null);
 
-  const entries = useMemo(() => (filter < 0 ? everything : everything.filter((entry) => entry.category === filter)), [filter]);
+  const entries = useMemo(() => (filter < 0 ? everything : everything.filter((entry) => entry.category === filter)), [filter, everything]);
   const filters = [{ id: "todos", label: copy.all, value: -1 }, ...categories.map((category, index) => ({ id: category.id, label: category.label, value: index }))];
 
   return (
@@ -49,7 +50,7 @@ export function EnvironmentsGallery() {
           </div>
         </header>
 
-        <p className={styles.srOnly} aria-live="polite" aria-atomic="true">{entries.length} fotos</p>
+        <p className={styles.srOnly} aria-live="polite" aria-atomic="true">{fill(copy.count, { count: entries.length })}</p>
 
         {/* Each photo reveals on its own (a tall wrapper would wait for 18% of its height); a new filter remounts the grid, so its photos rise in again. */}
         <div key={filter} ref={grid} className={styles.grid}>
@@ -65,7 +66,7 @@ export function EnvironmentsGallery() {
                   data-nudge="expand"
                   data-reveal="fade"
                   style={{ "--r": (data.width / data.height).toFixed(4), "--reveal-delay": `${(position % 4) * 70}ms` } as CSSProperties}
-                  aria-label={`${copy.open}: ${categories[entry.category].label}, ${entry.index + 1} de ${total}`}
+                  aria-label={fill(copy.openItem, { label: categories[entry.category].label, current: entry.index + 1, total })}
                   onClick={() => setViewer({ open: true, category: entry.category, index: entry.index })}
                 >
                   <ResponsiveImage image={entry.image} sizes="(max-width: 640px) 50vw, (max-width: 1100px) 50vw, 34vw" className={styles.photo} />
@@ -93,7 +94,7 @@ export function EnvironmentsGallery() {
             target?.focus({ preventScroll: false });
           });
         }}
-        labels={{ title: copy.label, close: copy.close, previous: copy.previous, next: copy.next, tabs: copy.filtersLabel }}
+        labels={{ title: copy.label, close: copy.close, previous: copy.previous, next: copy.next, tabs: copy.filtersLabel, photo: ui.viewer.photo, of: ui.viewer.of }}
       />
     </section>
   );

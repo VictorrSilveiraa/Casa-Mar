@@ -2,9 +2,11 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { preload } from "react-dom";
-import { content } from "@/lib/content";
+import { getI18n } from "@/lib/i18n/server";
+import { fill } from "@/lib/i18n/format";
+import { localizeHref } from "@/lib/i18n/routes";
+import { pageMetadata } from "@/lib/i18n/metadata";
 import { imageSrcSet, imageUrl, type ImageKey } from "@/lib/images";
-import { siteConfig } from "@/lib/site.config";
 import { CountUp } from "@/components/CountUp";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -14,22 +16,13 @@ import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { SectionHeading } from "@/components/SectionHeading";
 import styles from "./page.module.css";
 
-const copy = content.experiencesPage;
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-export const metadata: Metadata = {
-  title: copy.metadata.title,
-  description: copy.metadata.description,
-  alternates: siteConfig.siteUrl ? { canonical: `${siteConfig.siteUrl}/experiencias` } : undefined,
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    title: copy.metadata.title,
-    description: copy.metadata.description,
-    images: [{ url: imageUrl("rooftop3", 1440, "webp"), width: 1440, height: 960, alt: "Rooftop da Casa Praiamar ao pôr do sol, com kites sobre o mar" }],
-  },
-  twitter: { card: "summary_large_image", title: copy.metadata.title, description: copy.metadata.description, images: [imageUrl("rooftop3", 1440, "webp")] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, content } = await getI18n();
+  const { metadata } = content.experiencesPage;
+  return pageMetadata(locale, "experiences", { title: metadata.title, description: metadata.description, image: { url: imageUrl("rooftop3", 1440, "webp"), width: 1440, height: 960, alt: metadata.imageAlt } });
+}
 
 /**
  * Experiências (08/12/2026). What it is like to stay, told through the real spaces of the house:
@@ -38,12 +31,14 @@ export const metadata: Metadata = {
  * the team; olive ground, then one wide photo) → the invitation (off-white). No overlines (08/12/2026, owner).
  * Motion uses the site's reveal primitives (app/motion.css); hover and press states the interaction primitives (app/interaction.css).
  */
-export default function ExperiencesPage() {
+export default async function ExperiencesPage() {
+  const { locale, content } = await getI18n();
+  const copy = content.experiencesPage;
   preload(imageUrl("rooftop2", 1600, "avif"), { as: "image", imageSrcSet: imageSrcSet("rooftop2", "avif"), imageSizes: "100vw", type: "image/avif", media: "(max-width: 767px)", fetchPriority: "high" });
   preload(imageUrl("rooftop3", 3200, "avif"), { as: "image", imageSrcSet: imageSrcSet("rooftop3", "avif"), imageSizes: "100vw", type: "image/avif", media: "(min-width: 768px)", fetchPriority: "high" });
 
   return <>
-    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a className="skip-link" href="#conteudo">{content.ui.skipLink}</a>
     <Header />
     <main id="conteudo">
       <Hero image="experiencesBanner" mobileImage="experiencesBannerMobile" eyebrow={null} titleLines={copy.hero.titleLines} scroll={{ label: copy.hero.scroll, href: "#apresentacao" }} variant="banner" />
@@ -87,7 +82,7 @@ export default function ExperiencesPage() {
           <div className={styles.tableText}>
             <h2 id="table-title" className={styles.title} data-reveal="lines" style={delay(120)}>{copy.table.title}</h2>
             <div className={styles.paragraphs} data-reveal="fade" style={delay(300)}>{copy.table.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
-            <ul className={styles.details} aria-label={`Destaques: ${copy.table.label}`}>
+            <ul className={styles.details} aria-label={fill(content.ui.highlights, { label: copy.table.label })}>
               {copy.table.details.map((detail, position) => <li key={detail} data-reveal="fade" style={delay(360 + position * 110)}>{detail}</li>)}
             </ul>
             <p className={styles.note} data-reveal="fade" style={delay(720)}>{copy.table.note}</p>
@@ -133,7 +128,7 @@ export default function ExperiencesPage() {
           <div data-reveal="fade" style={delay(300)}>
             <div className={styles.finalActions}>
               <ReserveLink className={styles.primary} source="experiencias" fill>{copy.final.action}</ReserveLink>
-              <Link className={styles.secondary} href="/ambientes" data-fill>{copy.final.environments}</Link>
+              <Link className={styles.secondary} href={localizeHref(locale, "/ambientes")} data-fill>{copy.final.environments}</Link>
             </div>
           </div>
         </div>

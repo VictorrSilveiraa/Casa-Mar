@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { content } from "@/lib/content";
+import { useI18n } from "./I18nProvider";
 import { routeLinks } from "@/lib/location";
 import { trackEvent } from "@/lib/analytics";
 import styles from "./LocationMap.module.css";
 
-const copy = content.location.map;
 
 export type Suggestion = { id: string; label: string; lat: number; lon: number };
 type Availability = "unknown" | "ready" | "unavailable";
@@ -26,6 +25,7 @@ function Glyph({ name, size = 20 }: { name: keyof typeof glyph; size?: number })
  * opening the route in Google Maps, exactly as before.
  */
 export function OriginSearch({ onSelect, onClear, hasRoute }: { onSelect: (place: Suggestion) => void; onClear: () => void; hasRoute: boolean }) {
+  const { locale, copy: { location: { map: copy } } } = useI18n();
   const [text, setText] = useState("");
   const [results, setResults] = useState<Suggestion[]>([]);
   const [open, setOpen] = useState(false);
@@ -55,7 +55,7 @@ export function OriginSearch({ onSelect, onClear, hasRoute }: { onSelect: (place
       request.current = controller;
       setLoading(true);
       try {
-        const response = await fetch(`/api/geo/autocomplete?text=${encodeURIComponent(query)}`, { signal: controller.signal });
+        const response = await fetch(`/api/geo/autocomplete?text=${encodeURIComponent(query)}&lang=${locale}`, { signal: controller.signal });
         const data = (await response.json()) as { results?: Suggestion[]; configured?: boolean };
         if (data.configured === false) { setAvailability("unavailable"); setOpen(false); return; }
         setAvailability("ready");
@@ -69,7 +69,7 @@ export function OriginSearch({ onSelect, onClear, hasRoute }: { onSelect: (place
       }
     }, 250);
     return () => window.clearTimeout(timer);
-  }, [text, availability]);
+  }, [text, availability, locale]);
 
   const choose = (place: Suggestion) => {
     picked.current = place.label;

@@ -2,18 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { content } from "@/lib/content";
 import { brandAssets } from "@/lib/brand";
+import { useI18n, useLocalizedHref } from "./I18nProvider";
+import { LanguageMenu } from "./LanguageSwitcher";
 import { ReserveLink } from "./ReserveLink";
 import { SiteMenu, type MenuState } from "./SiteMenu";
 import styles from "./Header.module.css";
 
-const copy = content.menu;
 /** Closing choreography length (SiteMenu.module.css): links leave, photos blur out, the panel folds into the corner. */
 const CLOSE_MS = 1080;
 
 /** solid: pages without a photo banner (contato) keep the light bar from the start. */
 export function Header({ solid: alwaysSolid = false }: { solid?: boolean } = {}) {
+  const { copy: { menu: copy, ui } } = useI18n();
+  const href = useLocalizedHref();
   const [solid, setSolid] = useState(alwaysSolid);
   const [menu, setMenu] = useState<MenuState>("closed");
   const [hidden, setHidden] = useState(false);
@@ -107,14 +109,18 @@ export function Header({ solid: alwaysSolid = false }: { solid?: boolean } = {})
             <span className={styles.toggleClose}>{copy.close}</span>
           </span>
         </button>
-        <Link href="/#topo" className={styles.wordmark} aria-label="Casa Praiamar — voltar ao início" onClick={() => closeMenu(false)}>
+        <Link href={href("/#topo")} className={styles.wordmark} aria-label={ui.homeLabel} onClick={() => closeMenu(false)}>
           <picture>
             <source srcSet={logo.avif} type="image/avif" />
             <source srcSet={logo.webp} type="image/webp" />
             <img src={logo.webp} alt="" width={logo.crop.width} height={logo.crop.height} />
           </picture>
         </Link>
-        <ReserveLink className={styles.reserve} source="header" fill="invert">Reservar</ReserveLink>
+        {/* Seletor de idioma à esquerda de Reservar (11/12/2026); abaixo de 640px ele vive no menu (SiteMenu). */}
+        <div className={styles.actions}>
+          <LanguageMenu className={styles.language} />
+          <ReserveLink className={styles.reserve} source="header" fill="invert">{copy.reserve}</ReserveLink>
+        </div>
       </div>
     </header>
   );

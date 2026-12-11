@@ -1,14 +1,16 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { reservationLink } from "@/lib/contact";
+import { reservationFor } from "@/lib/contact";
+import { useI18n } from "./I18nProvider";
 import { trackEvent } from "@/lib/analytics";
 
 /** fill: boxed action (true) or boxed action that swaps its colours ("invert"); underline: text link. See docs/REGRAS-INTERACAO.md. */
 type Props = { children: ReactNode; source: string; className?: string; onClick?: () => void; fill?: boolean | "invert"; underline?: boolean };
 
 export function ReserveLink({ children, source, className, onClick, fill = false, underline = false }: Props) {
-  const { href, external } = reservationLink;
+  const { locale, copy } = useI18n();
+  const { href, external } = reservationFor(locale, copy.ui.whatsappMessage);
   return (
     <a
       className={className}

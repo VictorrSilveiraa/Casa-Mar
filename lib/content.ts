@@ -2,6 +2,24 @@ export const content = {
   metadata: {
     title: "Casa Praiamar | Casa de Praia de Luxo em Arpoeiras, Ceará",
     description: "Casa de praia para grupos na Praia de Arpoeiras, Acaraú (CE): seis suítes climatizadas, até 24 hóspedes e equipe incluída. Consulte a disponibilidade.",
+    imageAlt: "Casa Praiamar ao entardecer, com espreguiçadeiras no gramado e coqueiros",
+  },
+  /**
+   * Textos de apoio da interface (11/12/2026): rótulos para leitores de tela, contadores e o seletor de idioma.
+   * {current}, {total}, {count} e {label} são preenchidos pelo componente (lib/i18n/format.ts).
+   */
+  ui: {
+    skipLink: "Pular para o conteúdo",
+    homeLabel: "Casa Praiamar — voltar ao início",
+    carousel: "carrossel",
+    photo: "foto",
+    highlights: "Destaques: {label}",
+    viewer: { photo: "Foto", of: "de" },
+    showcase: { label: "Suítes da Casa Praiamar", slide: "Vista {current} das suítes", previous: "Suíte anterior", next: "Próxima suíte" },
+    language: { label: "Idioma", menuLabel: "Escolha o idioma" },
+    notFound: { title: "Página não encontrada.", action: "Voltar ao início" },
+    /** Mensagem inicial do WhatsApp. Vazia em português (a conversa abre em branco, como antes); nos outros idiomas avisa a equipe em que língua responder. */
+    whatsappMessage: "",
   },
   navigation: [
     { label: "Quem somos", href: "/quem-somos" },
@@ -37,6 +55,7 @@ export const content = {
       { label: "Perguntas frequentes", href: "/#informacoes" },
     ],
     reserve: "Reservar",
+    photosLabel: "Fotos da casa",
     features: [
       { image: "featuresPortrait", label: "Quem somos", href: "/quem-somos" },
       { image: "environmentPool", label: "Ambientes", href: "/ambientes" },
@@ -102,6 +121,11 @@ export const content = {
     description: "Frente ao mar, na Praia de Arpoeiras, a Casa Praiamar fica onde a brisa constante faz do litoral cearense um destino para o kitesurf.",
     place: "Praia de Arpoeiras · Acaraú, Ceará",
     pointsLabel: "Pontos próximos",
+    /** Nomes dos pontos de lib/location.ts (as distâncias ficam lá). */
+    pointLabels: { kite: "Kite point", restaurant: "Restaurante", waves: "Frente ao mar", wind: "Destino de kitesurf" },
+    /** Antes da distância, só para leitores de tela: "Kite point, a 10 m". */
+    pointDistance: ", a ",
+    credits: { map: "Mapa:", osm: "colaboradores do OpenStreetMap" },
     action: "Como chegar",
     map: {
       label: "Mapa com a localização da Casa Praiamar na Praia de Arpoeiras, Acaraú",
@@ -154,7 +178,7 @@ export const content = {
     gallery: {
       label: "Fotos da Casa Praiamar",
       images: ["deck4", "vistaMar8", "rooftop3"] as const,
-      slide: (current: number, total: number) => `Foto ${current} de ${total}`,
+      slide: "Foto {current} de {total}",
       pause: "Pausar fotos",
       play: "Retomar fotos",
     },
@@ -171,6 +195,7 @@ export const content = {
     metadata: {
       title: "Suítes | Casa Praiamar, Praia de Arpoeiras (CE)",
       description: "Seis suítes climatizadas e padronizadas na Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): cama de casal, frigobar, Wi-Fi, Smart TV e vista para o mar.",
+      imageAlt: "Ala das suítes da Casa Praiamar ao anoitecer",
     },
     hero: { titleLines: ["Acomodações"], scroll: "Rolar para a próxima seção" },
     intro: {
@@ -191,6 +216,9 @@ export const content = {
       label: "Fotos das suítes",
       tabsLabel: "Escolha o ambiente",
       open: "Ampliar foto",
+      openCount: "Ampliar foto {current} de {total}",
+      viewCount: "Ver foto {current} de {total}",
+      status: "Foto {current} de {total}",
       close: "Fechar",
       previous: "Foto anterior",
       next: "Próxima foto",
@@ -257,6 +285,7 @@ export const content = {
     metadata: {
       title: "Ambientes | Casa Praiamar, Praia de Arpoeiras (CE)",
       description: "Piscina, cozinha gourmet climatizada, rooftop, deck e jardim frente ao mar: conheça os ambientes da Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE).",
+      imageAlt: "Piscina da Casa Praiamar ao entardecer, diante da cozinha gourmet",
     },
     hero: { titleLines: ["Ambientes"], scroll: "Rolar para a próxima seção" },
     intro: {
@@ -350,6 +379,8 @@ export const content = {
       filtersLabel: "Escolha o ambiente",
       all: "Todos",
       open: "Ampliar foto",
+      openItem: "Ampliar foto: {label}, {current} de {total}",
+      count: "{count} fotos",
       close: "Fechar",
       previous: "Foto anterior",
       next: "Próxima foto",
@@ -377,6 +408,7 @@ export const content = {
     metadata: {
       title: "Quem somos | Casa Praiamar, Praia de Arpoeiras (CE)",
       description: "A história da Casa Praiamar: uma casa de praia sofisticada na Praia de Arpoeiras, em Acaraú (CE), nascida do encanto pelo mar, pelo kitesurf e pela cultura cearense.",
+      imageAlt: "Casa Praiamar ao anoitecer, com a ala das suítes acesa e a piscina iluminada",
     },
     hero: { titleLines: ["Quem somos"], scroll: "Rolar para a próxima seção" },
     intro: {
@@ -459,6 +491,7 @@ export const content = {
     metadata: {
       title: "Experiências | Casa Praiamar, Praia de Arpoeiras (CE)",
       description: "Dias sem pressa na Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): manhãs no deck, tardes na piscina, o pôr do sol no rooftop e a mesa reunida na cozinha gourmet.",
+      imageAlt: "Rooftop da Casa Praiamar ao pôr do sol, com kites sobre o mar",
     },
     hero: { titleLines: ["Experiências"], scroll: "Rolar para a próxima seção" },
     /** 08/12/2026 (proprietário): sem sobretítulo; título em MAIÚSCULAS, na voz do hero. */
@@ -540,6 +573,7 @@ export const content = {
     metadata: {
       title: "Contato | Casa Praiamar, Praia de Arpoeiras (CE)",
       description: "Fale com a equipe da Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): telefone, Instagram, endereço, mapa e perguntas frequentes.",
+      imageAlt: "Deck sob o pergolado de madeira, com rede vermelha, sofá terracota e o mar ao fundo",
     },
     title: "Entre em contato",
     lead: "Fale com nossa equipe para consultar datas, condições e os detalhes da sua estadia.",
@@ -549,6 +583,8 @@ export const content = {
       whatsapp: "Conversar no WhatsApp",
       instagram: "Instagram",
       address: "Endereço",
+      /** País depois da cidade: vazio em português; nos outros idiomas ajuda quem vem de fora. */
+      country: "",
       directions: "Como chegar",
       googleMaps: "Google Maps",
       waze: "Waze",
@@ -568,6 +604,7 @@ export const content = {
    */
   footer: {
     symbolLabel: "Casa Praiamar — voltar ao início",
+    navLabel: "Navegação do rodapé",
     statement: "O privilégio de viver sem pressa.",
     wordmark: "PRAIAMAR",
     groups: [

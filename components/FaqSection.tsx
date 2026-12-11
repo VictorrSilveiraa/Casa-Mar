@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { content } from "@/lib/content";
+import { getContent } from "@/lib/i18n/server";
 import { FaqGallery } from "./FaqGallery";
 import { FaqList } from "./FaqList";
 import { ReserveLink } from "./ReserveLink";
@@ -12,7 +12,8 @@ const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties
  * Perguntas frequentes (09/12/2026), shared by the home and /contato: title and action on top; photos and the quote on the
  * left, the questions on the right. On the phone: title, photos, quote, questions, action. `source` names the page for trackEvent.
  */
-export function FaqSection({ id = "informacoes", source = "faq" }: { id?: string; source?: string }) {
+export async function FaqSection({ id = "informacoes", source = "faq" }: { id?: string; source?: string }) {
+  const content = await getContent();
   const titleId = `${id}-title`;
   return (
     <section id={id} className={styles.section} aria-labelledby={titleId}>

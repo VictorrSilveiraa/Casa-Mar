@@ -2,9 +2,12 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { preload } from "react-dom";
-import { content } from "@/lib/content";
+import { getI18n } from "@/lib/i18n/server";
+import type { Content } from "@/lib/i18n/types";
+import { fill } from "@/lib/i18n/format";
+import { localizeHref } from "@/lib/i18n/routes";
+import { pageMetadata } from "@/lib/i18n/metadata";
 import { imageSrcSet, imageUrl, type ImageKey } from "@/lib/images";
-import { siteConfig } from "@/lib/site.config";
 import { EnvironmentIndex } from "@/components/EnvironmentIndex";
 import { EnvironmentsGallery } from "@/components/EnvironmentsGallery";
 import { Footer } from "@/components/Footer";
@@ -15,30 +18,23 @@ import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { SectionHeading } from "@/components/SectionHeading";
 import styles from "./page.module.css";
 
-const copy = content.environmentsPage;
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
-type Chapter = (typeof copy.chapters)[number];
+type Chapter = Content["environmentsPage"]["chapters"][number];
+/** Same number of chapters in every language (lib/i18n/types.ts keeps the lists' length). */
+const CHAPTERS: Content["environmentsPage"]["chapters"]["length"] = 5;
 
-export const metadata: Metadata = {
-  title: copy.metadata.title,
-  description: copy.metadata.description,
-  alternates: siteConfig.siteUrl ? { canonical: `${siteConfig.siteUrl}/ambientes` } : undefined,
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    title: copy.metadata.title,
-    description: copy.metadata.description,
-    images: [{ url: imageUrl("environmentsBanner", 1440, "webp"), width: 1440, height: 960, alt: "Piscina da Casa Praiamar ao entardecer, diante da cozinha gourmet" }],
-  },
-  twitter: { card: "summary_large_image", title: copy.metadata.title, description: copy.metadata.description, images: [imageUrl("environmentsBanner", 1440, "webp")] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, content } = await getI18n();
+  const { metadata } = content.environmentsPage;
+  return pageMetadata(locale, "environments", { title: metadata.title, description: metadata.description, image: { url: imageUrl("environmentsBanner", 1440, "webp"), width: 1440, height: 960, alt: metadata.imageAlt } });
+}
 
 /** The overline of each chapter: its number, a hairline drawn from the left, the space's name. */
 function Overline({ index, label }: { index: number; label: string }) {
   return (
     <p className={styles.overline} data-reveal="rule">
       <span className={styles.overlineNumber}>{String(index + 1).padStart(2, "0")}</span>
-      <span className={styles.overlineTotal} aria-hidden="true">/ {String(copy.chapters.length).padStart(2, "0")}</span>
+      <span className={styles.overlineTotal} aria-hidden="true">/ {String(CHAPTERS).padStart(2, "0")}</span>
       <span className={styles.overlineLabel}>{label}</span>
     </p>
   );
@@ -50,7 +46,7 @@ function Overline({ index, label }: { index: number; label: string }) {
  * "bleed": the photo runs edge to edge with the title over it, then the same text and photos below.
  * Chapters alternate sides (odd: text left; even: text right) and grounds (sand on the even framed ones).
  */
-function EnvironmentChapter({ chapter, index }: { chapter: Chapter; index: number }) {
+function EnvironmentChapter({ chapter, index, highlights }: { chapter: Chapter; index: number; highlights: string }) {
   const side = index % 2 === 0 ? "left" : "right";
   const titleId = `${chapter.id}-title`;
   const [first, second] = chapter.images as readonly ImageKey[];
@@ -61,7 +57,7 @@ function EnvironmentChapter({ chapter, index }: { chapter: Chapter; index: numbe
       <div className={styles.text}>
         {bleed ? null : <h2 id={titleId} className={styles.title} data-reveal="lines">{chapter.title}</h2>}
         <div className={styles.paragraphs} data-reveal="fade" style={delay(bleed ? 0 : 200)}>{chapter.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
-        <ul className={styles.details} aria-label={`Destaques: ${chapter.label}`}>
+        <ul className={styles.details} aria-label={fill(highlights, { label: chapter.label })}>
           {chapter.details.map((detail, position) => <li key={detail} data-reveal="fade" style={delay(260 + position * 110)}>{detail}</li>)}
         </ul>
       </div>
@@ -105,14 +101,16 @@ function EnvironmentChapter({ chapter, index }: { chapter: Chapter; index: numbe
  * → the full gallery → the invitation. Motion uses the site's reveal primitives (app/motion.css); hover and
  * press states the interaction primitives (app/interaction.css).
  */
-export default function EnvironmentsPage() {
+export default async function EnvironmentsPage() {
+  const { locale, content } = await getI18n();
+  const copy = content.environmentsPage;
   preload(imageUrl("environmentsBannerMobile", 1440, "avif"), { as: "image", imageSrcSet: imageSrcSet("environmentsBannerMobile", "avif"), imageSizes: "100vw", type: "image/avif", media: "(max-width: 767px)", fetchPriority: "high" });
   preload(imageUrl("environmentsBanner", 3200, "avif"), { as: "image", imageSrcSet: imageSrcSet("environmentsBanner", "avif"), imageSizes: "100vw", type: "image/avif", media: "(min-width: 768px)", fetchPriority: "high" });
 
   const index = copy.chapters.map((chapter) => ({ id: chapter.id, label: chapter.label, hint: chapter.hint, cover: chapter.cover as ImageKey }));
 
   return <>
-    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a className="skip-link" href="#conteudo">{content.ui.skipLink}</a>
     <Header />
     <main id="conteudo">
       <Hero image="environmentsBanner" mobileImage="environmentsBannerMobile" eyebrow={null} titleLines={copy.hero.titleLines} scroll={{ label: copy.hero.scroll, href: "#apresentacao" }} variant="banner" />
@@ -129,7 +127,7 @@ export default function EnvironmentsPage() {
       </section>
 
       {/* 2 · The spaces */}
-      {copy.chapters.map((chapter, position) => <EnvironmentChapter key={chapter.id} chapter={chapter} index={position} />)}
+      {copy.chapters.map((chapter, position) => <EnvironmentChapter key={chapter.id} chapter={chapter} index={position} highlights={content.ui.highlights} />)}
 
       {/* 3 · Every photo */}
       <EnvironmentsGallery />
@@ -141,7 +139,7 @@ export default function EnvironmentsPage() {
           <div data-reveal="fade" style={delay(300)}>
             <div className={styles.finalActions}>
               <ReserveLink className={styles.primary} source="ambientes" fill>{copy.final.action}</ReserveLink>
-              <Link className={styles.secondary} href="/suites" data-fill>{copy.final.suites}</Link>
+              <Link className={styles.secondary} href={localizeHref(locale, "/suites")} data-fill>{copy.final.suites}</Link>
             </div>
           </div>
         </div>

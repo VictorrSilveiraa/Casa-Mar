@@ -1,14 +1,13 @@
 "use client";
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { content } from "@/lib/content";
 import type { ImageKey } from "@/lib/images";
+import { fill } from "@/lib/i18n/format";
+import { useI18n } from "./I18nProvider";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { SuitesViewer, type ViewerCategory } from "./SuitesViewer";
 import styles from "./SuitesGallery.module.css";
 
-const copy = content.suitesPage.gallery;
-const categories = copy.categories as unknown as readonly ViewerCategory[];
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
 /** Signed distance from the active slide, wrapping around so there is always a neighbour on each side. */
@@ -26,6 +25,8 @@ export function ringOffset(index: number, active: number, count: number) {
  * Slides move with transforms only; a slide that wraps around the ring jumps while hidden.
  */
 export function SuitesGallery() {
+  const { copy: { suitesGallery: copy, ui } } = useI18n();
+  const categories = copy.categories as unknown as readonly ViewerCategory[];
   const [category, setCategory] = useState(0);
   // `from` is the slide that was active before the last move: slides that wrap around the ring jump while hidden.
   const [position, setPosition] = useState({ active: 0, from: 0 });
@@ -102,7 +103,7 @@ export function SuitesGallery() {
         className={styles.gallery}
         role="tabpanel"
         aria-labelledby={`galeria-tab-${categories[category].id}`}
-        aria-roledescription="carrossel"
+        aria-roledescription={ui.carousel}
         onKeyDown={onStageKey}
         data-reveal="fade"
         style={delay(260)}
@@ -130,7 +131,7 @@ export function SuitesGallery() {
                 style={{ "--o": offset } as CSSProperties}
                 tabIndex={place === "far" ? -1 : 0}
                 aria-hidden={place === "far" ? true : undefined}
-                aria-label={place === "center" ? `${copy.open} ${index + 1} de ${count}` : `Ver foto ${index + 1} de ${count}`}
+                aria-label={fill(place === "center" ? copy.openCount : copy.viewCount, { current: index + 1, total: count })}
                 onClick={() => {
                   if (drag.current?.moved) return;
                   if (place === "center") setViewer(true);
@@ -150,7 +151,7 @@ export function SuitesGallery() {
           <button type="button" className={`${styles.arrow} ${styles.previous}`} onClick={() => go(active - 1)} aria-label={copy.previous} data-fill="invert" data-nudge="previous">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true" data-icon><path d="M15 5l-7 7 7 7" /></svg>
           </button>
-          <p className={styles.srOnly} aria-live="polite" aria-atomic="true">Foto {active + 1} de {count}</p>
+          <p className={styles.srOnly} aria-live="polite" aria-atomic="true">{fill(copy.status, { current: active + 1, total: count })}</p>
           <div className={styles.progress} aria-hidden="true">
             <span className={styles.counter}>{String(active + 1).padStart(2, "0")}</span>
             <span className={styles.bars}>
@@ -178,7 +179,7 @@ export function SuitesGallery() {
           // Focus returns to the photo now in the centre (the viewer may have changed photo or tab).
           window.requestAnimationFrame(() => document.querySelector<HTMLElement>("#galeria-painel [data-place=\"center\"]")?.focus({ preventScroll: true }));
         }}
-        labels={{ title: copy.label, close: copy.close, previous: copy.previous, next: copy.next, tabs: copy.tabsLabel }}
+        labels={{ title: copy.label, close: copy.close, previous: copy.previous, next: copy.next, tabs: copy.tabsLabel, photo: ui.viewer.photo, of: ui.viewer.of }}
       />
     </section>
   );

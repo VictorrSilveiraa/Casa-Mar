@@ -3,15 +3,16 @@ import { siteConfig } from "./site.config";
 /**
  * Location data — the only place to edit the map, the nearby points and the route links.
  * Points and distances were given by the owner (26/11/2026). Do not add a point without confirmation.
+ * Their names, in each language, are in lib/content.ts → location.pointLabels (11/12/2026).
  */
 
 export type LocationIcon = "kite" | "restaurant" | "waves" | "wind";
 
-export const nearbyPoints: { icon: LocationIcon; label: string; detail?: string }[] = [
-  { icon: "kite", label: "Kite point", detail: "10 m" },
-  { icon: "restaurant", label: "Restaurante", detail: "30 m" },
-  { icon: "waves", label: "Frente ao mar" },
-  { icon: "wind", label: "Destino de kitesurf" },
+export const nearbyPoints: { icon: LocationIcon; detail?: string }[] = [
+  { icon: "kite", detail: "10 m" },
+  { icon: "restaurant", detail: "30 m" },
+  { icon: "waves" },
+  { icon: "wind" },
 ];
 
 const { latitude, longitude } = siteConfig.coordinates;

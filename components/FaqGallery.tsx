@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { content } from "@/lib/content";
+import { fill } from "@/lib/i18n/format";
+import { useI18n } from "./I18nProvider";
 import { ResponsiveImage } from "./ResponsiveImage";
 import styles from "./FaqGallery.module.css";
 
-const { gallery } = content.faq;
 
 /**
  * Three photos of the house that take turns every 3 s (09/12/2026, owner's request; exception to "no automatic
@@ -15,6 +15,7 @@ const { gallery } = content.faq;
  * pause button stops it for good (WCAG 2.2.2). With reduced motion the line never runs, so the first photo stays.
  */
 export function FaqGallery() {
+  const { copy: { faq: { gallery }, ui } } = useI18n();
   const total = gallery.images.length;
   const [active, setActive] = useState(0);
   const [previous, setPrevious] = useState<number | null>(null);
@@ -47,7 +48,7 @@ export function FaqGallery() {
       ref={root}
       className={styles.gallery}
       role="region"
-      aria-roledescription="carrossel"
+      aria-roledescription={ui.carousel}
       aria-label={gallery.label}
       data-running={running || undefined}
       onPointerEnter={(event) => { if (event.pointerType === "mouse") setHeld(true); }}
@@ -64,8 +65,8 @@ export function FaqGallery() {
               data-state={index === active ? "active" : index === previous ? "leaving" : undefined}
               aria-hidden={index !== active}
               role="group"
-              aria-roledescription="foto"
-              aria-label={gallery.slide(index + 1, total)}
+              aria-roledescription={ui.photo}
+              aria-label={fill(gallery.slide, { current: index + 1, total })}
             >
               <div className={styles.drift}><ResponsiveImage image={key} sizes="(max-width: 767px) calc(100vw - 2.5rem), 40vw" still /></div>
             </div>
@@ -82,7 +83,7 @@ export function FaqGallery() {
               className={styles.dash}
               data-choice
               aria-current={index === active ? "true" : undefined}
-              aria-label={gallery.slide(index + 1, total)}
+              aria-label={fill(gallery.slide, { current: index + 1, total })}
               onClick={() => show(index)}
             >
               <span className={styles.line} onAnimationEnd={index === active ? () => show((active + 1) % total) : undefined} />

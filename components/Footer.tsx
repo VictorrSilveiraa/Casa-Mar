@@ -2,16 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { content } from "@/lib/content";
 import { brandAssets } from "@/lib/brand";
 import { routeLinks } from "@/lib/location";
-import { instagram, phoneLink } from "@/lib/contact";
+import { instagram, phoneFor } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics";
+import { useI18n, useLocalizedHref } from "./I18nProvider";
 import { LocationGlyph } from "./LocationIcons";
 import { ReserveLink } from "./ReserveLink";
 import styles from "./Footer.module.css";
 
-const copy = content.footer;
 const symbol = brandAssets.footer.symbol;
 const STACK_QUERY = "(max-width: 900px)";
 
@@ -23,6 +22,9 @@ const STACK_QUERY = "(max-width: 900px)";
  * 3. Entrada: na primeira vez que o rodapé aparece, os blocos sobem em sequência e as letras de PRAIAMAR nascem da base.
  */
 export function Footer() {
+  const { locale, copy: { footer: copy } } = useI18n();
+  const href = useLocalizedHref();
+  const phoneLink = phoneFor(locale);
   const footerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -117,7 +119,7 @@ export function Footer() {
       <div className={styles.stage}>
         <div className={styles.inner}>
           <div className={styles.identity} data-footer-item style={{ "--i": 0 } as React.CSSProperties}>
-            <Link className={styles.symbol} href="/#topo" aria-label={copy.symbolLabel}>
+            <Link className={styles.symbol} href={href("/#topo")} aria-label={copy.symbolLabel}>
               <picture>
                 <source srcSet={symbol.avif} type="image/avif" />
                 <source srcSet={symbol.webp} type="image/webp" />
@@ -127,7 +129,7 @@ export function Footer() {
             <p className={styles.statement}>{copy.statement}</p>
           </div>
 
-          <nav className={styles.groups} aria-label="Navegação do rodapé">
+          <nav className={styles.groups} aria-label={copy.navLabel}>
             {copy.groups.map((group, index) => (
               <details key={group.id} className={styles.group} data-drawer data-footer-item style={{ "--i": index + 1 } as React.CSSProperties} open>
                 <summary className={styles.summary}>
@@ -136,7 +138,7 @@ export function Footer() {
                 </summary>
                 <ul className={styles.list} data-quiet>
                   {group.links.map((item) => (
-                    <li key={item.href}><Link href={item.href} data-underline>{item.label}</Link></li>
+                    <li key={item.href}><Link href={href(item.href)} data-underline>{item.label}</Link></li>
                   ))}
                 </ul>
               </details>

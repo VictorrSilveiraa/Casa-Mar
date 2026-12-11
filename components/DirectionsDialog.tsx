@@ -1,20 +1,21 @@
 "use client";
 
 import { useId, useRef } from "react";
-import { content } from "@/lib/content";
+import { useI18n } from "./I18nProvider";
 import { routeLinks } from "@/lib/location";
 import { trackEvent } from "@/lib/analytics";
 import { LocationGlyph } from "./LocationIcons";
 import styles from "./DirectionsDialog.module.css";
 
-const copy = content.location.directions;
-const apps = [
-  { key: "google_maps", label: copy.googleMaps, href: routeLinks.googleMaps },
-  { key: "waze", label: copy.waze, href: routeLinks.waze },
-] as const;
+
 
 /** "Como chegar" — native <dialog> to pick Google Maps or Waze, both pointing at the house coordinates. */
 export function DirectionsDialog({ label, className }: { label: string; className?: string }) {
+  const copy = useI18n().copy.location.directions;
+  const apps = [
+    { key: "google_maps", label: copy.googleMaps, href: routeLinks.googleMaps },
+    { key: "waze", label: copy.waze, href: routeLinks.waze },
+  ] as const;
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const titleId = useId();

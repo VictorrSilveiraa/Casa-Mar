@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { preload } from "react-dom";
-import { content } from "@/lib/content";
+import type { Metadata } from "next";
+import { getI18n } from "@/lib/i18n/server";
+import { localizeHref } from "@/lib/i18n/routes";
+import { pageMetadata } from "@/lib/i18n/metadata";
+import { localeMeta } from "@/lib/i18n/config";
 import { imageSrcSet, imageUrl } from "@/lib/images";
 import { siteConfig } from "@/lib/site.config";
 import { Header } from "@/components/Header";
@@ -14,20 +18,27 @@ import { ReserveLink } from "@/components/ReserveLink";
 import { LocationSection } from "@/components/LocationSection";
 import styles from "./page.module.css";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "LodgingBusiness",
-  name: siteConfig.name,
-  description: content.metadata.description,
-  address: { "@type": "PostalAddress", addressLocality: "Acaraú", addressRegion: "CE", addressCountry: "BR" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, content } = await getI18n();
+  return pageMetadata(locale, "home", { title: content.metadata.title, description: content.metadata.description, image: { url: "/media/hero-entardecer-1440.webp", width: 1440, height: 960, alt: content.metadata.imageAlt } });
+}
 
-export default function Home() {
+export default async function Home() {
+  const { locale, content } = await getI18n();
+  const href = (path: string) => localizeHref(locale, path);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    name: siteConfig.name,
+    description: content.metadata.description,
+    inLanguage: localeMeta[locale].htmlLang,
+    address: { "@type": "PostalAddress", addressLocality: "Acaraú", addressRegion: "CE", addressCountry: "BR" },
+  };
   // Hero photo per screen, preloaded with high priority (moved here from the layout on 03/12/2026 so other pages skip it).
   preload(imageUrl("heroMobile", 1200, "avif"), { as: "image", imageSrcSet: imageSrcSet("heroMobile", "avif"), imageSizes: "100vw", type: "image/avif", media: "(max-width: 767px)", fetchPriority: "high" });
   preload(imageUrl("heroDesktop", 2880, "avif"), { as: "image", imageSrcSet: imageSrcSet("heroDesktop", "avif"), imageSizes: "100vw", type: "image/avif", media: "(min-width: 768px)", fetchPriority: "high" });
   return <>
-    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a className="skip-link" href="#conteudo">{content.ui.skipLink}</a>
     <Header />
     <main id="conteudo">
       <Hero />
@@ -37,7 +48,7 @@ export default function Home() {
           <div className={styles.essenceCopy} data-essence-copy>
             <SectionHeading id="essence-title" title={content.essence.title} />
             <div className={styles.paragraphs} data-reveal="fade" style={{ "--reveal-delay": "200ms" } as React.CSSProperties}>{content.essence.paragraphs.map((text) => <p key={text}>{text}</p>)}</div>
-            <div data-reveal="fade" style={{ "--reveal-delay": "320ms" } as React.CSSProperties}><Link href={content.essence.href} className={styles.textLink} data-fill>{content.essence.action}</Link></div>
+            <div data-reveal="fade" style={{ "--reveal-delay": "320ms" } as React.CSSProperties}><Link href={href(content.essence.href)} className={styles.textLink} data-fill>{content.essence.action}</Link></div>
           </div>
           <div className={styles.essenceImage} data-essence-image data-reveal="image"><ResponsiveImage image="garden" sizes="(max-width: 767px) 100vw, 48vw" /></div>
         </div>
@@ -73,7 +84,7 @@ export default function Home() {
             </article>
           </div>
           {/* 04/12/2026: the invitation leads to the environments page (it used to open the gallery). */}
-          <div className={styles.environmentAction} data-reveal="fade"><Link href="/ambientes" className={styles.textLink} data-fill>{content.environments.action}</Link></div>
+          <div className={styles.environmentAction} data-reveal="fade"><Link href={href("/ambientes")} className={styles.textLink} data-fill>{content.environments.action}</Link></div>
         </div>
       </section>
 
@@ -89,7 +100,7 @@ export default function Home() {
         <div className={styles.lifestyleScrim} aria-hidden="true" />
         <div className={`${styles.container} ${styles.lifestyleInner}`}>
           <h2 id="lifestyle-title" className={styles.lifestyleTitle} data-reveal="lines">{content.lifestyle.title}</h2>
-          <div data-reveal="fade" style={{ "--reveal-delay": "520ms" } as React.CSSProperties}><Link href="/experiencias" className={styles.lifestyleAction} data-fill>{content.lifestyle.action}</Link></div>
+          <div data-reveal="fade" style={{ "--reveal-delay": "520ms" } as React.CSSProperties}><Link href={href("/experiencias")} className={styles.lifestyleAction} data-fill>{content.lifestyle.action}</Link></div>
         </div>
       </section>
 

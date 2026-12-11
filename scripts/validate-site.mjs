@@ -41,7 +41,8 @@ for (const width of widths) {
   assert.equal(await page.locator("#reservas").count(), 0, "Booking bar must stay removed");
   assert.equal(await page.locator('input[type="date"]').count(), 0);
   assert.equal(await page.getByText("Consultar", { exact: true }).count(), 0, "Mobile sticky CTA must stay removed");
-  assert.equal(await page.locator("header [data-reserve]").first().getAttribute("href"), "/#informacoes");
+  // Reservas abrem o WhatsApp desde 10/12/2026 (número confirmado em lib/site.config.ts).
+  assert.match(await page.locator("header [data-reserve]").first().getAttribute("href"), /^https:\/\/wa\.me\/\d+/);
   // Header (02/12/2026): MENU at the left, logo in the centre, Reservar at the right, at every width.
   const headerLayout = await page.evaluate(() => {
     const box = (selector) => document.querySelector(selector)?.getBoundingClientRect();

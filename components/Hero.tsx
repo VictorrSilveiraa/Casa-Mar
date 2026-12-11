@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { content } from "@/lib/content";
+import { getContent } from "@/lib/i18n/server";
 import type { ImageKey } from "@/lib/images";
 import { HeroReady } from "./HeroReady";
 import { ResponsiveImage } from "./ResponsiveImage";
@@ -22,14 +22,12 @@ type Props = {
  * settles, a dark veil lifts, the place draws in and the title rises word by word out of masks.
  * HeroReady marks the section data-ready when the entrance may start. See Hero.module.css for timings.
  */
-export function Hero({
-  image = "heroDesktop",
-  mobileImage = "heroMobile",
-  eyebrow = content.hero.eyebrow,
-  titleLines = content.hero.titleLines,
-  scroll = { label: content.hero.scroll, href: "#a-casa" },
-  variant = "full",
-}: Props) {
+export async function Hero({ image = "heroDesktop", mobileImage = "heroMobile", eyebrow: eyebrowProp, titleLines: titleLinesProp, scroll: scrollProp, variant = "full" }: Props) {
+  // Defaults: the home hero, in the page's language.
+  const { hero } = await getContent();
+  const eyebrow = eyebrowProp === undefined ? hero.eyebrow : eyebrowProp;
+  const titleLines = titleLinesProp ?? hero.titleLines;
+  const scroll = scrollProp ?? { label: hero.scroll, href: "#a-casa" };
   let word = 0;
   return (
     <section id="topo" className={`${styles.hero} ${variant === "banner" ? styles.banner : ""}`} aria-labelledby="hero-title">

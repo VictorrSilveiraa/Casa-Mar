@@ -1,10 +1,9 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { preload } from "react-dom";
-import { content } from "@/lib/content";
+import { getI18n } from "@/lib/i18n/server";
+import { pageMetadata } from "@/lib/i18n/metadata";
 import { imageSrcSet, imageUrl, type ImageKey } from "@/lib/images";
-import { siteConfig } from "@/lib/site.config";
 import { AmenityIcon, type AmenityIconName } from "@/components/AmenityIcon";
 import { CountUp } from "@/components/CountUp";
 import { Footer } from "@/components/Footer";
@@ -16,34 +15,27 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { SuitesGallery } from "@/components/SuitesGallery";
 import styles from "./page.module.css";
 
-const copy = content.suitesPage;
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-export const metadata: Metadata = {
-  title: copy.metadata.title,
-  description: copy.metadata.description,
-  alternates: siteConfig.siteUrl ? { canonical: `${siteConfig.siteUrl}/suites` } : undefined,
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    title: copy.metadata.title,
-    description: copy.metadata.description,
-    images: [{ url: imageUrl("suitesBanner", 1440, "webp"), width: 1440, height: 960, alt: "Ala das suítes da Casa Praiamar ao anoitecer" }],
-  },
-  twitter: { card: "summary_large_image", title: copy.metadata.title, description: copy.metadata.description, images: [imageUrl("suitesBanner", 1440, "webp")] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, content } = await getI18n();
+  const { metadata } = content.suitesPage;
+  return pageMetadata(locale, "suites", { title: metadata.title, description: metadata.description, image: { url: imageUrl("suitesBanner", 1440, "webp"), width: 1440, height: 960, alt: metadata.imageAlt } });
+}
 
 /**
  * Suítes (03/12/2026). The six suites are identical, so the page presents one standard:
  * banner → the idea (six suites, one care) → the gallery → amenities → a photo with the house's line
  * → practical notes → the invitation. Motion uses the site's reveal primitives (app/motion.css).
  */
-export default function SuitesPage() {
+export default async function SuitesPage() {
+  const { content } = await getI18n();
+  const copy = content.suitesPage;
   preload(imageUrl("suitesBannerMobile", 1200, "avif"), { as: "image", imageSrcSet: imageSrcSet("suitesBannerMobile", "avif"), imageSizes: "100vw", type: "image/avif", media: "(max-width: 767px)", fetchPriority: "high" });
   preload(imageUrl("suitesBanner", 2880, "avif"), { as: "image", imageSrcSet: imageSrcSet("suitesBanner", "avif"), imageSizes: "100vw", type: "image/avif", media: "(min-width: 768px)", fetchPriority: "high" });
 
   return <>
-    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a className="skip-link" href="#conteudo">{content.ui.skipLink}</a>
     <Header />
     <main id="conteudo">
       <Hero image="suitesBanner" mobileImage="suitesBannerMobile" eyebrow={null} titleLines={copy.hero.titleLines} scroll={{ label: copy.hero.scroll, href: "#apresentacao" }} variant="banner" />

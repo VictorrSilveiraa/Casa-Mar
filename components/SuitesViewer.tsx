@@ -14,7 +14,8 @@ type Props = {
   index: number;
   onChange: (category: number, index: number) => void;
   onClose: () => void;
-  labels: { title: string; close: string; previous: string; next: string; tabs: string };
+  /** photo / of: the counter read aloud ("Foto 3 de 9", "Photo 3 of 9", "Photo 3 sur 9"). */
+  labels: { title: string; close: string; previous: string; next: string; tabs: string; photo: string; of: string };
 };
 
 /**
@@ -89,7 +90,7 @@ export function SuitesViewer({ open, categories, category, index, onChange, onCl
           ))}
         </div>
         <p className={styles.count} aria-live="polite" aria-atomic="true">
-          <span className={styles.srOnly}>Foto </span>{String(index + 1).padStart(2, "0")}<span aria-hidden="true"> / </span><span className={styles.srOnly}> de </span>{String(count).padStart(2, "0")}
+          <span className={styles.srOnly}>{labels.photo} </span>{String(index + 1).padStart(2, "0")}<span aria-hidden="true"> / </span><span className={styles.srOnly}> {labels.of} </span>{String(count).padStart(2, "0")}
         </p>
         <button type="button" className={styles.close} onClick={() => dialog.current?.close()} data-nudge="turn">
           <span>{labels.close}</span>
@@ -112,7 +113,7 @@ export function SuitesViewer({ open, categories, category, index, onChange, onCl
       <div className={styles.bottom}>
         <div ref={thumbs} className={styles.thumbs}>
           {items.map((entry, position) => (
-            <button key={entry.image} type="button" className={styles.thumb} aria-current={position === index} data-choice aria-label={`Foto ${position + 1} de ${count}`} onClick={() => go(position)}>
+            <button key={entry.image} type="button" className={styles.thumb} aria-current={position === index} data-choice aria-label={`${labels.photo} ${position + 1} ${labels.of} ${count}`} onClick={() => go(position)}>
               {open ? <ResponsiveImage image={entry.image} sizes="7rem" still /> : null}
             </button>
           ))}

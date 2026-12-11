@@ -20,12 +20,12 @@ export type Suggestion = { id: string; label: string; lat: number; lon: number }
 
 type AutocompleteResult = { place_id?: string; formatted?: string; address_line1?: string; address_line2?: string; lat: number; lon: number };
 
-/** Places in Brazil, biased toward the house, labelled like "Acaraú, CE, Brasil". */
-export async function autocomplete(text: string, key: string): Promise<Suggestion[]> {
+/** Places in Brazil, biased toward the house, labelled like "Acaraú, CE, Brasil" (in the visitor's language: pt, en, es or fr). */
+export async function autocomplete(text: string, key: string, lang = "pt"): Promise<Suggestion[]> {
   const url = new URL(`${BASE}/geocode/autocomplete`);
   url.search = new URLSearchParams({
     text,
-    lang: "pt",
+    lang,
     limit: "5",
     filter: "countrycode:br",
     bias: `proximity:${longitude},${latitude}`,

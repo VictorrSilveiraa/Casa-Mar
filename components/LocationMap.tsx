@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MapLibreMap, Marker } from "maplibre-gl";
-import { content } from "@/lib/content";
 import { mapView, routeLinks } from "@/lib/location";
 import { trackEvent } from "@/lib/analytics";
+import { localeMeta, type Locale } from "@/lib/i18n/config";
+import { useI18n } from "./I18nProvider";
 import { OriginSearch, type Suggestion } from "./OriginSearch";
 import styles from "./LocationMap.module.css";
 
-const copy = content.location.map;
 /** Copied from node_modules by scripts/copy-map-worker.mjs (predev / prebuild). */
 const WORKER_URL = "/vendor/maplibre-gl-worker.mjs";
 const HOUSE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 10.5 12 4.25l7.5 6.25"/><path d="M6.5 9v10.25h11V9"/><path d="M10.25 19.25v-5h3.5v5"/></svg>';
@@ -21,12 +21,11 @@ type RouteState =
 
 const ROUTE_SOURCE = "origin-route";
 const emptyLine = { type: "FeatureCollection" as const, features: [] };
-const routeCopy = copy.route;
-const kmFormat = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
-/** 171,8 km · 850 m */
-function formatDistance(metres: number) {
-  return metres < 1000 ? `${Math.round(metres / 10) * 10} m` : `${kmFormat.format(metres / 1000)} km`;
+/** 171,8 km · 850 m (171.8 km in English: the number follows the page's language). */
+function formatDistance(metres: number, locale: Locale) {
+  const km = new Intl.NumberFormat(localeMeta[locale].intl, { maximumFractionDigits: 1 });
+  return metres < 1000 ? `${Math.round(metres / 10) * 10} m` : `${km.format(metres / 1000)} km`;
 }
 /** 2 h 20 min · 45 min */
 function formatTime(seconds: number) {
@@ -53,6 +52,9 @@ function Icon({ name }: { name: keyof typeof icons }) {
  * zoom) replace MapLibre's defaults so they follow the site.
  */
 export function LocationMap() {
+  const { locale, copy: { location } } = useI18n();
+  const copy = location.map;
+  const routeCopy = copy.route;
   const frame = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
@@ -160,7 +162,7 @@ export function LocationMap() {
       map.current?.remove();
       map.current = null;
     };
-  }, []);
+  }, [copy]);
 
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const zoomBy = (delta: number) => map.current?.easeTo({ zoom: map.current.getZoom() + delta, duration: reduceMotion() ? 0 : 300 });
@@ -247,7 +249,7 @@ export function LocationMap() {
             {route.status === "error" && <p className={styles.routeNote}>{routeCopy.error}</p>}
             {route.status === "ready" && (
               <dl className={styles.routeStats}>
-                <div><dt>{routeCopy.distance}</dt><dd>{formatDistance(route.distance)}</dd></div>
+                <div><dt>{routeCopy.distance}</dt><dd>{formatDistance(route.distance, locale)}</dd></div>
                 <div><dt>{routeCopy.time}</dt><dd>{formatTime(route.time)}</dd></div>
               </dl>
             )}

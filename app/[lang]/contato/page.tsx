@@ -1,7 +1,9 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { content } from "@/lib/content";
-import { googleProfile, instagram, phoneLink, reservationLink } from "@/lib/contact";
+import { content as source } from "@/lib/content";
+import { getI18n } from "@/lib/i18n/server";
+import { pageMetadata } from "@/lib/i18n/metadata";
+import { googleProfile, instagram, phoneFor, reservationFor } from "@/lib/contact";
 import { imageUrl, type ImageKey } from "@/lib/images";
 import { routeLinks } from "@/lib/location";
 import { siteConfig } from "@/lib/site.config";
@@ -13,23 +15,15 @@ import { LocationSection } from "@/components/LocationSection";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import styles from "./page.module.css";
 
-const copy = content.contactPage;
-const image = copy.image as ImageKey;
+/** Same photo in every language (a structural key of lib/content.ts). */
+const image = source.contactPage.image as ImageKey;
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-export const metadata: Metadata = {
-  title: copy.metadata.title,
-  description: copy.metadata.description,
-  alternates: siteConfig.siteUrl ? { canonical: `${siteConfig.siteUrl}/contato` } : undefined,
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    title: copy.metadata.title,
-    description: copy.metadata.description,
-    images: [{ url: imageUrl(image, 1440, "webp"), width: 1440, height: 960 }],
-  },
-  twitter: { card: "summary_large_image", title: copy.metadata.title, description: copy.metadata.description, images: [imageUrl(image, 1440, "webp")] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, content } = await getI18n();
+  const { metadata } = content.contactPage;
+  return pageMetadata(locale, "contact", { title: metadata.title, description: metadata.description, image: { url: imageUrl(image, 1440, "webp"), width: 1440, height: 960, alt: metadata.imageAlt } });
+}
 
 /** An outbound link with the diagonal arrow that moves on hover (docs/REGRAS-INTERACAO.md: data-nudge="diagonal"). */
 function OutLink({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) {
@@ -47,7 +41,11 @@ function OutLink({ href, children, className }: { href: string; children: React.
  * Depois o mapa (LocationSection) e as perguntas frequentes (FaqSection). Sem banner de foto: o cabeçalho já começa claro.
  * Movimento só pelas primitivas de app/motion.css; hover e foco pelas de app/interaction.css.
  */
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { locale, content } = await getI18n();
+  const copy = content.contactPage;
+  const phoneLink = phoneFor(locale);
+  const reservationLink = reservationFor(locale, content.ui.whatsappMessage);
   const details = [
     {
       label: copy.details.phone,
@@ -57,7 +55,7 @@ export default function ContactPage() {
       </>,
     },
     ...(instagram ? [{ label: copy.details.instagram, value: <a href={instagram.href} target="_blank" rel="noopener noreferrer" data-underline>{instagram.handle}</a> }] : []),
-    { label: copy.details.address, value: <><span>{siteConfig.address.street}</span><span>{siteConfig.address.locality}</span></> },
+    { label: copy.details.address, value: <><span>{siteConfig.address.street}</span><span>{siteConfig.address.locality}{copy.details.country ? `, ${copy.details.country}` : ""}</span></> },
     {
       label: copy.details.directions,
       value: <span className={styles.routes}><OutLink href={routeLinks.googleMaps}>{copy.details.googleMaps}</OutLink><OutLink href={routeLinks.waze}>{copy.details.waze}</OutLink></span>,
@@ -65,7 +63,7 @@ export default function ContactPage() {
   ];
 
   return <>
-    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a className="skip-link" href="#conteudo">{content.ui.skipLink}</a>
     <Header solid />
     <main id="conteudo">
       <section id="contato" className={styles.contact} aria-labelledby="contact-title">

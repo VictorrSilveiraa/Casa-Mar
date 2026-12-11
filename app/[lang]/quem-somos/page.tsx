@@ -2,9 +2,12 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { preload } from "react-dom";
-import { content } from "@/lib/content";
+import { getI18n } from "@/lib/i18n/server";
+import type { Content } from "@/lib/i18n/types";
+import { fill } from "@/lib/i18n/format";
+import { localizeHref } from "@/lib/i18n/routes";
+import { pageMetadata } from "@/lib/i18n/metadata";
 import { imageSrcSet, imageUrl, type ImageKey } from "@/lib/images";
-import { siteConfig } from "@/lib/site.config";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
@@ -14,7 +17,6 @@ import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { SectionHeading } from "@/components/SectionHeading";
 import styles from "./page.module.css";
 
-const copy = content.aboutPage;
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
 type ChapterData = {
@@ -28,28 +30,21 @@ type ChapterData = {
   cover?: string;
   images: readonly string[];
 };
-const chapters: readonly ChapterData[] = copy.chapters;
+/** Same number of chapters in every language (the translations keep the lists' length). */
+const CHAPTERS: Content["aboutPage"]["chapters"]["length"] = 3;
 
-export const metadata: Metadata = {
-  title: copy.metadata.title,
-  description: copy.metadata.description,
-  alternates: siteConfig.siteUrl ? { canonical: `${siteConfig.siteUrl}/quem-somos` } : undefined,
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    title: copy.metadata.title,
-    description: copy.metadata.description,
-    images: [{ url: imageUrl("aboutBanner", 1440, "webp"), width: 1440, height: 960, alt: "Casa Praiamar ao anoitecer, com a ala das suítes acesa e a piscina iluminada" }],
-  },
-  twitter: { card: "summary_large_image", title: copy.metadata.title, description: copy.metadata.description, images: [imageUrl("aboutBanner", 1440, "webp")] },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, content } = await getI18n();
+  const { metadata } = content.aboutPage;
+  return pageMetadata(locale, "about", { title: metadata.title, description: metadata.description, image: { url: imageUrl("aboutBanner", 1440, "webp"), width: 1440, height: 960, alt: metadata.imageAlt } });
+}
 
 /** The overline of each chapter: its number, a hairline drawn from the left, its name. */
 function Overline({ index, label }: { index: number; label: string }) {
   return (
     <p className={styles.overline} data-reveal="rule">
       <span className={styles.overlineNumber}>{String(index + 1).padStart(2, "0")}</span>
-      <span className={styles.overlineTotal} aria-hidden="true">/ {String(chapters.length).padStart(2, "0")}</span>
+      <span className={styles.overlineTotal} aria-hidden="true">/ {String(CHAPTERS).padStart(2, "0")}</span>
       <span className={styles.overlineLabel}>{label}</span>
     </p>
   );
@@ -60,7 +55,7 @@ function Overline({ index, label }: { index: number; label: string }) {
  * landscape photos. "framed": overline and a wide photo inside the margins, then the same text and photos (text on the other side).
  * "portrait": the text beside one tall photo, closed by an editorial line. Grounds: off-white; sand on the framed one.
  */
-function Chapter({ chapter, index }: { chapter: ChapterData; index: number }) {
+function Chapter({ chapter, index, highlights }: { chapter: ChapterData; index: number; highlights: string }) {
   const side = index % 2 === 0 ? "left" : "right";
   const titleId = `${chapter.id}-title`;
   const { layout } = chapter;
@@ -71,7 +66,7 @@ function Chapter({ chapter, index }: { chapter: ChapterData; index: number }) {
       {withTitle ? <h2 id={titleId} className={styles.title} data-reveal="lines">{chapter.title}</h2> : null}
       <div className={styles.paragraphs} data-reveal="fade" style={delay(withTitle ? 200 : 0)}>{chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
       {chapter.details ? (
-        <ul className={styles.details} aria-label={`Destaques: ${chapter.label}`}>
+        <ul className={styles.details} aria-label={fill(highlights, { label: chapter.label })}>
           {chapter.details.map((detail, position) => <li key={detail} data-reveal="fade" style={delay(260 + position * 110)}>{detail}</li>)}
         </ul>
       ) : null}
@@ -140,12 +135,16 @@ function Chapter({ chapter, index }: { chapter: ChapterData; index: number }) {
  * identidade) with one photo and one line between them → what guides us → the location → the invitation.
  * Motion uses the site's reveal primitives (app/motion.css); hover and press states the interaction primitives (app/interaction.css).
  */
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { locale, content } = await getI18n();
+  const copy = content.aboutPage;
+  const chapters: readonly ChapterData[] = copy.chapters;
+  const highlights = content.ui.highlights;
   preload(imageUrl("aboutBannerMobile", 1440, "avif"), { as: "image", imageSrcSet: imageSrcSet("aboutBannerMobile", "avif"), imageSizes: "100vw", type: "image/avif", media: "(max-width: 767px)", fetchPriority: "high" });
   preload(imageUrl("aboutBanner", 3200, "avif"), { as: "image", imageSrcSet: imageSrcSet("aboutBanner", "avif"), imageSizes: "100vw", type: "image/avif", media: "(min-width: 768px)", fetchPriority: "high" });
 
   return <>
-    <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a className="skip-link" href="#conteudo">{content.ui.skipLink}</a>
     <Header />
     <main id="conteudo">
       <Hero image="aboutBanner" mobileImage="aboutBannerMobile" eyebrow={null} titleLines={copy.hero.titleLines} scroll={{ label: copy.hero.scroll, href: "#apresentacao" }} variant="banner" />
@@ -165,7 +164,7 @@ export default function AboutPage() {
       </section>
 
       {/* 2 · The destination, then one photo and one line */}
-      <Chapter chapter={chapters[0]} index={0} />
+      <Chapter chapter={chapters[0]} index={0} highlights={highlights} />
 
       <section className={styles.statement} aria-labelledby="statement-title">
         <div className={styles.statementImage} data-reveal="window"><ResponsiveImage image={copy.statement.image as ImageKey} sizes="(max-width: 767px) 240vw, 100vw" /></div>
@@ -174,8 +173,8 @@ export default function AboutPage() {
       </section>
 
       {/* 3 · The house and its identity */}
-      <Chapter chapter={chapters[1]} index={1} />
-      <Chapter chapter={chapters[2]} index={2} />
+      <Chapter chapter={chapters[1]} index={1} highlights={highlights} />
+      <Chapter chapter={chapters[2]} index={2} highlights={highlights} />
 
       {/* 4 · What guides us: four numbered principles on one hairline */}
       <section id="principios" className={`${styles.section} ${styles.values}`} aria-labelledby="values-title">
@@ -202,7 +201,7 @@ export default function AboutPage() {
           <div data-reveal="fade" style={delay(300)}>
             <div className={styles.finalActions}>
               <ReserveLink className={styles.primary} source="quem-somos" fill>{copy.final.action}</ReserveLink>
-              <Link className={styles.secondary} href="/ambientes" data-fill>{copy.final.environments}</Link>
+              <Link className={styles.secondary} href={localizeHref(locale, "/ambientes")} data-fill>{copy.final.environments}</Link>
             </div>
           </div>
         </div>
