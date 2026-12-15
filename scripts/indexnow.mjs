@@ -17,7 +17,23 @@ const host = new URL(siteUrl).host;
 const keyLocation = `${siteUrl}/${key}.txt`;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// A publicação pode levar alguns segundos para chegar ao domínio: tenta por até ~5 minutos.
+// No GitHub, espera a Vercel publicar o commit enviado (/version.txt), por até ~15 minutos.
+const expected = process.env.EXPECTED_COMMIT;
+if (expected) {
+  let published = "";
+  for (let attempt = 1; attempt <= 30 && published !== expected; attempt += 1) {
+    const response = await fetch(`${siteUrl}/version.txt?t=${Date.now()}`, { cache: "no-store" }).catch(() => null);
+    published = response?.ok ? (await response.text()).trim() : "";
+    if (published !== expected) {
+      console.log(`Versão no ar: ${published.slice(0, 7) || "?"}; aguardando ${expected.slice(0, 7)} (tentativa ${attempt})…`);
+      await sleep(30_000);
+    }
+  }
+  if (published !== expected) throw new Error(`A Vercel não publicou ${expected.slice(0, 7)} a tempo`);
+  console.log(`Versão ${expected.slice(0, 7)} no ar.`);
+}
+
+// O arquivo da chave precisa estar no ar: tenta por até ~5 minutos.
 let keyLive = false;
 for (let attempt = 1; attempt <= 10 && !keyLive; attempt += 1) {
   const response = await fetch(keyLocation, { cache: "no-store" }).catch(() => null);

@@ -1,9 +1,11 @@
-# IndexNow (15/12/2026, pedido do proprietário): depois de cada publicação de produção da Vercel, avisa Bing, Yandex
-# e os outros buscadores do protocolo que as páginas do site mudaram. Também pode ser rodado à mão na aba Actions.
+# IndexNow (15/12/2026, pedido do proprietário): a cada envio para a main, espera a Vercel publicar esse commit
+# (/version.txt) e avisa Bing, Yandex e os outros buscadores do protocolo que as páginas do site mudaram.
+# Também pode ser rodado à mão na aba Actions.
 name: IndexNow
 
 on:
-  deployment_status:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,14 +17,13 @@ concurrency:
 
 jobs:
   ping:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node scripts/indexnow.mjs
+        env:
+          EXPECTED_COMMIT: ${{ github.event_name == 'push' && github.sha || '' }}
