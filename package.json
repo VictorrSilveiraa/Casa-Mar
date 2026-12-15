@@ -16,7 +16,8 @@
     "brand:optimize": "node scripts/optimize-brand-assets.mjs",
     "contrast": "node scripts/check-contrast.mjs",
     "validate:browser": "node scripts/validate-site.mjs",
-    "map:worker": "node scripts/copy-map-worker.mjs"
+    "map:worker": "node scripts/copy-map-worker.mjs",
+    "brand:favicon": "node scripts/generate-favicons.mjs"
   },
   "dependencies": {
     "maplibre-gl": "6.17.0",
