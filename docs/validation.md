@@ -59,7 +59,7 @@ As capturas ficam em `docs/screenshots/`, excluída do Git pelo `.gitignore`. O 
 ## Pendências e limites
 
 - Configurar WhatsApp, Instagram e domínio em `lib/site.config.ts`. A localização exata da casa já está configurada (26/11/2026).
-- O domínio é necessário para publicar canonical, sitemap e URL absoluta adequada da imagem Open Graph. O projeto não publica canonical enquanto `siteUrl` estiver vazio.
+- Domínio: `https://casapraiamar.com.br` (15/12/2026), em `siteUrl`. Com ele o site publica canonical, `/sitemap.xml` (as seis páginas nos quatro idiomas) e URLs absolutas de Open Graph.
 - Não há fotos verificadas do interior das suítes nem uma imagem isolada da praia; a seção de acomodações usa tipografia e fatos oficiais, e seu CTA leva às informações essenciais. A foto do ambiente social é identificada por legenda para não ser tomada como fotografia do terraço.
 - Os PNGs chamados “Imagem do ChatGPT” foram aprovados no mapa visual, mas sua origem fotográfica ou grau de edição ainda deve ser confirmado antes da publicação. O site não atribui a eles amenidades ou ambientes que não aparecem na imagem.
 - A meta de performance mobile era ≥90; o teste local mediu 87. A hero foi priorizada e comprimida sem sacrificar a composição aprovada.

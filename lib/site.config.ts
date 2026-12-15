@@ -4,7 +4,8 @@ export const siteConfig = {
   whatsappNumber: "5585985128209",
   /** Instagram da casa (confirmado pelo proprietário em 10/12/2026). */
   instagramHandle: "casa.praiamar",
-  siteUrl: "",
+  /** Domínio da casa (registrado no Registro.br, informado pelo proprietário em 15/12/2026). Sem barra no fim. */
+  siteUrl: "https://casapraiamar.com.br",
   /** Exact position of the house (confirmed by the owner, 26/11/2026). Feeds the map and every route link. */
   coordinates: { latitude: -2.830807950800169, longitude: -40.0895461188842 },
   /** Telefone, endereço e perfil no Google (informados pelo proprietário em 10/12/2026, página /contato). */
