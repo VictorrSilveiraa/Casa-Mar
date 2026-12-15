@@ -33,6 +33,7 @@ function business(locale: Locale, content: Content) {
     "@id": businessId,
     name: siteConfig.name,
     description: content.metadata.description,
+    slogan: content.suitesPage.statement.title,
     url: absolute(pathFor(locale, "home")),
     image: (["home", "suites", "environments", "experiences"] as const).map((page) => `${origin}${shareImageUrl(page)}`),
     logo: `${origin}/icon.png`,
@@ -100,7 +101,23 @@ export function structuredData(locale: Locale, content: Content, page: PageKey, 
       ],
     });
   }
-  if (page === "contact") {
+  if (page === "suites") {
+    // GEO (15/12/2026): as seis suítes são iguais, então um único modelo de suíte com as comodidades da página.
+    graph.push({
+      "@type": "Suite",
+      "@id": `${url}#suite`,
+      name: content.suitesPage.intro.title,
+      description: content.suitesPage.metadata.description,
+      url,
+      containedInPlace: { "@id": businessId },
+      bed: { "@type": "BedDetails", typeOfBed: content.suitesPage.amenities.items.find((item) => item.icon === "bed")?.label },
+      amenityFeature: content.suitesPage.amenities.items
+        .filter((item) => item.icon !== "suites" && item.icon !== "bed")
+        .map((item) => ({ "@type": "LocationFeatureSpecification", name: item.label, value: true })),
+    });
+  }
+  // As perguntas aparecem na home e no contato (mesma FaqSection), então as duas páginas descrevem o FAQPage.
+  if (page === "home" || page === "contact") {
     graph.push({
       "@type": "FAQPage",
       "@id": `${url}#faq`,
