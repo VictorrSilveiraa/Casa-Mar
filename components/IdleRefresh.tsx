@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { pathFor, parsePath } from "@/lib/i18n/routes";
 import { siteConfig } from "@/lib/site.config";
 
 /**
  * Volta depois de muito tempo (15/12/2026, pedido do proprietário): uma aba esquecida aberta no computador
  * ou no celular pode voltar "parada" (imagens descarregadas, mapa sem resposta). Se a aba ficou escondida por
- * mais de `siteConfig.idleRefreshMinutes`, ao voltar a página recarrega do topo e a tela de abertura toca de novo.
+ * mais de `siteConfig.idleRefreshMinutes`, ao voltar o site recarrega na página inicial (no idioma em que a pessoa
+ * estava: /, /en, /es, /fr), do topo, e a tela de abertura toca de novo (15/12/2026, pedido do proprietário).
  * Mede o tempo pelo relógio (Date.now), que segue andando com o aparelho em repouso. Renders nothing.
  */
 export function IdleRefresh() {
@@ -25,10 +27,10 @@ export function IdleRefresh() {
       hiddenAt = null;
       if (away < limit) return;
       reloading = true;
-      // Começa do topo: sem restaurar a rolagem nem pular para a âncora (#ambientes) da visita anterior.
+      // Começa do topo da página inicial: sem restaurar a rolagem nem pular para uma âncora (#ambientes).
       window.history.scrollRestoration = "manual";
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      window.location.replace(window.location.pathname + window.location.search);
+      window.location.replace(pathFor(parsePath(window.location.pathname).locale, "home"));
     };
 
     const onVisibility = () => (document.visibilityState === "hidden" ? leave() : come());
