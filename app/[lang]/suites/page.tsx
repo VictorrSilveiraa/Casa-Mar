@@ -13,6 +13,7 @@ import { ReserveLink } from "@/components/ReserveLink";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SuitesGallery } from "@/components/SuitesGallery";
+import { StructuredData } from "@/components/StructuredData";
 import styles from "./page.module.css";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
@@ -119,5 +120,6 @@ export default async function SuitesPage() {
       </section>
     </main>
     <Footer />
+    <StructuredData page="suites" />
   </>;
 }

@@ -15,6 +15,7 @@ import { LocationSection } from "@/components/LocationSection";
 import { ReserveLink } from "@/components/ReserveLink";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { SectionHeading } from "@/components/SectionHeading";
+import { StructuredData } from "@/components/StructuredData";
 import styles from "./page.module.css";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
@@ -208,5 +209,6 @@ export default async function AboutPage() {
       </section>
     </main>
     <Footer />
+    <StructuredData page="about" />
   </>;
 }

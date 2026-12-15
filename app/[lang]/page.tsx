@@ -4,9 +4,7 @@ import type { Metadata } from "next";
 import { getI18n } from "@/lib/i18n/server";
 import { localizeHref } from "@/lib/i18n/routes";
 import { pageMetadata } from "@/lib/i18n/metadata";
-import { localeMeta } from "@/lib/i18n/config";
 import { imageSrcSet, imageUrl } from "@/lib/images";
-import { siteConfig } from "@/lib/site.config";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
@@ -16,6 +14,7 @@ import { SuitesShowcase } from "@/components/SuitesShowcase";
 import { Footer } from "@/components/Footer";
 import { ReserveLink } from "@/components/ReserveLink";
 import { LocationSection } from "@/components/LocationSection";
+import { StructuredData } from "@/components/StructuredData";
 import styles from "./page.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,14 +25,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const { locale, content } = await getI18n();
   const href = (path: string) => localizeHref(locale, path);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "LodgingBusiness",
-    name: siteConfig.name,
-    description: content.metadata.description,
-    inLanguage: localeMeta[locale].htmlLang,
-    address: { "@type": "PostalAddress", addressLocality: "Acaraú", addressRegion: "CE", addressCountry: "BR" },
-  };
   // Hero photo per screen, preloaded with high priority (moved here from the layout on 03/12/2026 so other pages skip it).
   preload(imageUrl("heroMobile", 1200, "avif"), { as: "image", imageSrcSet: imageSrcSet("heroMobile", "avif"), imageSizes: "100vw", type: "image/avif", media: "(max-width: 767px)", fetchPriority: "high" });
   preload(imageUrl("heroDesktop", 2880, "avif"), { as: "image", imageSrcSet: imageSrcSet("heroDesktop", "avif"), imageSizes: "100vw", type: "image/avif", media: "(min-width: 768px)", fetchPriority: "high" });
@@ -115,6 +106,6 @@ export default async function Home() {
       </section>
     </main>
     <Footer />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <StructuredData page="home" />
   </>;
 }

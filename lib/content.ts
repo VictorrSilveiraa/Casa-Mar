@@ -1,8 +1,29 @@
 export const content = {
   metadata: {
-    title: "Casa Praiamar | Casa de Praia de Luxo em Arpoeiras, Ceará",
-    description: "Casa de praia para grupos na Praia de Arpoeiras, Acaraú (CE): seis suítes climatizadas, até 24 hóspedes e equipe incluída. Consulte a disponibilidade.",
+    title: "Casa Praiamar | Casa de Praia de Luxo em Arpoeiras, Acaraú – CE",
+    description: "Casa de praia de alto padrão frente ao mar na Praia de Arpoeiras, Acaraú, litoral oeste do Ceará e destino de kitesurf: 6 suítes, até 24 hóspedes e equipe incluída.",
     imageAlt: "Casa Praiamar ao entardecer, com espreguiçadeiras no gramado e coqueiros",
+  },
+  /** Dados estruturados (JSON-LD, lib/structured-data.ts, 15/12/2026): nomes da praia, da região e das comodidades confirmadas. */
+  seo: {
+    beach: "Praia de Arpoeiras",
+    region: "Litoral oeste do Ceará",
+    amenities: [
+      "Frente ao mar",
+      "Piscina",
+      "Ar-condicionado",
+      "Wi-Fi",
+      "Smart TV",
+      "Frigobar",
+      "Vista para o mar",
+      "Cozinha gourmet climatizada",
+      "Rooftop com vista para o pôr do sol",
+      "Deck coberto com pergolado",
+      "Roupas de cama e banho",
+      "Cozinheira",
+      "Camareira",
+      "Segurança noturna",
+    ],
   },
   /**
    * Textos de apoio da interface (11/12/2026): rótulos para leitores de tela, contadores e o seletor de idioma.
@@ -193,8 +214,8 @@ export const content = {
   /** Página de suítes (03/12/2026, pedido do proprietário): as seis suítes são iguais, por isso a página apresenta o padrão único. */
   suitesPage: {
     metadata: {
-      title: "Suítes | Casa Praiamar, Praia de Arpoeiras (CE)",
-      description: "Seis suítes climatizadas e padronizadas na Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): cama de casal, frigobar, Wi-Fi, Smart TV e vista para o mar.",
+      title: "Suítes com Vista para o Mar | Casa Praiamar, Acaraú – CE",
+      description: "Seis suítes climatizadas e padronizadas com vista para o mar na Casa Praiamar, Praia de Arpoeiras, Acaraú (CE): cama de casal, frigobar, Wi-Fi e Smart TV.",
       imageAlt: "Ala das suítes da Casa Praiamar ao anoitecer",
     },
     hero: { titleLines: ["Acomodações"], scroll: "Rolar para a próxima seção" },
@@ -283,8 +304,8 @@ export const content = {
    */
   environmentsPage: {
     metadata: {
-      title: "Ambientes | Casa Praiamar, Praia de Arpoeiras (CE)",
-      description: "Piscina, cozinha gourmet climatizada, rooftop, deck e jardim frente ao mar: conheça os ambientes da Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE).",
+      title: "Piscina, Rooftop e Deck Frente ao Mar | Casa Praiamar – CE",
+      description: "Piscina, cozinha gourmet climatizada, rooftop com pôr do sol, deck e jardim frente ao mar na Casa Praiamar, Praia de Arpoeiras, Acaraú, litoral do Ceará.",
       imageAlt: "Piscina da Casa Praiamar ao entardecer, diante da cozinha gourmet",
     },
     hero: { titleLines: ["Ambientes"], scroll: "Rolar para a próxima seção" },
@@ -406,7 +427,7 @@ export const content = {
    */
   aboutPage: {
     metadata: {
-      title: "Quem somos | Casa Praiamar, Praia de Arpoeiras (CE)",
+      title: "Quem Somos | Casa Praiamar, Praia de Arpoeiras, Acaraú – CE",
       description: "A história da Casa Praiamar: uma casa de praia sofisticada na Praia de Arpoeiras, em Acaraú (CE), nascida do encanto pelo mar, pelo kitesurf e pela cultura cearense.",
       imageAlt: "Casa Praiamar ao anoitecer, com a ala das suítes acesa e a piscina iluminada",
     },
@@ -489,7 +510,7 @@ export const content = {
    */
   experiencesPage: {
     metadata: {
-      title: "Experiências | Casa Praiamar, Praia de Arpoeiras (CE)",
+      title: "Experiências em Arpoeiras | Casa Praiamar, Acaraú – CE",
       description: "Dias sem pressa na Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): manhãs no deck, tardes na piscina, o pôr do sol no rooftop e a mesa reunida na cozinha gourmet.",
       imageAlt: "Rooftop da Casa Praiamar ao pôr do sol, com kites sobre o mar",
     },
@@ -571,8 +592,8 @@ export const content = {
    */
   contactPage: {
     metadata: {
-      title: "Contato | Casa Praiamar, Praia de Arpoeiras (CE)",
-      description: "Fale com a equipe da Casa Praiamar, na Praia de Arpoeiras, Acaraú (CE): telefone, Instagram, endereço, mapa e perguntas frequentes.",
+      title: "Contato e Reservas | Casa Praiamar, Acaraú – CE",
+      description: "Fale com a Casa Praiamar e consulte datas para sua estadia na Praia de Arpoeiras, Acaraú (CE): WhatsApp, telefone, Instagram, endereço, mapa e perguntas frequentes.",
       imageAlt: "Deck sob o pergolado de madeira, com rede vermelha, sofá terracota e o mar ao fundo",
     },
     title: "Entre em contato",

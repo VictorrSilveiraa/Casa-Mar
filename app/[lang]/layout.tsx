@@ -42,7 +42,15 @@ export async function generateMetadata(): Promise<Metadata> {
     description: content.metadata.description,
     applicationName: siteConfig.name,
     appleWebApp: { title: siteConfig.name },
-    robots: { index: true, follow: true },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    category: "travel",
+    /** Localização da casa para buscadores (15/12/2026): estado, cidade e coordenadas confirmadas em site.config.ts. */
+    other: {
+      "geo.region": "BR-CE",
+      "geo.placename": "Acaraú, Ceará",
+      "geo.position": `${siteConfig.coordinates.latitude};${siteConfig.coordinates.longitude}`,
+      ICBM: `${siteConfig.coordinates.latitude}, ${siteConfig.coordinates.longitude}`,
+    },
     openGraph: {
       type: "website",
       locale: localeMeta[locale].ogLocale,

@@ -13,6 +13,7 @@ import { Header } from "@/components/Header";
 import { LocationGlyph } from "@/components/LocationIcons";
 import { LocationSection } from "@/components/LocationSection";
 import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { StructuredData } from "@/components/StructuredData";
 import styles from "./page.module.css";
 
 /** Same photo in every language (a structural key of lib/content.ts). */
@@ -98,5 +99,6 @@ export default async function ContactPage() {
       <FaqSection id="perguntas" source="contato" />
     </main>
     <Footer />
+    <StructuredData page="contact" />
   </>;
 }

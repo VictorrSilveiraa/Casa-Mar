@@ -6,9 +6,29 @@ import type { Content } from "../types";
  */
 export const en: Content = {
   metadata: {
-    title: "Casa Praiamar | Luxury Beach House in Arpoeiras, Ceará, Brazil",
-    description: "Beach house for groups on Arpoeiras Beach, Acaraú (Ceará, Brazil): six air-conditioned suites, up to 24 guests and staff included. Enquire about availability.",
+    title: "Casa Praiamar | Luxury Beach House in Arpoeiras, Acaraú, Brazil",
+    description: "High-end beachfront house on Arpoeiras Beach, Acaraú, on the west coast of Ceará and a kitesurfing destination in Brazil: 6 suites, up to 24 guests, staff included.",
     imageAlt: "Casa Praiamar at sunset, with sun loungers on the lawn and coconut palms",
+  },
+  seo: {
+    beach: "Arpoeiras Beach",
+    region: "West coast of Ceará",
+    amenities: [
+      "Beachfront",
+      "Pool",
+      "Air conditioning",
+      "Wi-Fi",
+      "Smart TV",
+      "Mini fridge",
+      "Sea view",
+      "Air-conditioned gourmet kitchen",
+      "Rooftop with sunset views",
+      "Covered deck with pergola",
+      "Bed and bath linen",
+      "Cook",
+      "Housekeeper",
+      "Night security",
+    ],
   },
   ui: {
     skipLink: "Skip to content",
@@ -181,8 +201,8 @@ export const en: Content = {
   },
   suitesPage: {
     metadata: {
-      title: "Suites | Casa Praiamar, Arpoeiras Beach (Ceará, Brazil)",
-      description: "Six identical air-conditioned suites at Casa Praiamar, on Arpoeiras Beach, Acaraú (Ceará, Brazil): double bed, mini fridge, Wi-Fi, smart TV and sea view.",
+      title: "Sea-View Suites | Casa Praiamar, Acaraú, Ceará, Brazil",
+      description: "Six identical air-conditioned suites with sea views at Casa Praiamar, Arpoeiras Beach, Acaraú (Ceará, Brazil): double bed, mini fridge, Wi-Fi and smart TV.",
       imageAlt: "The suite wing of Casa Praiamar at nightfall",
     },
     hero: { titleLines: ["Accommodations"], scroll: "Scroll to the next section" },
@@ -265,8 +285,8 @@ export const en: Content = {
   },
   environmentsPage: {
     metadata: {
-      title: "Spaces | Casa Praiamar, Arpoeiras Beach (Ceará, Brazil)",
-      description: "Pool, air-conditioned gourmet kitchen, rooftop, deck and beachfront garden: discover the spaces of Casa Praiamar, on Arpoeiras Beach, Acaraú (Ceará, Brazil).",
+      title: "Pool, Rooftop and Beachfront Deck | Casa Praiamar, Brazil",
+      description: "Pool, air-conditioned gourmet kitchen, sunset rooftop, deck and beachfront garden at Casa Praiamar, Arpoeiras Beach, Acaraú, on the coast of Ceará, Brazil.",
       imageAlt: "The pool at Casa Praiamar at sunset, in front of the gourmet kitchen",
     },
     hero: { titleLines: ["Spaces"], scroll: "Scroll to the next section" },
@@ -377,7 +397,7 @@ export const en: Content = {
   },
   aboutPage: {
     metadata: {
-      title: "About us | Casa Praiamar, Arpoeiras Beach (Ceará, Brazil)",
+      title: "About Us | Casa Praiamar, Arpoeiras Beach, Acaraú, Brazil",
       description: "The story of Casa Praiamar: a sophisticated beach house on Arpoeiras Beach, in Acaraú (Ceará, Brazil), born of a love for the sea, for kitesurfing and for the culture of Ceará.",
       imageAlt: "Casa Praiamar at nightfall, with the suite wing lit up and the pool illuminated",
     },
@@ -449,7 +469,7 @@ export const en: Content = {
   },
   experiencesPage: {
     metadata: {
-      title: "Experiences | Casa Praiamar, Arpoeiras Beach (Ceará, Brazil)",
+      title: "Experiences in Arpoeiras | Casa Praiamar, Acaraú, Brazil",
       description: "Unhurried days at Casa Praiamar, on Arpoeiras Beach, Acaraú (Ceará, Brazil): mornings on the deck, afternoons by the pool, sunset on the rooftop and everyone gathered around the table in the gourmet kitchen.",
       imageAlt: "The rooftop at Casa Praiamar at sunset, with kites over the sea",
     },
@@ -524,8 +544,8 @@ export const en: Content = {
   },
   contactPage: {
     metadata: {
-      title: "Contact | Casa Praiamar, Arpoeiras Beach (Ceará, Brazil)",
-      description: "Get in touch with the Casa Praiamar team, on Arpoeiras Beach, Acaraú (Ceará, Brazil): phone, Instagram, address, map and frequently asked questions.",
+      title: "Contact and Bookings | Casa Praiamar, Acaraú, Brazil",
+      description: "Contact Casa Praiamar and ask about dates for your stay on Arpoeiras Beach, Acaraú (Ceará, Brazil): WhatsApp, phone, Instagram, address, map and FAQ.",
       imageAlt: "Deck beneath the wooden pergola, with a red hammock, a terracotta sofa and the sea in the background",
     },
     title: "Get in touch",

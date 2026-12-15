@@ -9,9 +9,29 @@ import type { Content } from "../types";
  */
 export const fr = frenchTypography<Content>({
   metadata: {
-    title: "Casa Praiamar | Maison de plage de luxe à Arpoeiras, Ceará (Brésil)",
-    description: "Maison de plage pour les groupes sur la plage d’Arpoeiras, à Acaraú (Ceará, Brésil) : six suites climatisées, jusqu’à 24 personnes et personnel inclus. Renseignez-vous sur les disponibilités.",
+    title: "Casa Praiamar | Maison de plage de luxe à Arpoeiras, Acaraú (Brésil)",
+    description: "Maison de plage haut de gamme face à la mer sur la plage d’Arpoeiras, à Acaraú, côte ouest du Ceará et destination de kitesurf au Brésil : 6 suites, jusqu’à 24 personnes, personnel inclus.",
     imageAlt: "La Casa Praiamar au coucher du soleil, avec des transats sur la pelouse et des cocotiers",
+  },
+  seo: {
+    beach: "Plage d’Arpoeiras",
+    region: "Côte ouest du Ceará",
+    amenities: [
+      "Face à la mer",
+      "Piscine",
+      "Climatisation",
+      "Wi-Fi",
+      "Smart TV",
+      "Minibar",
+      "Vue sur la mer",
+      "Cuisine gourmet climatisée",
+      "Rooftop avec vue sur le coucher du soleil",
+      "Deck couvert avec pergola",
+      "Linge de lit et de bain",
+      "Cuisinière",
+      "Femme de chambre",
+      "Sécurité de nuit",
+    ],
   },
   ui: {
     skipLink: "Aller au contenu",
@@ -184,8 +204,8 @@ export const fr = frenchTypography<Content>({
   },
   suitesPage: {
     metadata: {
-      title: "Suites | Casa Praiamar, plage d’Arpoeiras (Ceará, Brésil)",
-      description: "Six suites climatisées et identiques à la Casa Praiamar, sur la plage d’Arpoeiras, à Acaraú (Ceará, Brésil) : lit double, minibar, Wi-Fi, smart TV et vue sur la mer.",
+      title: "Suites vue mer | Casa Praiamar, Acaraú (Brésil)",
+      description: "Six suites climatisées et identiques avec vue sur la mer à la Casa Praiamar, plage d’Arpoeiras, à Acaraú (Ceará, Brésil) : lit double, minibar, Wi-Fi et smart TV.",
       imageAlt: "L’aile des suites de la Casa Praiamar à la tombée de la nuit",
     },
     hero: { titleLines: ["Hébergement"], scroll: "Faire défiler jusqu’à la section suivante" },
@@ -268,8 +288,8 @@ export const fr = frenchTypography<Content>({
   },
   environmentsPage: {
     metadata: {
-      title: "Espaces | Casa Praiamar, plage d’Arpoeiras (Ceará, Brésil)",
-      description: "Piscine, cuisine gourmet climatisée, rooftop, deck et jardin face à la mer : découvrez les espaces de la Casa Praiamar, sur la plage d’Arpoeiras, à Acaraú (Ceará, Brésil).",
+      title: "Piscine, rooftop et deck face à la mer | Casa Praiamar",
+      description: "Piscine, cuisine gourmet climatisée, rooftop au coucher du soleil, deck et jardin face à la mer à la Casa Praiamar, plage d’Arpoeiras, Acaraú, côte du Ceará (Brésil).",
       imageAlt: "La piscine de la Casa Praiamar au coucher du soleil, devant la cuisine gourmet",
     },
     hero: { titleLines: ["Espaces"], scroll: "Faire défiler jusqu’à la section suivante" },
@@ -380,7 +400,7 @@ export const fr = frenchTypography<Content>({
   },
   aboutPage: {
     metadata: {
-      title: "Qui sommes-nous | Casa Praiamar, plage d’Arpoeiras (Ceará, Brésil)",
+      title: "Qui sommes-nous | Casa Praiamar, plage d’Arpoeiras (Brésil)",
       description: "L’histoire de la Casa Praiamar : une maison de plage raffinée sur la plage d’Arpoeiras, à Acaraú (Ceará, Brésil), née d’un amour pour la mer, pour le kitesurf et pour la culture du Ceará.",
       imageAlt: "La Casa Praiamar à la tombée de la nuit, avec l’aile des suites éclairée et la piscine illuminée",
     },
@@ -452,7 +472,7 @@ export const fr = frenchTypography<Content>({
   },
   experiencesPage: {
     metadata: {
-      title: "Expériences | Casa Praiamar, plage d’Arpoeiras (Ceará, Brésil)",
+      title: "Expériences à Arpoeiras | Casa Praiamar, Acaraú (Brésil)",
       description: "Des journées sans hâte à la Casa Praiamar, sur la plage d’Arpoeiras, à Acaraú (Ceará, Brésil) : matinées sur le deck, après-midi au bord de la piscine, coucher du soleil sur le rooftop et la table réunie dans la cuisine gourmet.",
       imageAlt: "Le rooftop de la Casa Praiamar au coucher du soleil, avec des voiles de kitesurf au-dessus de la mer",
     },
@@ -527,8 +547,8 @@ export const fr = frenchTypography<Content>({
   },
   contactPage: {
     metadata: {
-      title: "Contact | Casa Praiamar, plage d’Arpoeiras (Ceará, Brésil)",
-      description: "Contactez l’équipe de la Casa Praiamar, sur la plage d’Arpoeiras, à Acaraú (Ceará, Brésil) : téléphone, Instagram, adresse, carte et questions fréquentes.",
+      title: "Contact et réservations | Casa Praiamar, Acaraú (Brésil)",
+      description: "Contactez la Casa Praiamar et renseignez-vous sur les dates de votre séjour sur la plage d’Arpoeiras, à Acaraú (Ceará, Brésil) : WhatsApp, téléphone, Instagram, adresse, carte et FAQ.",
       imageAlt: "Le deck sous la pergola en bois, avec un hamac rouge, un canapé terracotta et la mer en arrière-plan",
     },
     title: "Nous contacter",
