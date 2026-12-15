@@ -18,7 +18,8 @@
     "validate:browser": "node scripts/validate-site.mjs",
     "map:worker": "node scripts/copy-map-worker.mjs",
     "brand:favicon": "node scripts/generate-favicons.mjs",
-    "brand:share": "node scripts/generate-share-images.mjs"
+    "brand:share": "node scripts/generate-share-images.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "maplibre-gl": "6.17.0",

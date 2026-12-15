@@ -1,0 +1,28 @@
+# IndexNow (15/12/2026, pedido do proprietário): depois de cada publicação de produção da Vercel, avisa Bing, Yandex
+# e os outros buscadores do protocolo que as páginas do site mudaram. Também pode ser rodado à mão na aba Actions.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow.mjs

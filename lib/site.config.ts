@@ -18,4 +18,9 @@ export const siteConfig = {
    * por mais que estes minutos, ao voltar a página recarrega do topo, com a tela de abertura.
    */
   idleRefreshMinutes: 30,
+  /**
+   * IndexNow (15/12/2026, pedido do proprietário): chave pública que avisa Bing, Yandex e outros buscadores quando o site
+   * muda. Não é segredo: o arquivo public/<chave>.txt prova que o domínio é nosso. Usada por scripts/indexnow.mjs.
+   */
+  indexNowKey: "60468dc7fe36e8c0b869e5e7c306f73d",
 } as const;

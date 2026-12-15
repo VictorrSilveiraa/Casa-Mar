@@ -33,3 +33,14 @@ test("FAQ: 12 questions on /contato, the 7 marked home: true on the home page, i
   }
   assert.match(await read("../app/[lang]/contato/page.tsx"), /<FaqSection id="perguntas" source="contato" all \/>/);
 });
+
+test("IndexNow: key file matches the configured key and the workflow runs after production deploys", async () => {
+  const config = await read("../lib/site.config.ts");
+  const key = config.match(/indexNowKey:\s*"([0-9a-f]{32})"/)?.[1];
+  assert.ok(key, "indexNowKey");
+  assert.equal((await read(`../public/${key}.txt`)).trim(), key);
+  const workflow = await read("../.github/workflows/indexnow.yml");
+  assert.match(workflow, /deployment_status/);
+  assert.match(workflow, /environment == 'Production'/);
+  assert.match(workflow, /node scripts\/indexnow\.mjs/);
+});
