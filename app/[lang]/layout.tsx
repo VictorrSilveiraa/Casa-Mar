@@ -6,6 +6,7 @@ import { clientCopy } from "@/lib/i18n/dictionaries";
 import { siteOrigin } from "@/lib/i18n/metadata";
 import { getI18n } from "@/lib/i18n/server";
 import { I18nProvider } from "@/components/I18nProvider";
+import { IdleRefresh } from "@/components/IdleRefresh";
 import { Loader } from "@/components/Loader";
 import { MotionController } from "@/components/MotionController";
 import "../globals.css";
@@ -60,7 +61,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body>
         <I18nProvider value={{ locale, copy: clientCopy(content), alts }}>
-          <Loader />{children}<MotionController />
+          <Loader />{children}<MotionController /><IdleRefresh />
         </I18nProvider>
       </body>
     </html>

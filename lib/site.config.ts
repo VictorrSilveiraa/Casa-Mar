@@ -12,4 +12,9 @@ export const siteConfig = {
   phone: { display: "(85) 98512-8209", international: "+55 85 98512-8209", e164: "+5585985128209" },
   address: { street: "Av. Central da Praia de Arpoeiras", locality: "Acaraú, Ceará" },
   googleProfileUrl: "https://share.google/fRLJz8rDYVFla7LPF",
+  /**
+   * Retorno depois de muito tempo (15/12/2026, pedido do proprietário): se a aba ficou escondida
+   * por mais que estes minutos, ao voltar a página recarrega do topo, com a tela de abertura.
+   */
+  idleRefreshMinutes: 30,
 } as const;
