@@ -22,8 +22,9 @@ const ArrowIcon = () => <svg viewBox="0 0 24 24"><path d="M12 5v14M6.5 13.5 12 1
  */
 const SWAP_MS = 300;
 
-export function FaqList() {
-  const { items } = useI18n().copy.faq;
+export function FaqList({ all = false }: { all?: boolean }) {
+  const faq = useI18n().copy.faq;
+  const items = all ? faq.items : faq.items.filter((item) => item.home);
   const pending = useRef(false);
 
   const onRowClick = (event: MouseEvent<HTMLElement>) => {

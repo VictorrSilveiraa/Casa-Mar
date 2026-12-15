@@ -24,3 +24,12 @@ test("JSON-LD describes the FAQ on the home page and the suite model", async () 
   assert.match(data, /"@type": "Suite"/);
   assert.doesNotMatch(data, /aggregateRating|priceRange|checkinTime/);
 });
+
+test("FAQ: 12 questions on /contato, the 7 marked home: true on the home page, in every language", async () => {
+  for (const file of ["../lib/content.ts", "../lib/i18n/content/en.ts", "../lib/i18n/content/es.ts", "../lib/i18n/content/fr.ts"]) {
+    const source = await read(file);
+    assert.equal((source.match(/\{ home: true, question:/g) ?? []).length, 7, file);
+    assert.equal((source.match(/\{ home: false, question:/g) ?? []).length, 5, file);
+  }
+  assert.match(await read("../app/[lang]/contato/page.tsx"), /<FaqSection id="perguntas" source="contato" all \/>/);
+});

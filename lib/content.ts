@@ -203,12 +203,23 @@ export const content = {
       pause: "Pausar fotos",
       play: "Retomar fotos",
     },
+    /**
+     * 12 perguntas (15/12/2026, aprovadas pelo proprietário para o GEO): /contato mostra todas; a home só as marcadas
+     * com home: true (as 7 mais importantes). A ordem vale para as duas páginas.
+     */
     items: [
-      { question: "Qual é a capacidade da Casa Praiamar?", answer: "A casa tem capacidade máxima para 24 hóspedes e dispõe de seis suítes climatizadas." },
-      { question: "A hospedagem inclui equipe?", answer: "Sim. Durante a estadia, estão incluídos os serviços de cozinheira, camareira e segurança noturna." },
-      { question: "A casa fornece roupas de cama e banho?", answer: "Sim. As roupas de cama e banho são disponibilizadas, com trocas realizadas a cada três dias." },
-      { question: "Alimentação e bebidas estão incluídas?", answer: "Não. Alimentos, bebidas e itens de higiene pessoal não estão incluídos na hospedagem." },
-      { question: "Como consultar datas e condições de reserva?", answer: "Entre em contato com nossa equipe para verificar disponibilidade, condições e demais detalhes da sua estadia." },
+      { home: true, question: "Qual é a capacidade da Casa Praiamar?", answer: "A casa tem capacidade máxima para 24 hóspedes e dispõe de seis suítes climatizadas." },
+      { home: true, question: "Onde fica a Casa Praiamar?", answer: "Na Praia de Arpoeiras, em Acaraú, no litoral oeste do Ceará. A casa fica frente ao mar, na Av. Central da Praia de Arpoeiras." },
+      { home: true, question: "Como são as suítes?", answer: "As seis suítes são iguais. Todas têm cama de casal, ar-condicionado, frigobar, Wi-Fi, Smart TV e vista para o mar." },
+      { home: true, question: "Quais ambientes a casa oferece?", answer: "Piscina, cozinha gourmet climatizada, rooftop com vista para o mar e o pôr do sol, deck coberto com pergolado, jardim frente ao mar e ambientes sociais." },
+      { home: true, question: "A hospedagem inclui equipe?", answer: "Sim. Durante a estadia, estão incluídos os serviços de cozinheira, camareira e segurança noturna." },
+      { home: true, question: "Alimentação e bebidas estão incluídas?", answer: "Não. Alimentos, bebidas e itens de higiene pessoal não estão incluídos na hospedagem." },
+      { home: true, question: "Como consultar datas e condições de reserva?", answer: "Entre em contato com nossa equipe para verificar disponibilidade, condições e demais detalhes da sua estadia." },
+      { home: false, question: "A casa fica de frente para o mar?", answer: "Sim. A Casa Praiamar tem jardim frente ao mar, e todas as suítes têm vista para o mar." },
+      { home: false, question: "A casa é indicada para grupos?", answer: "Sim. A Casa Praiamar foi pensada para receber grupos de até 24 hóspedes, em seis suítes, com equipe incluída e espaços para estar juntos." },
+      { home: false, question: "A casa fornece roupas de cama e banho?", answer: "Sim. As roupas de cama e banho são disponibilizadas, com trocas realizadas a cada três dias." },
+      { home: false, question: "A Praia de Arpoeiras é boa para kitesurf?", answer: "A Praia de Arpoeiras fica no litoral oeste do Ceará, uma região conhecida como destino de kitesurf." },
+      { home: false, question: "Como falar com a Casa Praiamar?", answer: "Pelo WhatsApp ou telefone (85) 98512-8209, ou pelo Instagram @casa.praiamar." },
     ],
   },
   /** Página de suítes (03/12/2026, pedido do proprietário): as seis suítes são iguais, por isso a página apresenta o padrão único. */

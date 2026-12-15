@@ -122,7 +122,8 @@ export function structuredData(locale: Locale, content: Content, page: PageKey, 
       "@type": "FAQPage",
       "@id": `${url}#faq`,
       inLanguage: localeMeta[locale].htmlLang,
-      mainEntity: content.faq.items.map((item) => ({
+      // Só as perguntas que a página mostra: 7 na home, todas no contato.
+      mainEntity: content.faq.items.filter((item) => page === "contact" || item.home).map((item) => ({
         "@type": "Question",
         name: item.question,
         acceptedAnswer: { "@type": "Answer", text: item.answer },

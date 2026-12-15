@@ -10,9 +10,9 @@ const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties
 
 /**
  * Perguntas frequentes (09/12/2026), shared by the home and /contato: title and action on top; photos and the quote on the
- * left, the questions on the right. On the phone: title, photos, quote, questions, action. `source` names the page for trackEvent.
+ * left, the questions on the right. On the phone: title, photos, quote, questions, action. `source` names the page for trackEvent. `all`: /contato shows every question; the home only those with home: true (15/12/2026).
  */
-export async function FaqSection({ id = "informacoes", source = "faq" }: { id?: string; source?: string }) {
+export async function FaqSection({ id = "informacoes", source = "faq", all = false }: { id?: string; source?: string; all?: boolean }) {
   const content = await getContent();
   const titleId = `${id}-title`;
   return (
@@ -24,7 +24,7 @@ export async function FaqSection({ id = "informacoes", source = "faq" }: { id?: 
           <FaqGallery />
           <p className={styles.quote} data-reveal="fade" style={delay(420)}>{content.faq.quote}</p>
         </div>
-        <div className={styles.list}><FaqList /></div>
+        <div className={styles.list}><FaqList all={all} /></div>
       </div>
     </section>
   );

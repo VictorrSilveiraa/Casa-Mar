@@ -96,7 +96,7 @@ export default async function ContactPage() {
 
       <LocationSection />
 
-      <FaqSection id="perguntas" source="contato" />
+      <FaqSection id="perguntas" source="contato" all />
     </main>
     <Footer />
     <StructuredData page="contact" />
