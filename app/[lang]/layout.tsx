@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { siteConfig } from "@/lib/site.config";
 import { localeMeta, locales } from "@/lib/i18n/config";
 import { clientCopy } from "@/lib/i18n/dictionaries";
-import { siteOrigin } from "@/lib/i18n/metadata";
+import { shareImage, siteOrigin } from "@/lib/i18n/metadata";
 import { getI18n } from "@/lib/i18n/server";
 import { I18nProvider } from "@/components/I18nProvider";
 import { IdleRefresh } from "@/components/IdleRefresh";
@@ -35,10 +35,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, content } = await getI18n();
+  const image = shareImage("home", content.metadata.imageAlt);
   return {
     metadataBase: new URL(siteOrigin),
     title: content.metadata.title,
     description: content.metadata.description,
+    applicationName: siteConfig.name,
+    appleWebApp: { title: siteConfig.name },
     robots: { index: true, follow: true },
     openGraph: {
       type: "website",
@@ -46,9 +49,9 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: siteConfig.name,
       title: content.metadata.title,
       description: content.metadata.description,
-      images: [{ url: "/media/hero-entardecer-1440.webp", width: 1440, height: 960, alt: content.metadata.imageAlt }],
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title: content.metadata.title, description: content.metadata.description, images: ["/media/hero-entardecer-1440.webp"] },
+    twitter: { card: "summary_large_image", title: content.metadata.title, description: content.metadata.description, images: [{ url: image.url, alt: image.alt }] },
   };
 }
 

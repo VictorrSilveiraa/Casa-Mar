@@ -36,7 +36,7 @@ const CHAPTERS: Content["aboutPage"]["chapters"]["length"] = 3;
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, content } = await getI18n();
   const { metadata } = content.aboutPage;
-  return pageMetadata(locale, "about", { title: metadata.title, description: metadata.description, image: { url: imageUrl("aboutBanner", 1440, "webp"), width: 1440, height: 960, alt: metadata.imageAlt } });
+  return pageMetadata(locale, "about", { title: metadata.title, description: metadata.description, imageAlt: metadata.imageAlt });
 }
 
 /** The overline of each chapter: its number, a hairline drawn from the left, its name. */

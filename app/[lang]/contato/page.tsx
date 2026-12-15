@@ -4,7 +4,7 @@ import { content as source } from "@/lib/content";
 import { getI18n } from "@/lib/i18n/server";
 import { pageMetadata } from "@/lib/i18n/metadata";
 import { googleProfile, instagram, phoneFor, reservationFor } from "@/lib/contact";
-import { imageUrl, type ImageKey } from "@/lib/images";
+import { type ImageKey } from "@/lib/images";
 import { routeLinks } from "@/lib/location";
 import { siteConfig } from "@/lib/site.config";
 import { FaqSection } from "@/components/FaqSection";
@@ -22,7 +22,7 @@ const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, content } = await getI18n();
   const { metadata } = content.contactPage;
-  return pageMetadata(locale, "contact", { title: metadata.title, description: metadata.description, image: { url: imageUrl(image, 1440, "webp"), width: 1440, height: 960, alt: metadata.imageAlt } });
+  return pageMetadata(locale, "contact", { title: metadata.title, description: metadata.description, imageAlt: metadata.imageAlt });
 }
 
 /** An outbound link with the diagonal arrow that moves on hover (docs/REGRAS-INTERACAO.md: data-nudge="diagonal"). */

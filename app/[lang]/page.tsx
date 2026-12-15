@@ -20,7 +20,7 @@ import styles from "./page.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, content } = await getI18n();
-  return pageMetadata(locale, "home", { title: content.metadata.title, description: content.metadata.description, image: { url: "/media/hero-entardecer-1440.webp", width: 1440, height: 960, alt: content.metadata.imageAlt } });
+  return pageMetadata(locale, "home", { title: content.metadata.title, description: content.metadata.description, imageAlt: content.metadata.imageAlt });
 }
 
 export default async function Home() {

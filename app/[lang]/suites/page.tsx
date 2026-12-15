@@ -20,7 +20,7 @@ const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, content } = await getI18n();
   const { metadata } = content.suitesPage;
-  return pageMetadata(locale, "suites", { title: metadata.title, description: metadata.description, image: { url: imageUrl("suitesBanner", 1440, "webp"), width: 1440, height: 960, alt: metadata.imageAlt } });
+  return pageMetadata(locale, "suites", { title: metadata.title, description: metadata.description, imageAlt: metadata.imageAlt });
 }
 
 /**

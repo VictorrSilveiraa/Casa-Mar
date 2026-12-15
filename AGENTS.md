@@ -221,6 +221,7 @@ Não existe motor de reservas. **Nunca simular disponibilidade nem confirmar res
 
 - Metas (mobile): LCP baixo (imagem do hero priorizada), CLS ≈ 0, JS mínimo. Se for possível medir com Lighthouse, mirar ≥ 90 em performance e ≥ 95 em acessibilidade e SEO, e relatar os números reais.
 - `lang` do idioma da página (`pt-BR`, `en`, `es`, `fr`), título e descrição conforme `docs/CONTEUDO.md` (e suas traduções), Open Graph e Twitter card com foto real, canonical somente se `siteUrl` estiver configurado, `robots`, sitemap quando o framework permitir, favicon, página 404.
+- **Prévias de compartilhamento (15/12/2026, pedido do proprietário):** cada página tem uma imagem 1200 × 630 JPEG (foto real + logo branca, sem texto) em `public/share/`, gerada por `npm run brand:share` a partir de `lib/share.ts`; título, descrição e `alt` vêm traduzidos das metatags. Ao trocar uma foto, rode o script e suba `shareImageVersion` para furar o cache do WhatsApp/Facebook.
 - JSON-LD apenas com dados verificados: nome, descrição e localidade (Acaraú, CE, BR). Sem endereço de rua, telefone, avaliações, preços ou estrelas.
 - Sem vídeo de fundo.
 

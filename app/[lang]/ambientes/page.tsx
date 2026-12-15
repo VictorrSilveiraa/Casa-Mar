@@ -26,7 +26,7 @@ const CHAPTERS: Content["environmentsPage"]["chapters"]["length"] = 5;
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, content } = await getI18n();
   const { metadata } = content.environmentsPage;
-  return pageMetadata(locale, "environments", { title: metadata.title, description: metadata.description, image: { url: imageUrl("environmentsBanner", 1440, "webp"), width: 1440, height: 960, alt: metadata.imageAlt } });
+  return pageMetadata(locale, "environments", { title: metadata.title, description: metadata.description, imageAlt: metadata.imageAlt });
 }
 
 /** The overline of each chapter: its number, a hairline drawn from the left, the space's name. */
