@@ -1,0 +1,349 @@
+/*
+ * Política de Privacidade e Termos de Uso (19/12/2026). Página editorial, off-white do início ao fim (cabeçalho claro,
+ * como em /contato), para leitura longa:
+ *   overline · título · frase · data            (largura total)
+ *   índice fixo (desktop)  |  resumo em areia, seções numeradas, link para o outro documento
+ * No celular o índice vira uma gaveta "Nesta página" acima do resumo. Tipos só pelos tokens (docs/REGRAS-TIPOGRAFIA.md):
+ * título no papel do contato (Display, MAIÚSCULAS), títulos das seções em Display M, texto em Corpo, rótulos em Overline/UI.
+ * Breakpoints: 1100px (índice mais estreito) e 900px (coluna única).
+ */
+.page { padding: calc(var(--header-h) + clamp(3rem, 6vw, 6rem)) 0 var(--section-y); }
+
+.layout {
+  --aside: minmax(15rem, 19rem);
+  width: min(calc(100% - 2 * var(--gutter)), var(--container));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: var(--aside) minmax(0, 1fr);
+  grid-template-areas: "intro intro" "aside body";
+  column-gap: clamp(3rem, 7vw, 8rem);
+  row-gap: clamp(3rem, 5vw, 5rem);
+}
+
+/* ---- alto ---- */
+.intro {
+  grid-area: intro;
+  padding-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--color-line);
+}
+.overline {
+  margin: 0 0 1.5rem;
+  color: var(--color-olive-deep);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-eyebrow);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+.title {
+  max-width: 54rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: 300;
+  font-optical-sizing: auto;
+  line-height: var(--leading-heading);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.lead {
+  max-width: 40rem;
+  margin: clamp(1.5rem, 2.4vw, 2rem) 0 0;
+  color: var(--color-copy);
+  font-family: var(--font-sans);
+  font-size: var(--text-lead);
+  font-weight: 300;
+  line-height: var(--leading-lead);
+  letter-spacing: var(--tracking-body);
+  text-wrap: pretty;
+}
+.updated {
+  margin: 1.5rem 0 0;
+  color: var(--color-olive-deep);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: .03em;
+}
+
+/* ---- índice ---- */
+.aside { grid-area: aside; }
+/* O índice acompanha a leitura só quando cabe inteiro na janela; em telas baixas fica no lugar, sem rolagem própria. */
+@media (min-height: 860px) {
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    max-height: calc(100svh - var(--header-h) - 4rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+}
+.tocLabel {
+  margin: 0 0 .75rem;
+  color: var(--color-olive-deep);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-eyebrow);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+.tocList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  --underline-y: .5rem;
+}
+.tocList a {
+  display: flex;
+  width: fit-content;
+  min-height: var(--target-min);
+  align-items: center;
+  gap: .875rem;
+  padding-block: .25rem;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: .03em;
+  text-decoration: none;
+}
+.tocNumber {
+  flex: none;
+  min-width: 1.5rem;
+  color: var(--color-olive-deep);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-label);
+  font-weight: 400;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gaveta do índice, só no celular. */
+.tocMobile { display: none; }
+
+/* ---- corpo ---- */
+.body { grid-area: body; min-width: 0; max-width: 46rem; }
+
+.summary {
+  margin: 0 0 clamp(3rem, 5vw, 4.5rem);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background: var(--color-sand);
+}
+.summaryTitle {
+  margin: 0 0 1.25rem;
+  color: var(--color-ink);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-eyebrow);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+.summary ul { display: grid; gap: .875rem; margin: 0; padding: 0; list-style: none; }
+.summary li {
+  position: relative;
+  padding-left: 1.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: var(--leading-lead);
+  letter-spacing: var(--tracking-body);
+  text-wrap: pretty;
+}
+/* Fio terracota como marcador (decorativo, AGENTS.md §7). */
+.summary li::before {
+  content: "";
+  position: absolute;
+  top: .8em;
+  left: 0;
+  width: 1rem;
+  height: 1px;
+  background: var(--color-terracotta);
+}
+
+.section {
+  padding-block: clamp(2.25rem, 3.5vw, 3rem);
+  border-top: 1px solid var(--color-line);
+  scroll-margin-top: calc(var(--header-h) + 1.5rem);
+}
+.sectionTitle {
+  display: grid;
+  gap: .75rem;
+  margin: 0 0 1.25rem;
+  color: var(--color-ink);
+  font-family: var(--font-display-regular);
+  font-size: var(--text-h3);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  line-height: var(--leading-highlight);
+  letter-spacing: -.005em;
+  text-wrap: balance;
+}
+.sectionNumber {
+  color: var(--color-olive-deep);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-label);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: var(--tracking-eyebrow);
+  font-variant-numeric: tabular-nums;
+}
+
+.paragraph,
+.list li,
+.identity dd {
+  color: var(--color-copy);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+  text-wrap: pretty;
+}
+.paragraph { margin: 0 0 1rem; }
+.paragraph:last-child { margin-bottom: 0; }
+
+.list { display: grid; gap: .75rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.list:last-child { margin-bottom: 0; }
+.list li { position: relative; padding-left: 1.5rem; }
+.list li::before {
+  content: "";
+  position: absolute;
+  top: .85em;
+  left: 0;
+  width: .5rem;
+  height: 1px;
+  background: var(--color-terracotta);
+}
+.term { color: var(--color-ink); font-family: var(--font-sans-ui); font-weight: 400; }
+
+/* Identificação e contato (lib/site.config.ts). */
+.identity {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 1.75rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--color-line);
+}
+.identity div { display: grid; align-content: start; gap: .375rem; }
+.identity dt {
+  color: var(--color-olive-deep);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-label);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: .02em;
+}
+.identity dd { margin: 0; color: var(--color-ink); }
+.identity a { color: inherit; }
+
+/* ---- o outro documento ---- */
+.related {
+  display: grid;
+  gap: .75rem;
+  margin-top: clamp(1rem, 2vw, 2rem);
+  padding-top: clamp(2.5rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--color-ink);
+}
+.relatedLabel {
+  margin: 0;
+  color: var(--color-olive-deep);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-eyebrow);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+.relatedLink {
+  display: inline-flex;
+  width: fit-content;
+  min-height: var(--target-min);
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 300;
+  font-optical-sizing: auto;
+  line-height: var(--leading-heading);
+  letter-spacing: -.02em;
+  text-decoration: none;
+  --underline-y: -.25rem;
+}
+.relatedArrow { display: inline-flex; }
+.relatedArrow svg { width: clamp(1.75rem, 2.4vw, 2.25rem); height: auto; }
+
+/* ---- notebooks menores ---- */
+@media (max-width: 1100px) {
+  .layout { --aside: minmax(13rem, 15rem); column-gap: 3rem; }
+}
+
+/* ---- celular e tablet: coluna única, índice em gaveta ---- */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "body"; row-gap: 2rem; }
+  .aside { display: none; }
+  /* a gaveta do índice traz o próprio fio, então o alto fica sem linha */
+  .intro { padding-bottom: 0; border-bottom: 0; }
+  .body { max-width: none; }
+
+  .tocMobile {
+    display: block;
+    margin-bottom: 2rem;
+    border-block: 1px solid var(--color-line);
+  }
+  .tocMobile summary {
+    display: flex;
+    min-height: 60px;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--color-ink);
+    font-family: var(--font-sans-ui);
+    font-size: var(--text-eyebrow);
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    list-style: none;
+    cursor: pointer;
+  }
+  .tocMobile summary::-webkit-details-marker { display: none; }
+  .tocMobile .tocList { padding-bottom: 1rem; }
+
+  .mark { position: relative; display: block; width: .75rem; height: .75rem; flex: none; }
+  .mark::before,
+  .mark::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--dur) var(--ease-out);
+  }
+  .mark::after { transform: rotate(90deg); }
+  .tocMobile details[open] .mark::after { transform: rotate(0deg); }
+
+  @supports (interpolate-size: allow-keywords) {
+    .tocMobile details { interpolate-size: allow-keywords; }
+    .tocMobile details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size var(--dur) var(--ease-out), content-visibility var(--dur) allow-discrete;
+    }
+    .tocMobile details[open]::details-content { block-size: auto; }
+  }
+
+  .identity { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark::before, .mark::after, .tocMobile details::details-content { transition: none; }
+}

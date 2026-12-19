@@ -1,4 +1,5 @@
 import type { Content } from "../types";
+import { enLegal, enPrivacyPage, enTermsPage } from "./legal.en";
 
 /**
  * English (11/12/2026). Translated from lib/content.ts, which stays the source: same facts, same structure, nothing added.
@@ -612,5 +613,17 @@ export const en: Content = {
       instagram: "Instagram",
       action: "Plan your stay",
     },
+    legal: {
+      label: "Legal information",
+      rights: "© {year} Casa Praiamar. All rights reserved.",
+      links: [
+        { label: "Privacy policy", href: "/politica-de-privacidade" },
+        { label: "Terms of use", href: "/termos-de-uso" },
+      ],
+      credit: "Developed by",
+    },
   },
+  legal: enLegal,
+  privacyPage: enPrivacyPage,
+  termsPage: enTermsPage,
 };

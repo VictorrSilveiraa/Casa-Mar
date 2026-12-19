@@ -22,7 +22,8 @@ const absolute = (path: string) => `${origin}${path}`;
 /** Label of a page in the site menu (content.menu.primary), used as the breadcrumb name. */
 function pageLabel(content: Content, page: PageKey): string {
   const href = `/${slugs.pt[page]}`;
-  return content.menu.primary.find((item) => item.href === href)?.label ?? siteConfig.name;
+  const legal = page === "privacy" ? content.privacyPage.title : page === "terms" ? content.termsPage.title : null;
+  return legal ?? content.menu.primary.find((item) => item.href === href)?.label ?? siteConfig.name;
 }
 
 function business(locale: Locale, content: Content) {
@@ -87,6 +88,7 @@ export function structuredData(locale: Locale, content: Content, page: PageKey, 
       inLanguage: localeMeta[locale].htmlLang,
       isPartOf: { "@id": websiteId },
       about: { "@id": businessId },
+      ...(page === "privacy" || page === "terms" ? { dateModified: siteConfig.legal.updatedAt } : {}),
       primaryImageOfPage: { "@type": "ImageObject", url: `${origin}${shareImageUrl(page)}`, width: 1200, height: 630 },
       ...(page === "home" ? {} : { breadcrumb: { "@id": `${url}#breadcrumb` } }),
     },

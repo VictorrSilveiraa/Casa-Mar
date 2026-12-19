@@ -1,4 +1,5 @@
 import type { Content } from "../types";
+import { esLegal, esPrivacyPage, esTermsPage } from "./legal.es";
 
 /**
  * Español (11/12/2026). Traducido de lib/content.ts, que sigue siendo la fuente: mismos hechos, misma estructura, nada añadido.
@@ -613,5 +614,17 @@ export const es: Content = {
       instagram: "Instagram",
       action: "Consultar su estancia",
     },
+    legal: {
+      label: "Información legal",
+      rights: "© {year} Casa Praiamar. Todos los derechos reservados.",
+      links: [
+        { label: "Política de privacidad", href: "/politica-de-privacidade" },
+        { label: "Términos de uso", href: "/termos-de-uso" },
+      ],
+      credit: "Desarrollado por",
+    },
   },
+  legal: esLegal,
+  privacyPage: esPrivacyPage,
+  termsPage: esTermsPage,
 };

@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { brandAssets } from "@/lib/brand";
 import { routeLinks } from "@/lib/location";
 import { instagram, phoneFor } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics";
+import { fill } from "@/lib/i18n/format";
+import { siteConfig } from "@/lib/site.config";
 import { useI18n, useLocalizedHref } from "./I18nProvider";
 import { LocationGlyph } from "./LocationIcons";
 import { ReserveLink } from "./ReserveLink";
@@ -13,6 +15,16 @@ import styles from "./Footer.module.css";
 
 const symbol = brandAssets.footer.symbol;
 const STACK_QUERY = "(max-width: 900px)";
+const developer = siteConfig.developer as { name: string; logo: string; logoWidth: number; logoHeight: number; url: string };
+/** The year never changes while the page is open, so nothing to subscribe to. */
+const noSubscription = () => () => {};
+const currentYear = () => new Date().getFullYear();
+
+/** Køben lockup (white SVG, 2.6 kB): a plain <img>, since next/image adds nothing to a small vector file. */
+function DeveloperLogo() {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={styles.creditLogo} src={developer.logo} alt={developer.name} width={developer.logoWidth} height={developer.logoHeight} loading="lazy" decoding="async" />;
+}
 
 /**
  * Rodapé (08/12/2026). Três comportamentos, todos ligados aqui:
@@ -20,9 +32,12 @@ const STACK_QUERY = "(max-width: 900px)";
  * 2. Revelação por baixo: quando o rodapé cabe na tela, ele fica preso ao pé da janela, atrás do <main>,
  *    e a página sobe descobrindo-o (body[data-footer-under]). --reveal (0 → 1) guia a profundidade.
  * 3. Entrada: na primeira vez que o rodapé aparece, os blocos sobem em sequência e as letras de PRAIAMAR nascem da base.
+ * Abaixo de PRAIAMAR, a barra legal (19/12/2026): direitos (ano automático), Política de privacidade e Termos de uso, crédito Køben.
  */
 export function Footer() {
-  const { locale, copy: { footer: copy } } = useI18n();
+  const { locale, year: renderedYear, copy: { footer: copy } } = useI18n();
+  // Copyright year: the server renders the year of the build; the browser moves it to the current year after hydration.
+  const year = useSyncExternalStore(noSubscription, currentYear, () => renderedYear);
   const href = useLocalizedHref();
   const phoneLink = phoneFor(locale);
   const footerRef = useRef<HTMLElement>(null);
@@ -185,6 +200,23 @@ export function Footer() {
                 <span key={index} className={styles.letter} style={{ "--i": index } as React.CSSProperties}>{letter}</span>
               ))}
             </span>
+          </p>
+        </div>
+
+        <div className={styles.legal} data-footer-item style={{ "--i": 4 } as React.CSSProperties}>
+          <p className={styles.rights}>{fill(copy.legal.rights, { year })}</p>
+          <nav className={styles.legalLinks} aria-label={copy.legal.label}>
+            <ul data-quiet>
+              {copy.legal.links.map((item) => (
+                <li key={item.href}><Link href={href(item.href)} data-underline>{item.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <p className={styles.credit}>
+            <span>{copy.legal.credit}</span>
+            {developer.url
+              ? <a className={styles.creditLink} href={developer.url} target="_blank" rel="noopener noreferrer"><DeveloperLogo /></a>
+              : <DeveloperLogo />}
           </p>
         </div>
       </div>

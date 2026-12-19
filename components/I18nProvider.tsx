@@ -6,7 +6,8 @@ import type { ClientCopy } from "@/lib/i18n/dictionaries";
 import { localizeHref } from "@/lib/i18n/routes";
 import type { ImageAlts } from "@/lib/i18n/types";
 
-type I18nValue = { locale: Locale; copy: ClientCopy; alts: ImageAlts };
+/** year: the year the page was rendered on the server (footer copyright; the browser moves it on by itself). */
+type I18nValue = { locale: Locale; copy: ClientCopy; alts: ImageAlts; year: number };
 
 const I18nContext = createContext<I18nValue | null>(null);
 

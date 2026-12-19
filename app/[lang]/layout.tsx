@@ -71,7 +71,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body>
-        <I18nProvider value={{ locale, copy: clientCopy(content), alts }}>
+        <I18nProvider value={{ locale, copy: clientCopy(content), alts, year: new Date().getFullYear() }}>
           <Loader />{children}<MotionController /><IdleRefresh />
         </I18nProvider>
       </body>

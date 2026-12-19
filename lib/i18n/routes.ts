@@ -5,14 +5,14 @@ import { defaultLocale, isLocale, locales, type Locale } from "./config";
  * proxy.ts traduz o endereço visível (/en/about) para a pasta (/en/quem-somos). Português não leva prefixo.
  * Para criar uma página nova: a pasta em app/[lang], uma chave aqui e o endereço em cada idioma.
  */
-export const pageKeys = ["home", "about", "suites", "environments", "experiences", "contact"] as const;
+export const pageKeys = ["home", "about", "suites", "environments", "experiences", "contact", "privacy", "terms"] as const;
 export type PageKey = (typeof pageKeys)[number];
 
 export const slugs: Record<Locale, Record<PageKey, string>> = {
-  pt: { home: "", about: "quem-somos", suites: "suites", environments: "ambientes", experiences: "experiencias", contact: "contato" },
-  en: { home: "", about: "about", suites: "suites", environments: "spaces", experiences: "experiences", contact: "contact" },
-  es: { home: "", about: "quienes-somos", suites: "suites", environments: "espacios", experiences: "experiencias", contact: "contacto" },
-  fr: { home: "", about: "a-propos", suites: "suites", environments: "espaces", experiences: "experiences", contact: "contact" },
+  pt: { home: "", about: "quem-somos", suites: "suites", environments: "ambientes", experiences: "experiencias", contact: "contato", privacy: "politica-de-privacidade", terms: "termos-de-uso" },
+  en: { home: "", about: "about", suites: "suites", environments: "spaces", experiences: "experiences", contact: "contact", privacy: "privacy-policy", terms: "terms-of-use" },
+  es: { home: "", about: "quienes-somos", suites: "suites", environments: "espacios", experiences: "experiencias", contact: "contacto", privacy: "politica-de-privacidad", terms: "terminos-de-uso" },
+  fr: { home: "", about: "a-propos", suites: "suites", environments: "espaces", experiences: "experiences", contact: "contact", privacy: "politique-de-confidentialite", terms: "conditions-d-utilisation" },
 };
 
 const pageBySlug = (locale: Locale, slug: string) => pageKeys.find((key) => slugs[locale][key] === slug) ?? null;

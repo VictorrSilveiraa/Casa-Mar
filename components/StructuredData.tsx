@@ -11,6 +11,8 @@ const pageMeta = (content: Content, page: PageKey) => ({
   environments: content.environmentsPage.metadata,
   experiences: content.experiencesPage.metadata,
   contact: content.contactPage.metadata,
+  privacy: content.privacyPage.metadata,
+  terms: content.termsPage.metadata,
 })[page];
 
 /** JSON-LD of one page (lib/structured-data.ts) in the language being rendered. `<` is escaped so text can never close the script. */

@@ -6,6 +6,8 @@
  * janela), o <main> sobe por cima do rodapé, que fica preso ao pé da tela. --reveal (0 → 1) dá a profundidade:
  * o palco sobe mais devagar que a página e a sombra se dissolve. Sem JS ou sem espaço: fluxo normal.
  * Breakpoints: 900px (gavetas, coluna única) e 1200px (grade em duas linhas).
+ * Barra legal (19/12/2026, pedido do proprietário), abaixo de PRAIAMAR: direitos | dois documentos | crédito Køben.
+ * No celular, centralizada e empilhada: documentos, crédito e direitos.
  */
 
 /* O <main> vira a "folha" que desliza sobre o rodapé. */
@@ -208,6 +210,74 @@
   color: transparent;
 }
 
+/* ---- barra legal ---- */
+.legal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 2rem;
+  width: min(calc(100% - 2 * var(--footer-edge)), var(--container));
+  margin: clamp(1.5rem, 2.4vw, 2.25rem) auto 0;
+  padding: 1.25rem 0 clamp(1.25rem, 2vw, 1.75rem);
+  border-top: 1px solid var(--color-line-inverse);
+}
+
+.rights,
+.credit {
+  margin: 0;
+  color: rgb(245 243 238 / .66);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-label);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .02em;
+}
+
+.legalLinks ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  --underline-y: .7rem;
+}
+.legalLinks a {
+  display: inline-flex;
+  min-height: var(--target-min);
+  align-items: center;
+  color: var(--color-copy);
+  font-family: var(--font-sans-ui);
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: .03em;
+  text-decoration: none;
+}
+
+.credit {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .75rem;
+}
+.creditLogo {
+  display: block;
+  width: auto;
+  height: clamp(1rem, 1.2vw, 1.125rem);
+  opacity: .9;
+}
+.creditLink {
+  display: inline-flex;
+  min-height: var(--target-min);
+  align-items: center;
+  transition: opacity var(--ui-out) var(--ui-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .creditLink:is(:hover, :focus-visible) { opacity: .7; transition-duration: var(--ui-in); }
+}
+
 .footer :focus-visible { outline-color: var(--color-background); }
 
 /* ---- entrada (só com movimento permitido; Footer.tsx põe data-motion="ready") ---- */
@@ -290,6 +360,19 @@
   .place { margin-top: 0; }
   .contactBody { padding-bottom: 1.75rem; }
   .action { width: 100%; margin-top: 1.25rem; }
+
+  /* barra legal: documentos, crédito e direitos, centralizados */
+  .legal {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: .75rem;
+    margin-top: 1.25rem;
+    padding: 1rem 0 1.75rem;
+    text-align: center;
+  }
+  .legalLinks { order: 1; }
+  .credit { order: 2; justify-content: center; }
+  .rights { order: 3; }
 
   /* no celular o nome vai praticamente de borda a borda */
   .wordmarkFrame { --wordmark-width: calc(100cqi - 1.5rem); margin-top: 3rem; }

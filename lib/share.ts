@@ -19,6 +19,8 @@ export const shareImages: Record<PageKey, { image: ImageKey; position: string }>
   environments: { image: "environmentsBanner", position: "50% 60%" },
   experiences: { image: "rooftop3", position: "50% 62%" },
   contact: { image: "aboutPergola", position: "50% 55%" }, // mesma foto da página (contactPage.image)
+  privacy: { image: "vistaMar2", position: "50% 60%" },
+  terms: { image: "finalGarden", position: "50% 58%" },
 };
 
 export function shareImageUrl(page: PageKey): string {

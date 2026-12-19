@@ -23,4 +23,12 @@ export const siteConfig = {
    * muda. Não é segredo: o arquivo public/<chave>.txt prova que o domínio é nosso. Usada por scripts/indexnow.mjs.
    */
   indexNowKey: "60468dc7fe36e8c0b869e5e7c306f73d",
+  /**
+   * Política de Privacidade e Termos de Uso (19/12/2026). updatedAt: data da última revisão dos dois textos (lib/legal.ts),
+   * mostrada no alto das páginas. document (CNPJ, só números ou formatado) e email aparecem na identificação quando
+   * preenchidos; vazios, ficam de fora (nunca inventar).
+   */
+  legal: { updatedAt: "2026-12-19", document: "", email: "" },
+  /** Crédito no rodapé (19/12/2026, pedido do proprietário). url vazio: o crédito fica sem link. */
+  developer: { name: "Køben", logo: "/brand/koben.svg", logoWidth: 713, logoHeight: 162, url: "" },
 } as const;

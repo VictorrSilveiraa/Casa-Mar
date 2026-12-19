@@ -23,6 +23,8 @@ function pageMeta(content: Content, page: PageKey) {
     environments: content.environmentsPage.metadata,
     experiences: content.experiencesPage.metadata,
     contact: content.contactPage.metadata,
+    privacy: content.privacyPage.metadata,
+    terms: content.termsPage.metadata,
   } satisfies Record<PageKey, { title: string; description: string }>;
   return byPage[page];
 }

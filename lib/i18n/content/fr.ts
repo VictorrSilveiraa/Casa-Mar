@@ -1,5 +1,6 @@
 import { frenchTypography } from "../format";
 import type { Content } from "../types";
+import { frLegal, frPrivacyPage, frTermsPage } from "./legal.fr";
 
 /**
  * Français (11/12/2026). Traduit de lib/content.ts, qui reste la source : mêmes faits, même structure, rien d'ajouté.
@@ -615,5 +616,17 @@ export const fr = frenchTypography<Content>({
       instagram: "Instagram",
       action: "Préparer votre séjour",
     },
+    legal: {
+      label: "Informations légales",
+      rights: "© {year} Casa Praiamar. Tous droits réservés.",
+      links: [
+        { label: "Politique de confidentialité", href: "/politica-de-privacidade" },
+        { label: "Conditions d’utilisation", href: "/termos-de-uso" },
+      ],
+      credit: "Développé par",
+    },
   },
+  legal: frLegal,
+  privacyPage: frPrivacyPage,
+  termsPage: frTermsPage,
 });

@@ -1,3 +1,5 @@
+import { legal, privacyPage, termsPage } from "./legal";
+
 export const content = {
   metadata: {
     title: "Casa Praiamar | Casa de Praia de Luxo em Arpoeiras, Acaraú – CE",
@@ -670,5 +672,22 @@ export const content = {
       instagram: "Instagram",
       action: "Consultar estadia",
     },
+    /**
+     * Barra legal (19/12/2026, pedido do proprietário), abaixo de PRAIAMAR: direitos à esquerda (o ano muda sozinho),
+     * os dois documentos no meio e o crédito de desenvolvimento à direita. No celular: links, crédito e direitos, nessa ordem.
+     */
+    legal: {
+      label: "Informações legais",
+      rights: "© {year} Casa Praiamar. Todos os direitos reservados.",
+      links: [
+        { label: "Política de privacidade", href: "/politica-de-privacidade" },
+        { label: "Termos de uso", href: "/termos-de-uso" },
+      ],
+      credit: "Desenvolvido por",
+    },
   },
+  /** Política de Privacidade e Termos de Uso (19/12/2026): textos em lib/legal.ts, traduções em lib/i18n/content/legal.*.ts. */
+  legal,
+  privacyPage,
+  termsPage,
 } as const;
