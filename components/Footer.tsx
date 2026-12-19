@@ -15,7 +15,11 @@ import styles from "./Footer.module.css";
 
 const symbol = brandAssets.footer.symbol;
 const STACK_QUERY = "(max-width: 900px)";
-const developer = siteConfig.developer as { name: string; logo: string; logoWidth: number; logoHeight: number; url: string };
+const developer = siteConfig.developer as { name: string; logo: string; logoWidth: number; logoHeight: number; whatsappNumber: string; message: string };
+/** "Desenvolvido por Køben" opens the developer’s WhatsApp with the message already written (site.config.ts). */
+const developerHref = developer.whatsappNumber
+  ? `https://wa.me/${developer.whatsappNumber}?text=${encodeURIComponent(developer.message)}`
+  : "";
 /** The year never changes while the page is open, so nothing to subscribe to. */
 const noSubscription = () => () => {};
 const currentYear = () => new Date().getFullYear();
@@ -213,10 +217,14 @@ export function Footer() {
             </ul>
           </nav>
           <p className={styles.credit}>
-            <span>{copy.legal.credit}</span>
-            {developer.url
-              ? <a className={styles.creditLink} href={developer.url} target="_blank" rel="noopener noreferrer"><DeveloperLogo /></a>
-              : <DeveloperLogo />}
+            {developerHref
+              ? (
+                <a className={styles.creditLink} href={developerHref} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("developer_click", { source: "footer" })}>
+                  <span>{copy.legal.credit}</span>
+                  <DeveloperLogo />
+                </a>
+              )
+              : <><span>{copy.legal.credit}</span><DeveloperLogo /></>}
           </p>
         </div>
       </div>

@@ -272,6 +272,9 @@
   display: inline-flex;
   min-height: var(--target-min);
   align-items: center;
+  gap: inherit;
+  color: inherit;
+  text-decoration: none;
   transition: opacity var(--ui-out) var(--ui-ease);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -361,13 +364,20 @@
   .contactBody { padding-bottom: 1.75rem; }
   .action { width: 100%; margin-top: 1.25rem; }
 
+  /* Celular (19/12/2026, pedido do proprietário): a barra legal sobe para logo abaixo das gavetas e o nome PRAIAMAR
+   * fecha a página, no pé. Só a ordem visual muda (o nome é aria-hidden, então a leitura não se altera). */
+  .stage { display: flex; flex-direction: column; }
+  .wordmarkFrame { order: 2; }
+
   /* barra legal: documentos, crédito e direitos, centralizados */
   .legal {
+    order: 1;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    row-gap: .75rem;
-    margin-top: 1.25rem;
-    padding: 1rem 0 1.75rem;
+    row-gap: .5rem;
+    margin-top: 2rem;
+    padding: 0;
+    border-top: 0;
     text-align: center;
   }
   .legalLinks { order: 1; }

@@ -27,6 +27,8 @@ test("footer legal bar: automatic year, both documents and the Køben credit", a
   assert.match(footer, /useSyncExternalStore\(noSubscription, currentYear, \(\) => renderedYear\)/);
   assert.match(footer, /copy\.legal\.links\.map/);
   assert.match(footer, /DeveloperLogo/);
+  assert.match(footer, /https:\/\/wa\.me\/\$\{developer\.whatsappNumber\}\?text=\$\{encodeURIComponent\(developer\.message\)\}/);
+  assert.match(await read("../lib/site.config.ts"), /whatsappNumber: "5588996093878"/);
   const content = await read("../lib/content.ts");
   assert.match(content, /rights: "© \{year\} Casa Praiamar\. Todos os direitos reservados\."/);
   assert.match(content, /href: "\/politica-de-privacidade"/);

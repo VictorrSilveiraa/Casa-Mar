@@ -29,6 +29,17 @@ export const siteConfig = {
    * preenchidos; vazios, ficam de fora (nunca inventar).
    */
   legal: { updatedAt: "2026-12-19", document: "", email: "" },
-  /** Crédito no rodapé (19/12/2026, pedido do proprietário). url vazio: o crédito fica sem link. */
-  developer: { name: "Køben", logo: "/brand/koben.svg", logoWidth: 713, logoHeight: 162, url: "" },
+  /**
+   * Crédito no rodapé (19/12/2026, pedido do proprietário). Com whatsappNumber (só dígitos, com DDI), "Desenvolvido por Køben"
+   * abre o WhatsApp do desenvolvedor com a mensagem já escrita (em português: é para o desenvolvedor, não para o hóspede).
+   * Vazio: o crédito fica sem link.
+   */
+  developer: {
+    name: "Køben",
+    logo: "/brand/koben.svg",
+    logoWidth: 713,
+    logoHeight: 162,
+    whatsappNumber: "5588996093878",
+    message: "Olá! Vi o site da Casa Praiamar, me interessei e quero um site também.",
+  },
 } as const;
