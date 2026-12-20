@@ -38,7 +38,8 @@
 
 .stage {
   container-type: inline-size;
-  padding-top: clamp(4rem, 7vw, 7rem);
+  /* o teto em vh mantém o rodapé inteiro dentro da janela (a revelação por baixo só liga quando ele cabe) */
+  padding-top: min(clamp(4rem, 7vw, 7rem), 7vh);
   transform: translate3d(0, calc((1 - var(--reveal)) * var(--stage-shift)), 0);
 }
 
@@ -181,7 +182,7 @@
 .wordmarkFrame {
   --wordmark-width: calc(100cqi - 2 * var(--footer-edge));
   width: var(--wordmark-width);
-  margin: clamp(3.5rem, 7vw, 7rem) auto 0;
+  margin: min(clamp(3.5rem, 7vw, 7rem), 6vh) auto 0;
 }
 
 .wordmark { margin: 0; }
