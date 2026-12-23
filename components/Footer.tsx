@@ -8,6 +8,7 @@ import { instagram, phoneFor } from "@/lib/contact";
 import { trackEvent } from "@/lib/analytics";
 import { fill } from "@/lib/i18n/format";
 import { siteConfig } from "@/lib/site.config";
+import { HomeLink } from "./HomeLink";
 import { useI18n, useLocalizedHref } from "./I18nProvider";
 import { LocationGlyph } from "./LocationIcons";
 import { ReserveLink } from "./ReserveLink";
@@ -138,13 +139,13 @@ export function Footer() {
       <div className={styles.stage}>
         <div className={styles.inner}>
           <div className={styles.identity} data-footer-item style={{ "--i": 0 } as React.CSSProperties}>
-            <Link className={styles.symbol} href={href("/#topo")} aria-label={copy.symbolLabel}>
+            <HomeLink className={styles.symbol} label={copy.symbolLabel}>
               <picture>
                 <source srcSet={symbol.avif} type="image/avif" />
                 <source srcSet={symbol.webp} type="image/webp" />
                 <img src={symbol.webp} alt="" width={symbol.crop.width} height={symbol.crop.height} loading="lazy" decoding="async" />
               </picture>
-            </Link>
+            </HomeLink>
             <p className={styles.statement}>{copy.statement}</p>
           </div>
 

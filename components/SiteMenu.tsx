@@ -3,6 +3,7 @@
 import type { CSSProperties, Ref } from "react";
 import Link from "next/link";
 import type { ImageKey } from "@/lib/images";
+import { glideHome } from "./HomeLink";
 import { useI18n, useLocalizedHref } from "./I18nProvider";
 import { LanguageList } from "./LanguageSwitcher";
 import { ReserveLink } from "./ReserveLink";
@@ -33,7 +34,7 @@ export function SiteMenu({ state, onClose, onNavigate, ref }: Props) {
         <div className={styles.body}>
           <nav className={styles.primary} aria-label={copy.primaryLabel} data-quiet>
             {copy.primary.map((item) => (
-              <Link key={item.href} href={href(item.href)} onClick={onNavigate} className={styles.item} data-menu-item style={order(index++, total)}>{item.label}</Link>
+              <Link key={item.href} href={href(item.href)} onClick={(event) => { onNavigate(); if (item.href === "/") glideHome(event); }} className={styles.item} data-menu-item style={order(index++, total)}>{item.label}</Link>
             ))}
           </nav>
           <nav className={styles.secondary} aria-label={copy.secondaryLabel} data-quiet>
