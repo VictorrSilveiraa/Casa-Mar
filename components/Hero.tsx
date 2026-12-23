@@ -20,6 +20,7 @@ type Props = {
  * Hero (02/12/2026): full-bleed photo, one short centred title in capitals, the place above it and a
  * quiet scroll cue. Entrance (after the opening curtain, or on arrival from another page): the photo
  * settles, a dark veil lifts, the place draws in and the title rises word by word out of masks.
+ * Banner (inner pages, 23/12/2026): two leaves part over a still photo, left up and right down, then the title rises.
  * HeroReady marks the section data-ready when the entrance may start. See Hero.module.css for timings.
  */
 export async function Hero({ image = "heroDesktop", mobileImage = "heroMobile", eyebrow: eyebrowProp, titleLines: titleLinesProp, scroll: scrollProp, variant = "full" }: Props) {

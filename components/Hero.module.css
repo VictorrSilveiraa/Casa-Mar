@@ -11,6 +11,13 @@
  *   scroll cue (05/12/2026, owner): a 48px circle (44px on phones) with a mouse that bounces every 1.8s while its
  *   wheel rolls down; appears at 1.5s. Hover/focus: white fill rises (data-fill="invert"). Round by owner's request
  *   (exception to the square corners, like the map controls).
+ *
+ * Banner entrance (inner pages, 23/12/2026, owner; measured frame by frame on ankrahebergement.ca/pavillon_daccueil):
+ *   two leaves, each half the width, cover a photo that stays still; the left one leaves upwards, the right one downwards,
+ *   together, 1.4s, --ease-in-out-strong (the reference's own curve)
+ *   title: 900ms after the leaves start, each word rises 0.8s `ease`, 60ms apart · scroll cue: as the leaves finish
+ *   The leaves share the opening curtain's olive, so the curtain itself seems to part, and the white header stays legible.
+ *   --open is when the leaves start: 600ms lets the curtain (900ms) clear the banner; 500ms when there was no curtain.
  */
 .hero { position: relative; isolation: isolate; height: 100svh; min-height: 560px; overflow: hidden; color: var(--color-white); background: var(--color-ink); }
 .photo { position: absolute; inset: 0; }
@@ -48,9 +55,9 @@
 
 /* ---- entrance ---- */
 :global(html.js) .photo img { transition: transform 2600ms cubic-bezier(.16, 1, .3, 1); }
-:global(html.js) .hero:not([data-ready]) .photo img { transform: scale(1.14); }
+:global(html.js) .hero:not([data-ready], .banner) .photo img { transform: scale(1.14); }
 :global(html.js) .veil { transition: opacity 1800ms var(--ease-out-strong); }
-:global(html.js) .hero:not([data-ready]) .veil { opacity: .55; }
+:global(html.js) .hero:not([data-ready], .banner) .veil { opacity: .55; }
 :global(html.js) .eyebrow { transition: opacity 1200ms var(--ease-out-strong) 300ms, letter-spacing 1600ms var(--ease-out-strong) 300ms; }
 /* Starts slightly spread and closes in; nowrap keeps it on one line on narrow phones (no jump). */
 :global(html.js) .hero:not([data-ready]) .eyebrow { opacity: 0; letter-spacing: .32em; }
@@ -58,6 +65,21 @@
 :global(html.js) .hero:not([data-ready]) .word > span { transform: translateY(110%); }
 :global(html.js) .scroll { transition: opacity 900ms var(--ease-out-strong) 1500ms; }
 :global(html.js) .hero:not([data-ready]) .scroll { opacity: 0; }
+/* Banner: the two leaves (above the photo and the title, below the site header, which is outside the hero). */
+.banner { --open: 600ms; }
+:global(html[data-intro="done"]) .banner { --open: 500ms; }
+:global(html.js) .banner::before, :global(html.js) .banner::after {
+  content: ""; position: absolute; z-index: 2; inset-block: 0; background: var(--color-olive-deep); pointer-events: none;
+  transition: transform 1400ms var(--ease-in-out-strong) var(--open);
+}
+/* The left leaf reaches 1px past the middle: no hairline of photo between them on odd widths. */
+:global(html.js) .banner::before { left: 0; right: calc(50% - 1px); }
+:global(html.js) .banner::after { left: 50%; right: 0; }
+:global(html.js) .banner[data-ready]::before { transform: translateY(-100%); }
+:global(html.js) .banner[data-ready]::after { transform: translateY(100%); }
+:global(html.js) .banner .word > span { transition: transform 800ms ease calc(var(--open) + 900ms + var(--w, 0) * 60ms); }
+:global(html.js) .banner:not([data-ready]) .word > span { transform: translateY(140%); }
+:global(html.js) .banner .scroll { transition-delay: calc(var(--open) + 1400ms); }
 /* The mouse hops (falls with gravity, lands softly) and its wheel rolls down and fades, one beat every 1.8s. */
 .hero[data-ready] .mouse { animation: hop 1800ms 1400ms infinite; }
 .hero[data-ready] .wheel { animation: wheel 1800ms cubic-bezier(.65, 0, .35, 1) 1400ms infinite; }
@@ -71,6 +93,7 @@
   70%, 100% { translate: 0 4px; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
+  :global(html.js) .banner::before, :global(html.js) .banner::after { display: none; }
   :global(html.js) :is(.photo img, .word > span) { transform: none !important; }
   :global(html.js) .eyebrow { letter-spacing: var(--tracking-eyebrow) !important; }
   .mouse, .wheel { animation: none !important; translate: none; opacity: 1; }
