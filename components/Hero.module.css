@@ -17,7 +17,8 @@
  *   together, 1.4s, --ease-in-out-strong (the reference's own curve)
  *   title: 900ms after the leaves start, each word rises 0.8s `ease`, 60ms apart · scroll cue: as the leaves finish
  *   The leaves share the opening curtain's olive, so the curtain itself seems to part, and the white header stays legible.
- *   --open is when the leaves start: 600ms lets the curtain (900ms) clear the banner; 500ms when there was no curtain.
+ *   --open is when the leaves start: 250ms, while the opening is still dissolving over them (Loader.module.css), so the two
+ *   overlap and nothing stops in between; 500ms when there was no opening.
  */
 .hero { position: relative; isolation: isolate; height: 100svh; min-height: 560px; overflow: hidden; color: var(--color-white); background: var(--color-ink); }
 .photo { position: absolute; inset: 0; }
@@ -66,7 +67,7 @@
 :global(html.js) .scroll { transition: opacity 900ms var(--ease-out-strong) 1500ms; }
 :global(html.js) .hero:not([data-ready]) .scroll { opacity: 0; }
 /* Banner: the two leaves (above the photo and the title, below the site header, which is outside the hero). */
-.banner { --open: 600ms; }
+.banner { --open: 250ms; }
 :global(html[data-intro="done"]) .banner { --open: 500ms; }
 :global(html.js) .banner::before, :global(html.js) .banner::after {
   content: ""; position: absolute; z-index: 2; inset-block: 0; background: var(--color-olive-deep); pointer-events: none;

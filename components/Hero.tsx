@@ -31,7 +31,7 @@ export async function Hero({ image = "heroDesktop", mobileImage = "heroMobile", 
   const scroll = scrollProp ?? { label: hero.scroll, href: "#a-casa" };
   let word = 0;
   return (
-    <section id="topo" className={`${styles.hero} ${variant === "banner" ? styles.banner : ""}`} aria-labelledby="hero-title">
+    <section id="topo" className={`${styles.hero} ${variant === "banner" ? styles.banner : ""}`} data-banner={variant === "banner" ? "" : undefined} aria-labelledby="hero-title">
       <ResponsiveImage image={image} mobileImage={mobileImage} sizes="100vw" className={styles.photo} priority still />
       <div className={styles.shade} aria-hidden="true" />
       <div className={styles.veil} aria-hidden="true" />

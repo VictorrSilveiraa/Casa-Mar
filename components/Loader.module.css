@@ -35,6 +35,11 @@
 .loader[data-stage="exiting"] { pointer-events: none; transform: translateY(-100%); transition: transform var(--dur-loader-exit) var(--ease-in-out-strong); }
 .loader[data-stage="exiting"] .mark { opacity: 0; transform: translateY(-6vh); transition: opacity 450ms var(--ease-out-strong), transform var(--dur-loader-exit) var(--ease-in-out-strong); }
 
+/* Pages with a banner (23/12/2026, owner): no lift. The mark goes out and the olive dissolves in place while the banner's
+   leaves, the same olive, already part underneath (Hero.module.css, --open): one continuous movement, nothing stops. */
+:global(html:has([data-banner])) .loader[data-stage="exiting"] { transform: none; opacity: 0; transition: opacity 700ms cubic-bezier(.45, 0, .55, 1) 200ms; }
+:global(html:has([data-banner])) .loader[data-stage="exiting"] .mark { transform: none; transition: opacity 500ms cubic-bezier(.45, 0, .55, 1); }
+
 @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes rise { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @keyframes sunrise { from { transform: translateY(115%) rotate(-8deg); } to { transform: translateY(0) rotate(0); } }
