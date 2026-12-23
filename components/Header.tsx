@@ -35,6 +35,8 @@ export function Header({ solid: alwaysSolid = false }: { solid?: boolean } = {})
   // Hide while reading downward past the hero; any upward scroll, focus inside, or the hero brings it back.
   useEffect(() => {
     let lastY = window.scrollY;
+    // Where the current direction began: smooth scrolling moves a few pixels per frame, so the distance is added up.
+    let turnY = lastY;
     let frame = 0;
     const onScroll = () => {
       if (frame) return;
@@ -42,7 +44,8 @@ export function Header({ solid: alwaysSolid = false }: { solid?: boolean } = {})
         frame = 0;
         const y = window.scrollY;
         const heroBottom = document.querySelector<HTMLElement>("#topo")?.offsetHeight ?? window.innerHeight;
-        const delta = y - lastY;
+        if ((y - lastY) * (lastY - turnY) < 0) turnY = lastY;
+        const delta = y - turnY;
         if (y <= heroBottom || delta < -8) setHidden(false);
         else if (delta > 4 && !header.current?.matches(":focus-within")) setHidden(true);
         lastY = y;

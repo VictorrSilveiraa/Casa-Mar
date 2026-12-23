@@ -9,6 +9,7 @@ import { I18nProvider } from "@/components/I18nProvider";
 import { IdleRefresh } from "@/components/IdleRefresh";
 import { Loader } from "@/components/Loader";
 import { MotionController } from "@/components/MotionController";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import "../globals.css";
 import "../motion.css";
 import "../interaction.css";
@@ -72,7 +73,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </head>
       <body>
         <I18nProvider value={{ locale, copy: clientCopy(content), alts, year: new Date().getFullYear() }}>
-          <Loader />{children}<MotionController /><IdleRefresh />
+          <Loader />{children}<MotionController /><SmoothScroll /><IdleRefresh />
         </I18nProvider>
       </body>
     </html>
